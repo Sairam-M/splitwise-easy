@@ -5,6 +5,7 @@ on:
   push:
     branches-ignore:
       - main
+      - solutions
 
 permissions:
   contents: write
@@ -17,6 +18,7 @@ env:
 jobs:
   find_exercise:
     name: Find Exercise Issue
+    if: ${{ !github.event.repository.is_template }}
     uses: skills/exercise-toolkit/.github/workflows/find-exercise-issue.yml@v0.9.1
 
   check_step_work:
