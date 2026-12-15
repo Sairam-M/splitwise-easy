@@ -10,7 +10,7 @@ _Five friends, one Goa trip, and a spreadsheet nobody trusts. Build the app that
 - **Who is this for:** people who know Python basics (variables, loops, functions, lists and dicts) and want to learn backend engineering by building something real.
 - **What you'll learn:** reading real-world data before coding, setting up a Python project properly, REST API design, input validation, handling money correctly, writing tests, and storing data with SQLAlchemy.
 - **What you'll build:** a small expense-splitting API for a group trip, with FastAPI and SQLite.
-- **Prerequisites:** Python basics, a GitHub account, and Python 3.12+ and Git on your laptop from step 2.
+- **Prerequisites:** Python basics and a GitHub account. From step 2 you'll also need [Python 3.12+](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads) on your laptop. We recommend [VS Code](https://code.visualstudio.com/download) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python), but any editor works.
 - **How long:** about a week, at 1 to 2 steps a day.
 
 Every step explains *why* things work, not just what to type. Each one says which kind of "why" it targets: explaining it back, trade-offs, or what happens under the hood.
