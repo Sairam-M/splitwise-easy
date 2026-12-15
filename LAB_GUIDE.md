@@ -33,6 +33,27 @@ Every rule further down traces back to one of these.
 10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
 11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
 
+## Examples: good and bad
+
+Real cases from our reviews, for anyone picking this up. Each one points to a principle above.
+
+| Principle | Bad (what we tried) | Good (what we do now) |
+| --- | --- | --- |
+| 1. Experience first | Explaining virtual environments before the learner had run anything | The setup tests crash first, *then* "why it works on Arjun's laptop" |
+| 2. Problem before solution | Jumping straight into project setup | Reading the messy trip sheet and working out ₹1,300 by hand. The app reproduces it later |
+| 3. Real need | A script "counter" that should remember between runs (nobody expects a one-shot script to remember) | Meera: "Can't I just check it myself?" That's a real reason to want a server |
+| 3. Story causes the concept | A trip story pasted on top of what was really a setup guide | Arjun's globally installed package *causes* the crash, and the crash teaches venvs |
+| 4. Explore before you build | Asking for a new endpoint right after the server first started | Run it, send the same request three ways, read `main.py`, make one small change |
+| 5. Introduce before use | An activity that needed query parameters nobody had explained | Query parameters get their own step, before they're needed |
+| 5. Introduce before use | uvicorn, FastAPI and the decorator used without a word | Each one explained in a line or two at first contact |
+| 7. Small steps | One step with 8 new things (branch, venv, server, tests, install, endpoint, `.gitignore`, commit) | Split into "Read the mess", "Join the project" and "Meet the API" |
+| 8. Where it lands | "It forgets on restart" squeezed into the server step | Moved to the database step, where losing data actually hurts |
+| 9. Respect the learner | A chat line for the learner: "**You:** Makes sense, I'll use a branch." | Arjun asks, then the explanation follows. The learner never speaks |
+| 9. Respect the learner | "On your copy's page" | "The repository you created from the template, `github.com/<your-username>/<repo-name>`, the same one this issue is in" |
+| 10. Check through what they build | A `predictions.py` quiz file | Tests on their work: `.venv` isn't committed, their docstring appears in `/docs` |
+| 11. Minimal tools | Adding Postman | The built-in `/docs` page, plus one `curl` command to show a request is just a URL |
+| Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
+
 ## Shape of a step
 
 There's no fixed template. Arrange sections in the order the learner experiences them, and keep each one short. A typical flow:
