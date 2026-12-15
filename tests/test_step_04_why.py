@@ -1,4 +1,4 @@
-"""Step 4 why tests: not written yet (author TODO)."""
+"""Step 4 why: draft (author TODO). Missing inputs are rejected before your code runs."""
 
 import pytest
 

@@ -1,5 +1,5 @@
 name: Step 9
-# Remember everything after a restart
+# Write tests that catch bugs
 
 on:
   push:

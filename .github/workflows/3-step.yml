@@ -1,5 +1,5 @@
 name: Step 3
-# From script to server
+# Meet the API
 
 on:
   push:

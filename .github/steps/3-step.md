@@ -1,6 +1,6 @@
-## Step 3: From script to server
+## Step 3: Meet the API
 
-<!-- Kind of why (for authors): Under the hood: a script runs once and forgets; a server keeps running and remembers between requests (until it restarts) -->
+<!-- Kind of why (for authors): Under the hood: what uvicorn and FastAPI do with a request, and that the docs page is generated from your code -->
 
 The project runs on your laptop now. Meanwhile, the group chat hasn't stopped.
 
@@ -12,25 +12,19 @@ The project runs on your laptop now. Meanwhile, the group chat hasn't stopped.
 >
 > **Arjun:** One at a time please 😅 Running my script for each of you…
 
-Arjun has a little script that splits a bill. Try it the way he does.
-
 ### ⌨️ Activity: run Arjun's script
 
-1. Open a terminal in the project folder and activate your `.venv`. Make sure you're on `trip-app`.
-
-1. Run Arjun's script for the villa, then for the parasailing, then once more for the dinner.
+1. In your project folder, with `.venv` active and on `trip-app`, run Arjun's script for the villa.
 
     ```bash
     python -m scripts.split 30000 5
-    python -m scripts.split 3600 3
-    python -m scripts.split 6000 5
     ```
 
-1. Look at the first words of each line. Arjun's script counts its splits, but it says `Split #1` every single time.
+It works, but only on Arjun's laptop, and only when Arjun is there to run it.
 
 > **Meera:** Can't I just check it myself? From my phone, whenever I want, without waking Arjun up?
 >
-> **Arjun:** That's literally what the app is for. It just needs to actually be running.
+> **Arjun:** That's literally what the app is for. It can't do much yet, but it runs. Try it!
 
 ### ⌨️ Activity: start the server
 
@@ -40,43 +34,63 @@ Arjun has a little script that splits a bill. Try it the way he does.
     uvicorn app.main:app --reload
     ```
 
-    Notice that your terminal doesn't come back. The command didn't finish, and it isn't stuck either.
+    Your terminal doesn't come back. The command hasn't finished, and it isn't stuck either.
 
-1. Open http://127.0.0.1:8000/docs in your browser. This is the app's built-in docs page. Open `GET /health`, click **Try it out**, then **Execute**. It answers `{}`.
+1. Open http://127.0.0.1:8000/health in your browser. You get back `{}`.
 
-### 📖 Theory: what a server does differently
+### 📖 Theory: what just started
 
-A **script** starts, does its job and exits. Anything it kept in variables, like Arjun's `splits_done`, disappears when it ends. The next run starts from zero, which is why it always said `Split #1`. And it only runs when someone at that computer types the command.
+**uvicorn** is a *server*: a program that starts once, then keeps running and waits. It listens at an address (`127.0.0.1:8000` means "this computer, door number 8000"). Each time a request arrives, it hands the request to your app and sends the answer back. That's why your terminal didn't come back: uvicorn is waiting for the next request.
 
-A **server** starts once and then *waits*. That's why your terminal didn't come back: uvicorn is listening for requests. Anyone who can reach it (your browser now, Meera's phone one day) can ask it something at any time. Because it keeps running, whatever it holds in memory survives from one request to the next.
+That's the difference from Arjun's script. A script runs when someone types the command, does one job and exits. A server is always there, so anyone who can reach it can ask it something at any time. Today that's your browser. One day it could be Meera's phone.
 
-Each URL the server answers is an **endpoint**: a normal Python function that FastAPI calls when a request arrives for that path. Whatever the function returns is sent back as JSON.
+### ⌨️ Activity: ask it three ways
 
-`/health` is a real-world habit. Hosting platforms and monitoring tools call it every few seconds just to ask "are you alive?", so it should answer quickly and plainly.
+The same request, from three places:
 
-### ⌨️ Activity: make the server useful
+1. **The browser's address bar:** you just did this with `/health`.
 
-Open `app/main.py`. It has three small `TODO`s.
+1. **The docs page:** open http://127.0.0.1:8000/docs. FastAPI builds this page for every app. Open `GET /health`, click **Try it out**, then **Execute**.
 
-1. Make `/health` say it's alive: `{"status": "ok", "app": "splitwise", "splits_done": ...}`. Save the file. `--reload` restarts the server for you, so just run it again in `/docs`.
+1. **The terminal:** open a *second* terminal (the first one is busy running the server) and use `curl`, a small program that sends a request from the command line.
 
-1. Add `GET /split`, which takes `amount` and `people` from the URL (`/split?amount=30000&people=5`) and returns `{"share": ...}`. Use Arjun's `share()` from `app/splitting.py` rather than writing the maths again. It's the same logic, just reached a different way.
+    ```bash
+    curl http://127.0.0.1:8000/health
+    ```
 
-1. Make every call to `/split` add one to a count kept *outside* the function, and show that count in `/health`.
+All three get the same `{}`. A request is just a URL sent to the server, and any program can send one.
 
-1. In `/docs`, split a few bills, then check `/health`. The count goes up with every request: the server remembers what the script forgot.
+### 📖 Theory: reading `app/main.py`
 
-1. Stop the server with `Ctrl+C`, start it again, and check `/health` once more.
+Open `app/main.py`. It's short:
 
-> **Arjun:** Wait, it's back to zero? 😬
->
-> **Priya:** So it remembers… until it restarts. Our expenses had better not live there.
+- `app = FastAPI(...)` creates the app. **FastAPI** is the framework that turns ordinary Python functions into things a server can answer. `app.main:app` in your uvicorn command means "the `app` object inside `app/main.py`".
+- `@app.get("/health")` is the line above the function. In Python this is called a **decorator**. Here it tells FastAPI: "when a request comes in for `/health`, call this function." (`get` is the kind of request; there's more on that in the next step.)
+- `def health():` is a normal function. Whatever it returns, FastAPI sends back as JSON. Right now that's `{}`.
 
-They won't for long. That's a problem for a later step.
+A path plus the function that answers it is called an **endpoint**.
+
+### ⌨️ Activity: make it say something
+
+1. Change `health()` to return `{"status": "ok", "app": "splitwise"}`. Save the file.
+
+1. Refresh http://127.0.0.1:8000/health. You don't need to restart anything: `--reload` noticed the change and restarted the app for you.
+
+> **Priya:** Okay, it says ok. But what *is* /health for? The docs page doesn't say anything about it 🤔
+
+1. Add a one-line docstring as the first line inside `health()`, explaining what it's for. For example: `"""Says the server is up. Monitoring tools call this every few seconds."""`
+
+1. Refresh `/docs` and open `GET /health`. Your sentence is there.
+
+### 📖 Theory: the docs page is built from your code
+
+Nobody wrote the docs page by hand. FastAPI reads your code (each decorator's path, each function's name and docstring) and builds `/docs` from it. Change the code and the docs change with it, so they never drift out of date.
+
+As for what `/health` is for: in real systems, hosting platforms and monitoring tools call it every few seconds just to ask "are you alive?". If it stops answering, someone gets alerted.
 
 ### ⌨️ Activity: check and push
 
-1. Run this step's tests.
+1. Stop the server with `Ctrl+C` in its terminal. Then run this step's tests.
 
     ```bash
     python -m pytest tests/test_step_03_app.py tests/test_step_03_why.py
@@ -86,7 +100,7 @@ They won't for long. That's a problem for a later step.
 
     ```bash
     git add -A
-    git commit -m "Health check and split endpoint"
+    git commit -m "Health check says ok, and explains itself"
     git push
     ```
 
@@ -96,7 +110,8 @@ They won't for long. That's a problem for a later step.
 <summary>Having trouble? 🤷</summary><br/>
 
 - **`uvicorn: command not found`:** your `.venv` isn't active in this terminal.
-- **Reading values from the URL:** add them as function parameters with types, like `def split(amount: float, people: int):`. FastAPI fills them from `?amount=...&people=...`. See [Query parameters](https://fastapi.tiangolo.com/tutorial/query-params/) in the FastAPI docs.
-- **The count is always 1, or Python complains about it:** create it at the top of the file, outside any function. Inside the function, write `global splits_done` before you change it.
+- **`curl` isn't found (older Windows):** use `curl.exe` in PowerShell, or skip it. The docs page and browser do the same thing.
+- **Address already in use:** another uvicorn is still running. Stop it with `Ctrl+C` in its terminal.
+- **The docstring doesn't show:** it must be the very first line inside the function, in triple quotes.
 
 </details>
