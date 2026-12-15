@@ -2,7 +2,7 @@
 
 The trip is set up. Show you know why it works.
 
-**Kind of "why" in this step:** Explain it back.
+<!-- Kind of why (for authors): Explain it back -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

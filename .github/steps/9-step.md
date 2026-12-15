@@ -2,7 +2,7 @@
 
 The app forgets the whole trip on restart. Give it a database.
 
-**Kind of "why" in this step:** Under the hood: the SQL your ORM sends.
+<!-- Kind of why (for authors): Under the hood: the SQL your ORM sends -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

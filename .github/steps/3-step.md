@@ -2,7 +2,7 @@
 
 Arjun has a bill-splitting script. Start the API, make /health answer, and turn the script into an endpoint.
 
-**Kind of "why" in this step:** Under the hood: what a script vs a server remembers between calls.
+<!-- Kind of why (for authors): Under the hood: what a script vs a server remembers between calls -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

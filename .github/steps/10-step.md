@@ -2,7 +2,7 @@
 
 "Can we tag expenses as food?" Add a column without losing anything.
 
-**Kind of "why" in this step:** Under the hood: what a migration records.
+<!-- Kind of why (for authors): Under the hood: what a migration records -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
