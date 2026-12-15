@@ -1,6 +1,6 @@
 # Engineering Lab: Course Authoring Guide
 
-How we write a course so it comes out the way Sairam expects. This guide is built from his feedback, starting with Splitwise (easy) steps 1 and 2. It's a living document: **update it after every review round** with what we learned, and note where each lesson came from.
+How we write a course so it comes out the way Sairam expects. This guide is built from his feedback, starting with Splitwise (easy) steps 1 and 2. It's a living document: **update it after every review round**, keeping principles general rather than tied to one step.
 
 ## Start a new session here
 
@@ -21,15 +21,17 @@ People who know Python basics (variables, loops, functions, lists and dicts) and
 
 Every rule further down traces back to one of these.
 
-1. **Experience first, then learn.** The learner meets the problem before any explanation: the messy sheet, the crashing tests, the surprising `git status`. Theory is an aid, placed where it answers a question they now have. (Step 2 rework: theory moved after the crash.)
-2. **Understand the problem before the solution.** Start from the real situation and its data, and work it by hand before writing code. What they work out by hand comes back later as what their code must reproduce. (Step 1: read the trip sheet before building anything.)
-3. **The story carries the lesson.** A story beat should *cause* the concept. If a beat could be cut without losing the lesson, it's decoration, and it'll read as force-fit. (Step 1 first draft: "the story feels irrelevant, might as well be a setup guide". The fix: Arjun's global package is *why* venvs exist.)
-4. **Explore like a real teammate.** Learners find things the way people on a team do: open the repo, read the README and setup notes, follow them, and investigate when they break. Don't hand over every answer in the step text. (Step 2: follow Arjun's `SETUP.md`.)
-5. **Few objectives per step.** One step, one or two ideas. If a step introduces many things, split it, or make some of them just "commands given" rather than lessons. (Step 1 first draft packed in 8 things: branch, venv, server, tests, install, API body, .gitignore, commit.)
-6. **Build on what they know.** Never ask for something before it's introduced, and each step starts from where the last one left off. Go from the browser to the laptop, and from reading to running to building. (Step 1 can't rely on running tests before setup, so it lives in the browser.)
-7. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are, so name the exact repo, branch and file. (Step 1 and 2 reviews.)
-8. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files. (Predictions were tried in step 1 and dropped: "doesn't fit".)
-9. **Teach what's needed now.** Git commands are given in full, not taught. Tools are recommended, not required. Deeper material waits for the step that needs it.
+1. **Experience first, then learn.** The learner meets the problem before any explanation. Theory is an aid, placed where it answers a question they now have.
+2. **Understand the problem before the solution.** Start from the real situation, and work it by hand before writing code. What they work out by hand comes back as what their code must reproduce.
+3. **Motivate with a real need.** The story should create a need the learner would genuinely feel, and each story beat should cause the concept it leads to. If a beat could be cut without losing the lesson, or the need feels contrived, it reads as force-fit.
+4. **Explore before you build.** Learners meet existing code and tools the way a new teammate would: read, run, poke at it, change something small. Only then are they asked to extend it.
+5. **Introduce before use.** Every new concept, term or tool is named and briefly explained the moment the learner first meets it, never used ahead of that.
+6. **Build on what they know.** Each step starts where the last one ended, and difficulty grows gradually.
+7. **Small steps, few new ideas.** One or two new ideas per step, and short activities. When a step or activity grows, split it.
+8. **Put each idea where it lands naturally.** If a concept feels forced in a step, move it to the step where the story needs it.
+9. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are or what to do next.
+10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
+11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
 
 ## Shape of a step
 
