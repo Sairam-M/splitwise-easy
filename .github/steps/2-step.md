@@ -16,11 +16,14 @@ Time to set the project up on *your* laptop and see for yourself.
 
 ### ⌨️ Activity: get the project on your laptop
 
-1. Clone **your copy** of this repository. On your copy's page, click the green **Code** button and copy the HTTPS URL.
+> [!TIP]
+> **Recommended editor:** [VS Code](https://code.visualstudio.com/download) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python). It's not required, but it shows the active virtual environment, runs the terminal for you, and is what most hints in this course assume. You'll also need [Git](https://git-scm.com/downloads) and [Python 3.12 or newer](https://www.python.org/downloads/).
+
+1. Open the repository you created from the template when you started the course. Its address is `https://github.com/<your-username>/<repo-name>`, and it's the same repository this issue is in. Click the green **Code** button there and copy the HTTPS URL, then clone it.
 
     ```bash
-    git clone https://github.com/<your-username>/<your-copy>.git
-    cd <your-copy>
+    git clone https://github.com/<your-username>/<repo-name>.git
+    cd <repo-name>
     ```
 
 1. Your work from step 1 is on the `trip-app` branch. Switch to it, and stay on it for the rest of the course.
