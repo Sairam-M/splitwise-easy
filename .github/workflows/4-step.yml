@@ -1,5 +1,5 @@
 name: Step 4
-# Add the five friends
+# Make the trip group
 
 on:
   push:

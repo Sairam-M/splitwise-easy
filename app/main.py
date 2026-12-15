@@ -7,5 +7,5 @@ app = FastAPI(title="Trip Splitwise")
 
 @app.get("/health")
 def health():
-    # TODO (step 1): return {"status": "ok", "app": "splitwise"}
+    # TODO (step 3): return {"status": "ok", "app": "splitwise"}
     return {}

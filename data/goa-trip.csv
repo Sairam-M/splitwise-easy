@@ -1,0 +1,13 @@
+id,date,description,paid_by,amount_inr,split_between
+1,2026-11-01,Cabs to the airport,Arjun,1500,Arjun;Priya;Kabir;Meera;Rohan
+2,2026-11-01,Villa booking (3 nights),Priya,30000,Arjun;Priya;Kabir;Meera;Rohan
+3,2026-11-01,Dinner at the beach shack,Kabir,6000,Arjun;Priya;Kabir;Meera;Rohan
+4,2026-11-02,Scooter rental,Arjun,2400,Arjun;Kabir;Rohan
+5,2026-11-02,Lunch in Panjim,Meera,3500,Arjun;Priya;Kabir;Meera;Rohan
+6,2026-11-02,Dudhsagar falls tickets,Rohan,4000,Arjun;Priya;Meera;Rohan
+7,2026-11-01,Dinner at the beach shack,Kabir,6000,Arjun;Priya;Kabir;Meera;Rohan
+8,2026-11-03,Groceries for the villa,Arjun,2500,Arjun;Priya;Kabir;Meera;Rohan
+9,2026-11-03,Parasailing,Priya,3600,Priya;Meera;Rohan
+10,2026-11-03,Farewell dinner,Arjun,7500,Arjun;Priya;Kabir;Meera;Rohan
+11,2026-11-04,Fuel for the scooters,Rohan,1000,Arjun;Priya;Kabir;Meera;Rohan
+12,2026-11-04,Cabs back to the airport,Meera,2000,Arjun;Priya;Kabir;Meera;Rohan

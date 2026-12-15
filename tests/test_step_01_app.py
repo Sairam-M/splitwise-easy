@@ -1,24 +1,20 @@
-"""Step 1: the app runs, and its dependencies are pinned."""
+"""Step 1: the real numbers behind the trip spreadsheet."""
 
-import re
-from pathlib import Path
-
-REQUIREMENTS = Path(__file__).resolve().parent.parent / "requirements.txt"
+import trip_facts
 
 
-def test_httpx_is_pinned_in_requirements():
-    text = REQUIREMENTS.read_text()
-    assert re.search(r"^httpx==\d", text, re.MULTILINE), (
-        "Add httpx to requirements.txt with an exact version, like httpx==0.29.0. "
-        "Tip: `pip freeze | grep httpx` shows the version you installed."
+def test_total_spend():
+    assert trip_facts.TOTAL_SPEND is not None, "Fill in TOTAL_SPEND in trip_facts.py."
+    assert trip_facts.TOTAL_SPEND == 64000, (
+        "Not quite. Add up amount_inr for every row, but count the dinner that "
+        "was entered twice only once."
     )
 
 
-def test_health_says_ok():
-    from fastapi.testclient import TestClient  # needs httpx installed
-
-    from app.main import app
-
-    response = TestClient(app).get("/health")
-    assert response.status_code == 200
-    assert response.json() == {"status": "ok", "app": "splitwise"}
+def test_arjun_net():
+    assert trip_facts.ARJUN_NET is not None, "Fill in ARJUN_NET in trip_facts.py."
+    assert trip_facts.ARJUN_NET == 1300, (
+        "Not quite. Add what Arjun paid, then subtract his share of every row "
+        "where he's in split_between (amount divided by the number of people). "
+        "Skip the duplicate row."
+    )

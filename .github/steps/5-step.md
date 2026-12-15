@@ -1,10 +1,10 @@
-## Step 5: Record an expense, safely
+## Step 5: Add the five friends
 
-"I paid for dinner." Validate it before trusting it.
+Add members, block duplicates, rename the group.
 
-**Kind of "why" in this step:** Under the hood: what Pydantic checks before your code runs.
+<!-- Kind of why (for authors): Trade-offs: PUT vs PATCH -->
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following step 1. See the step table in the objectives note. -->
+<!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
 ### 📖 Theory: TODO
 

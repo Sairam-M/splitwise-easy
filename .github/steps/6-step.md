@@ -1,10 +1,10 @@
-## Step 6: Split money without losing paise
+## Step 6: Record an expense, safely
 
-1,000 split three ways must still add up to 1,000.
+"I paid for dinner." Validate it before trusting it.
 
-**Kind of "why" in this step:** Under the hood: why 0.1 + 0.2 is not 0.3.
+<!-- Kind of why (for authors): Under the hood: what Pydantic checks before your code runs -->
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following step 1. See the step table in the objectives note. -->
+<!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
 ### 📖 Theory: TODO
 

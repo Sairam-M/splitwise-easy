@@ -1,5 +1,5 @@
 name: Step 2
-# From script to server
+# Join the project
 
 on:
   push:
