@@ -20,7 +20,7 @@ jobs:
     name: Start Exercise
     uses: skills/exercise-toolkit/.github/workflows/start-exercise.yml@v0.9.1
     with:
-      exercise-title: "Engineering Lab: Splitwise (easy)"
+      exercise-title: "Engineering Lab - Splitwise (easy)"
       intro-message: "Five friends, one Goa trip, and a spreadsheet nobody trusts. Let's build the app that fixes it."
 
   post_next_step_content:
