@@ -10,7 +10,7 @@ You were right: ₹1,300, and a beach-shack dinner that somehow got paid for twi
 >
 > **Priya:** Umm… I followed those notes last night and the tests crashed 😕
 >
-> **Arjun:** Really? It works perfectly for me! Can someone take a look?
+> **Arjun:** Really? It works perfectly for me! Can you take a look when you get a chance?
 
 Time to set the project up on *your* laptop and find out who's right this time.
 
