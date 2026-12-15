@@ -12,9 +12,9 @@ Five friends just got back from Goa: Arjun, Priya, Kabir, Meera and Rohan. Nobod
 >
 > **Arjun:** Before anyone pays anyone, can someone who's good with numbers take a look?
 >
-> **Priya:** We need someone who knows a bit of Python. The sheet's in the repo Arjun set up for that app he keeps promising us 😉
+> **Priya:** You're the Python person here. Want to settle this one? The sheet's in the repo Arjun set up for that app he keeps promising us 😉
 
-That's you. Before writing any code, find out what the trip *actually* cost and who's right.
+So the group's looking at you. Before writing any code, find out what the trip *actually* cost and who's right.
 
 ### 📖 Theory: understand the problem before the code
 
