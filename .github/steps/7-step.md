@@ -1,10 +1,10 @@
-## Step 7: Write tests that catch bugs
+## Step 7: Split money without losing paise
 
-Bugs will come. Write tests that catch them first.
+1,000 split three ways must still add up to 1,000. Your app should now reproduce Arjun's ₹1,300 from step 1.
 
-**Kind of "why" in this step:** Trade-offs: testing behaviour vs testing code.
+**Kind of "why" in this step:** Under the hood: why 0.1 + 0.2 is not 0.3.
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following step 1. See the step table in the objectives note. -->
+<!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
 ### 📖 Theory: TODO
 

@@ -1,72 +1,63 @@
-## Step 1: Get the app running
+## Step 1: Read the mess
 
-Five friends are back from Goa. The trip spreadsheet has three versions, two formulas that disagree, and one very upset Arjun. You're going to build a small app that keeps the trip's money straight.
+Five friends just got back from Goa: Arjun, Priya, Kabir, Meera and Rohan. Nobody agrees on who owes what.
 
-Before writing any features, you need the project to run on your machine, the same way it runs for everyone else.
+> **Arjun:** I've put the whole trip in a sheet. By my count, you all owe me ₹1,300.
+>
+> **Kabir:** My copy says ₹100. 🤷
+>
+> **Arjun:** Then one of us is wrong. Can someone check before we pay anyone?
+>
+> **Priya:** That's why Arjun started building us an app. Until then, the sheet is in the repo.
 
-**Kind of "why" in this step:** under the hood. You'll see what a virtual environment actually isolates, and why it never goes into git.
+You know a bit of Python, so it's your job to check. Before writing any code, find out what the trip *actually* cost and who's right.
 
-### 📖 Theory: virtual environments and pinned packages
+**Kind of "why" in this step:** explain it back. You'll show you understand the problem by pinning down its real numbers and finding why two copies of the same sheet disagree.
 
-Python installs packages into a folder called `site-packages`. Without a virtual environment, every project on your machine shares one folder. Project A needs `fastapi` 0.100 and project B needs 0.168, and one of them breaks.
+### 📖 Theory: understand the problem before the code
 
-A **virtual environment** (`.venv`) is a private copy of that folder for this project. When you *activate* it, `python` and `pip` in that terminal point inside `.venv`. Open a new terminal without activating it, and you're back to the system Python, which knows nothing about what you installed.
+Every real project starts with someone else's messy data: a spreadsheet, an export, a pile of receipts. Engineers who read it first build the right thing. Engineers who skip it build an app that faithfully repeats the same mistakes.
 
-`requirements.txt` is the list of packages this project needs. An exact pin such as `fastapi==0.168.1` means everyone, including the checker that grades your work, installs the same version. "Works on my machine" usually starts with a missing or unpinned line here.
+The sheet has one row per expense:
 
-> [!NOTE]
-> The checker installs **only** what's in `requirements.txt`. If a package is on your machine but not in that file, your tests pass locally and fail here.
+- `paid_by`: who paid
+- `amount_inr`: how much, in rupees
+- `split_between`: who shares it, separated by `;`
 
-### ⌨️ Activity: run it, fix it, pin it
+A person's **balance** is what they paid minus their share of everything they were part of. Positive means they're owed money, and negative means they owe.
 
-1. Clone your copy of this repository, and create a branch for your work. Every step is checked when you push to this branch.
+### ⌨️ Activity: check the numbers in your browser
 
-    ```bash
-    git checkout -b trip-app
-    ```
+Everything in this step happens on GitHub. You don't need to set anything up yet.
 
-1. Create and activate a virtual environment, then install the requirements.
+1. In **your copy** of this repository, open the **Code** tab and click `data/goa-trip.csv`. GitHub shows it as a table. Read through every row.
 
-    ```bash
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    ```
+1. Work out three things. You can use a calculator, or download the file and open it in Excel or Google Sheets.
+    - The trip's real total
+    - Arjun's real balance
+    - The row that was entered twice, which is why Kabir's copy disagrees
 
-1. Start the API and open http://127.0.0.1:8000/docs in your browser. Try `GET /health`.
+1. Open `trip_facts.py` and click the ✏️ pencil icon to edit it. Replace each `None` with your answer.
 
-    ```bash
-    uvicorn app.main:app --reload
-    ```
+1. Before you save, there's this from Arjun:
 
-1. Run the step 1 tests. Read the error before fixing anything.
+    > **Arjun:** Hey, please don't change things on `main`. That's where my code lives, and I don't want surprises.
+    >
+    > **You:** Fair. I'll work on my own branch, then.
+    >
+    > **Arjun:** Perfect. Call it `trip-app`, and keep all your work there.
 
-    ```bash
-    python -m pytest tests/test_step_01_app.py
-    ```
+    A **branch** is your own line of changes. Work on `trip-app` can't break what's on `main`, and it can be merged in later.
 
-1. The tests use FastAPI's `TestClient`, which needs a package called `httpx`. Install it, and add it to `requirements.txt` with its exact version.
+1. Click **Commit changes…**. In the dialog, choose **Create a new branch for this commit**, name it `trip-app`, and click **Propose changes**. GitHub may then offer to open a pull request. You don't need one yet, so you can leave that page.
 
-1. Open `app/main.py` and finish the `TODO` so `/health` returns `{"status": "ok", "app": "splitwise"}`.
-
-1. Run `git status`. Notice that git wants to commit `.venv`, with thousands of files. Add `.venv` to `.gitignore` so it doesn't. Your `.venv` was built for your machine (your paths, your OS), so it's useless anywhere else. `requirements.txt` is what you share, and everyone builds their own `.venv` from it.
-
-1. Run all step 1 tests, then commit and push.
-
-    ```bash
-    python -m pytest tests/test_step_01_app.py tests/test_step_01_why.py
-    git add -A && git commit -m "Step 1: app runs" && git push -u origin trip-app
-    ```
-
-1. Wait about 20 seconds and refresh this issue. Mona will check your work and post step 2.
+1. Come back to this issue. Mona checks your numbers in about 20 seconds and replies here. If something's off, edit `trip_facts.py` again on the `trip-app` branch and commit.
 
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
-- `ModuleNotFoundError: No module named 'httpx'`: that's expected, and it's step 5 of this activity.
-- `pip freeze | grep httpx` (Windows: `pip freeze | findstr httpx`) shows the exact version to pin.
-- `uvicorn: command not found` usually means `.venv` isn't activated in this terminal.
-- `.venv` already got committed? Run `git rm -r --cached .venv`, then commit again.
-- Pushed but nothing happened? Make sure you pushed to `trip-app`, not `main`.
+- **The total is off:** look for two rows with the same date, description, payer and amount.
+- **Arjun's balance is off:** a share is the amount divided by the number of names in `split_between`. Arjun isn't in every row.
+- **Nothing happened after committing:** make sure the commit went to `trip-app`, not `main`. The branch picker at the top left of the file view shows which branch you're on.
 
 </details>

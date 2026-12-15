@@ -4,6 +4,7 @@ The Goa trip app is running. You've built an API that keeps the trip's money str
 
 Here's what you did:
 
+- Read real, messy data before writing code, and found why two copies disagreed
 - Set up a project that runs the same on every machine (venv, pinned requirements)
 - Designed REST endpoints with the right methods and status codes
 - Validated input, including money, and split it without losing a paisa
@@ -16,7 +17,7 @@ Copy this into your AI app (ChatGPT, Claude, Copilot Chat or any other). It's fo
 
 ```text
 I just built a small FastAPI + SQLAlchemy expense-splitting API. Topics covered:
-virtual environments and pinned requirements; scripts vs servers; REST methods and
+reading messy data before coding; virtual environments and pinned requirements; scripts vs servers; REST methods and
 status codes (201, 404, 409, 422); PUT vs PATCH; Pydantic validation; Decimal vs
 float for money; writing behaviour tests; SQLAlchemy models and relations; Alembic
 migrations.

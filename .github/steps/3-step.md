@@ -1,10 +1,10 @@
-## Step 3: Make the trip group
+## Step 3: From script to server
 
-Create the Goa trip group and read it back.
+Arjun has a bill-splitting script. Start the API, make /health answer, and turn the script into an endpoint.
 
-**Kind of "why" in this step:** Trade-offs: 201 vs 200, and 404 vs an empty 200.
+**Kind of "why" in this step:** Under the hood: what a script vs a server remembers between calls.
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following step 1. See the step table in the objectives note. -->
+<!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
 ### 📖 Theory: TODO
 

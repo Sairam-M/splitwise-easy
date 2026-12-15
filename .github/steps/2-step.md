@@ -1,21 +1,64 @@
-## Step 2: From script to server
+## Step 2: Join the project
 
-Arjun has a bill-splitting script. Turn it into an endpoint.
+You were right: ₹1,300, and a dinner entered twice. The friends are convinced. No more spreadsheets.
 
-**Kind of "why" in this step:** Under the hood: what a script vs a server remembers between calls.
+> **Arjun:** I started the app before the trip. Setup notes are in `SETUP.md`. It all works on my laptop.
+>
+> **Priya:** I followed those notes and the tests crash. 😕
+>
+> **Arjun:** Weird. Works for me!
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following step 1. See the step table in the objectives note. -->
+Time to set the project up on *your* laptop and find out who's right this time.
 
-### 📖 Theory: TODO
+**Kind of "why" in this step:** under the hood. You'll see what a virtual environment actually isolates, and why "works on my machine" happens.
 
-### ⌨️ Activity: TODO
+### 📖 Theory: virtual environments and pinned packages
 
-1. TODO
-1. Run `python -m pytest tests/test_step_02_app.py tests/test_step_02_why.py`, then commit and push to `trip-app`.
+Python installs packages into a folder called `site-packages`. Without a virtual environment, every project on your machine shares one. Install something once for any project, and every other project quietly "has" it too.
+
+A **virtual environment** (`.venv`) is a private package folder for one project. When you *activate* it, `python` and `pip` in that terminal point inside `.venv`, and only what this project lists is there.
+
+`requirements.txt` is that list. An exact pin like `fastapi==0.168.1` means everyone (you, Priya, and the checker that grades your work) installs the same thing. If a package is on someone's machine but missing from this file, it works for them and breaks for everyone else.
+
+### ⌨️ Activity: set it up, find the bug, fix it for everyone
+
+1. Clone **your copy** to your laptop. On your copy's page, click the green **Code** button and copy the HTTPS URL.
+
+    ```bash
+    git clone https://github.com/<your-username>/<your-copy>.git
+    cd <your-copy>
+    ```
+
+1. Your work from step 1 is on the `trip-app` branch. Switch to it, and stay on it for the rest of the course.
+
+    ```bash
+    git switch trip-app
+    ```
+
+1. Open `SETUP.md` and follow Arjun's notes. When you run the tests, read the error carefully. Priya was right.
+
+1. Work out why it works for Arjun and not for you. The error names a missing package. Your `.venv` only has what `requirements.txt` lists, and Arjun had installed it on his machine long ago, outside any venv.
+
+1. Fix it for everyone. Install the missing package in your `.venv`, then add it to `requirements.txt` with its exact version. Run the setup tests again until they pass.
+
+1. Run `git status`. Git wants to commit `.venv`, with thousands of files. Add `.venv` to `.gitignore` so it doesn't. Your `.venv` was built for your machine (your paths, your OS), so it's useless anywhere else. `requirements.txt` is what you share, and everyone builds their own `.venv` from it.
+
+1. Commit and push.
+
+    ```bash
+    git add -A
+    git commit -m "Pin httpx2 and ignore .venv"
+    git push
+    ```
+
+1. Come back to this issue. Mona checks your work and posts step 3.
 
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
-- TODO
+- **`git switch trip-app` fails:** run `git fetch` first, then try again.
+- **Finding the exact version:** `pip freeze | grep httpx2` (Windows: `pip freeze | findstr httpx2`).
+- **`.venv` already got committed:** run `git rm -r --cached .venv`, then commit again.
+- **Pushed but nothing happened:** check `git branch` shows `* trip-app`, not `main`.
 
 </details>

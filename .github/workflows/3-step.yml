@@ -1,5 +1,5 @@
 name: Step 3
-# Make the trip group
+# From script to server
 
 on:
   push:

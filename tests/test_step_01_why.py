@@ -1,24 +1,11 @@
-"""Step 1 why (under the hood): a virtual environment belongs to one machine."""
+"""Step 1 why (explain it back): why Arjun and Kabir disagree."""
 
-import subprocess
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
+import trip_facts
 
 
-def test_venv_is_ignored_by_git():
-    lines = [l.strip().rstrip("/") for l in (ROOT / ".gitignore").read_text().splitlines()]
-    assert ".venv" in lines, (
-        "Add .venv to .gitignore. It holds paths and binaries built for your machine, "
-        "so it won't work on anyone else's. requirements.txt is what you share."
-    )
-
-
-def test_venv_is_not_committed():
-    tracked = subprocess.run(
-        ["git", "ls-files", ".venv"], cwd=ROOT, capture_output=True, text=True
-    ).stdout.strip()
-    assert tracked == "", (
-        ".venv is committed. Remove it from git with `git rm -r --cached .venv`, "
-        "then commit again."
+def test_found_the_duplicate():
+    assert trip_facts.DUPLICATE_ID is not None, "Fill in DUPLICATE_ID in trip_facts.py."
+    assert trip_facts.DUPLICATE_ID == 7, (
+        "Not quite. Look for two rows with the same date, description, payer "
+        "and amount. Which one came later?"
     )

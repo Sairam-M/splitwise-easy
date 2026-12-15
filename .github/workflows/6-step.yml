@@ -1,5 +1,5 @@
 name: Step 6
-# Split money without losing paise
+# Record an expense, safely
 
 on:
   push:

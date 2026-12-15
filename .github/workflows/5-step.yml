@@ -1,5 +1,5 @@
 name: Step 5
-# Record an expense, safely
+# Add the five friends
 
 on:
   push:
