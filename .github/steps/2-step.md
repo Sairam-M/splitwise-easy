@@ -1,16 +1,18 @@
 ## Step 2: Join the project
 
-You were right: ₹1,300, and a dinner entered twice. The friends are convinced. No more spreadsheets.
+<!-- Kind of why (for authors): Under the hood: what a virtual environment isolates, and why "works on my machine" happens -->
 
-> **Arjun:** I started the app before the trip. Setup notes are in `SETUP.md`. It all works on my laptop.
+You were right: ₹1,300, and a beach-shack dinner that somehow got paid for twice.
+
+> **Kabir:** Okay, okay, I'll delete my copy 😅
 >
-> **Priya:** I followed those notes and the tests crash. 😕
+> **Arjun:** Told you! So, no more spreadsheets? I actually started the app before the trip. The setup notes are in `SETUP.md`, and it all runs fine on my laptop.
 >
-> **Arjun:** Weird. Works for me!
+> **Priya:** Umm… I followed those notes last night and the tests crashed 😕
+>
+> **Arjun:** Really? It works perfectly for me! Can you take a look when you get a chance?
 
 Time to set the project up on *your* laptop and find out who's right this time.
-
-**Kind of "why" in this step:** under the hood. You'll see what a virtual environment actually isolates, and why "works on my machine" happens.
 
 ### 📖 Theory: virtual environments and pinned packages
 

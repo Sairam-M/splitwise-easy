@@ -2,7 +2,7 @@
 
 "I paid for dinner." Validate it before trusting it.
 
-**Kind of "why" in this step:** Under the hood: what Pydantic checks before your code runs.
+<!-- Kind of why (for authors): Under the hood: what Pydantic checks before your code runs -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

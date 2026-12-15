@@ -1,18 +1,20 @@
 ## Step 1: Read the mess
 
+<!-- Kind of why (for authors): Explain it back: pin down the real numbers and why two copies disagree -->
+
 Five friends just got back from Goa: Arjun, Priya, Kabir, Meera and Rohan. Nobody agrees on who owes what.
 
-> **Arjun:** I've put the whole trip in a sheet. By my count, you all owe me ₹1,300.
+> **Arjun:** Okay, I finally put the whole trip into one sheet 📊 By my count, you all owe me ₹1,300. No rush… but also, a little rush 😄
 >
-> **Kabir:** My copy says ₹100. 🤷
+> **Kabir:** Hang on, I've got a copy too, and mine says ₹100?
 >
-> **Arjun:** Then one of us is wrong. Can someone check before we pay anyone?
+> **Meera:** Same trip, same sheet, two answers. Classic us.
 >
-> **Priya:** That's why Arjun started building us an app. Until then, the sheet is in the repo.
+> **Arjun:** Before anyone pays anyone, can someone who's good with numbers take a look?
+>
+> **Priya:** You're the Python person here. Want to settle this one? The sheet's in the repo Arjun set up for that app he keeps promising us 😉
 
-You know a bit of Python, so it's your job to check. Before writing any code, find out what the trip *actually* cost and who's right.
-
-**Kind of "why" in this step:** explain it back. You'll show you understand the problem by pinning down its real numbers and finding why two copies of the same sheet disagree.
+So the group's looking at you. Before writing any code, find out what the trip *actually* cost and who's right.
 
 ### 📖 Theory: understand the problem before the code
 
@@ -39,13 +41,13 @@ Everything in this step happens on GitHub. You don't need to set anything up yet
 
 1. Open `trip_facts.py` and click the ✏️ pencil icon to edit it. Replace each `None` with your answer.
 
-1. Before you save, there's this from Arjun:
+1. Before you save, a message pops up from Arjun:
 
-    > **Arjun:** Hey, please don't change things on `main`. That's where my code lives, and I don't want surprises.
+    > **Arjun:** Oh, one small favour before you save anything: could you keep your changes off `main`? That's where my app code lives, and I'd hate for us to trip over each other.
     >
-    > **You:** Fair. I'll work on my own branch, then.
+    > **You:** Makes sense. I'll work on a branch of my own.
     >
-    > **Arjun:** Perfect. Call it `trip-app`, and keep all your work there.
+    > **Arjun:** You're the best 🙌 Call it `trip-app`? Then everything you do stays in one place, and we can bring it into `main` when it's ready.
 
     A **branch** is your own line of changes. Work on `trip-app` can't break what's on `main`, and it can be merged in later.
 

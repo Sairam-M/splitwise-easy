@@ -2,7 +2,7 @@
 
 Bugs will come. Write tests that catch them first.
 
-**Kind of "why" in this step:** Trade-offs: testing behaviour vs testing code.
+<!-- Kind of why (for authors): Trade-offs: testing behaviour vs testing code -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

@@ -2,7 +2,7 @@
 
 Add members, block duplicates, rename the group.
 
-**Kind of "why" in this step:** Trade-offs: PUT vs PATCH.
+<!-- Kind of why (for authors): Trade-offs: PUT vs PATCH -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
