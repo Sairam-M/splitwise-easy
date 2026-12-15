@@ -12,9 +12,9 @@ Five friends just got back from Goa: Arjun, Priya, Kabir, Meera and Rohan. Nobod
 >
 > **Arjun:** Before anyone pays anyone, can someone who's good with numbers take a look?
 >
-> **Priya:** You're the Python person here. Want to settle this one? The sheet's in the repo Arjun set up for that app he keeps promising us 😉
+> **Priya:** We need someone who knows a bit of Python. The sheet's in the repo Arjun set up for that app he keeps promising us 😉
 
-So the group's looking at you. Before writing any code, find out what the trip *actually* cost and who's right.
+That's you. Before writing any code, find out what the trip *actually* cost and who's right.
 
 ### 📖 Theory: understand the problem before the code
 
@@ -44,12 +44,8 @@ Everything in this step happens on GitHub. You don't need to set anything up yet
 1. Before you save, a message pops up from Arjun:
 
     > **Arjun:** Oh, one small favour before you save anything: could you keep your changes off `main`? That's where my app code lives, and I'd hate for us to trip over each other.
-    >
-    > **You:** Makes sense. I'll work on a branch of my own.
-    >
-    > **Arjun:** You're the best 🙌 Call it `trip-app`? Then everything you do stays in one place, and we can bring it into `main` when it's ready.
 
-    A **branch** is your own line of changes. Work on `trip-app` can't break what's on `main`, and it can be merged in later.
+    A **branch** is your own line of changes. Work on a branch can't break what's on `main`, and it can be merged in later when it's ready. You'll use one branch, `trip-app`, for the whole course.
 
 1. Click **Commit changes…**. In the dialog, choose **Create a new branch for this commit**, name it `trip-app`, and click **Propose changes**. GitHub may then offer to open a pull request. You don't need one yet, so you can leave that page.
 
