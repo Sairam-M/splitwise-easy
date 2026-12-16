@@ -2,11 +2,33 @@
 
 <!-- Kind of why (for authors): Under the hood: what a server is, how a request reaches a function, and that the docs page is generated from the code -->
 
-The project runs on your laptop now. Over in the group chat:
+The project runs on your laptop now. Over in the group chat, Arjun has gone quiet, and the questions keep coming.
 
-> **Meera:** Okay, real talk. I'm not a developer 🙈 I can't do venvs and scripts every time I want to know what I owe. Can't we just have an *app*?
+> **Rohan:** Arjun, what was my share of the villa again?
 >
-> **Arjun:** That's the plan! My splitter is just a script for now, and only I can run it. The app is the start of something you can all use.
+> **Meera:** And the parasailing? 🪂
+>
+> **Arjun:** On a call for the next hour 🙈 You've got the project now, can you run my splitter for them? `python -m scripts.split AMOUNT PEOPLE`
+
+### ⌨️ Activity: run Arjun's script
+
+1. In your project folder, with `.venv` active and on `trip-app`, work out Rohan's villa share (₹30,000 between 5).
+
+    ```bash
+    python -m scripts.split 30000 5
+    ```
+
+1. Now Meera's parasailing (₹3,600 between 3).
+
+    ```bash
+    python -m scripts.split 3600 3
+    ```
+
+1. Post the numbers back in the chat. It works, but every answer had to go through someone with the project set up.
+
+> **Meera:** Thanks! But okay, real talk. I'm not a developer 🙈 I can't do venvs and scripts every time I want to know what I owe. Can't we just have an *app*?
+>
+> **Arjun:** Back! That's the plan. The script is a stopgap. The app is the start of something you can all use.
 >
 > **Priya:** Then before we help build it, walk us through what you've set up so far. What's actually in there?
 >
