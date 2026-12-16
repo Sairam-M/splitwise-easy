@@ -4,9 +4,7 @@
 
 The app can make groups, and says so with a 201. Back in the group chat:
 
-> **Meera:** So the Goa group exists… but who's in it? 👀
->
-> **Priya:** That matters more than it sounds. My villa only splits right if the app knows *exactly* who was in Goa. ₹30,000 ÷ 5, not ÷ 4, not ÷ 6.
+> **Priya:** So the Goa group exists… but who's in it? 👀 That matters more than it sounds. My villa only splits right if the app knows *exactly* who was in Goa. ₹30,000 ÷ 5, not ÷ 4, not ÷ 6.
 >
 > **Kabir:** And it had better not let anyone in twice. Last time a *bill* got counted twice in my copy of the sheet. I don't want a *person* counted twice 🙈
 >
@@ -20,9 +18,9 @@ The app can make groups, and says so with a 201. Back in the group chat:
 
 > **Priya:** But add them to *which* group? There'll be Goa and the flat.
 >
-> **Arjun:** The group's id goes right into the path: `/groups/1/members` reads like a sentence, "the members of group 1". For the flat, it's `/groups/2/members`.
+> **Arjun:** The group's id goes right into the path: `/groups/1/members`, "the members of group 1", the way a folder name goes in a file path. Not in the query string: that's for inputs to a question, like `/split`.
 
-A part of the path that changes is a **path parameter**. Write it in curly brackets in the decorator, like `{group_id}`, and whatever is in that part of the URL is handed to the function parameter with the same name. Group ids are whole numbers, like the keys in `groups`, so it gets the `int` type hint.
+A part of the path that changes is a **path parameter**. Write it in curly brackets in the decorator, like `{group_id}`, and that part of the URL is handed to the function parameter with the same name. Group ids are whole numbers, like the keys in `groups`, so it gets the `int` type hint.
 
 1. Add the endpoint:
 
@@ -36,9 +34,7 @@ A part of the path that changes is a **path parameter**. Write it in curly brack
 
 1. Start the server. In `/docs`, create the Goa trip (group 1). Then open `POST /groups/{group_id}/members`: `/docs` shows a `group_id` box for the path parameter and a body box for the member. Add the five friends to group 1, one body each: `{"name": "Arjun"}`, then Priya, Kabir, Meera and Rohan. Each answers `201`, and the last answer lists all five in `"members"`.
 
-> **Priya:** Why `/groups/1/members`, and not `/members?group=1`, like `/split`?
->
-> **Arjun:** `/split` works out an answer from inputs, so they go in the query string. Group 1 is one thing that already exists, so it goes in the path, the way a folder name goes in a file path. Anyway, now that all five of us are in, try Kabir's worry: add me again.
+> **Arjun:** Once all five of us are in, try Kabir's worry: add me again.
 
 ### ⌨️ Activity: count Arjun twice
 
@@ -64,17 +60,19 @@ A part of the path that changes is a **path parameter**. Write it in curly brack
 
 ### ⌨️ Activity: refuse duplicates
 
-1. In `add_member()`, before the append, check whether the new name, cleaned up, matches any existing member's name, cleaned up. If it does, raise the code Arjun named. To answer with an error code yourself, **raise** an `HTTPException` (`raise` is how Python stops a function with an error, and FastAPI turns this one into an answer with your code and message):
+1. In `add_member()`, before the append, check whether the new name, cleaned up, matches any existing member's name, cleaned up. Clean names up only to compare: save the name as it was typed. If it matches, answer with the code Arjun named, like this:
 
     ```python
-    raise HTTPException(status_code=409, detail="Arjun is already in this group")
+    raise HTTPException(status_code=409, detail=f"{member.name} is already in this group")
     ```
 
-    Import it next to `FastAPI`: `from fastapi import FastAPI, HTTPException`. Make the `detail` use the actual name.
+    Import it next to `FastAPI`: `from fastapi import FastAPI, HTTPException`. The `f` before the quotes lets you put a variable inside `{}`, so the message names whoever was refused.
 
 1. Saving restarted the app, so create the Goa trip again and add `{"name": "Arjun"}`: `201`.
 
 1. Now try all three of the friends' versions: `{"name": "Arjun"}`, Rohan's `{"name": " Arjun"}` (with a space before the `A`) and Kabir's `{"name": "ARJUN"}`. All three are refused with `409` and your message. Add `{"name": "Priya"}`: `201`, and `"members"` shows Arjun once and Priya.
+
+You've seen errors stop code before: the `TypeError` in step 4's `share()` was Python **raising** an error that nothing handled, so FastAPI answered 500. `raise` stops the function right there, like `return` does, so the `append` below never runs. The difference is that `HTTPException` is an error FastAPI expects: it turns it into an answer with your code and message, instead of a 500.
 
 > **Priya:** If it says no to all three, the villa stays ₹6,000 each and Arjun pays once 🙌
 >
