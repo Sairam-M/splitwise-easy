@@ -1,96 +1,84 @@
 ## Step 3: Meet the API
 
-<!-- Kind of why (for authors): Under the hood: what uvicorn and FastAPI do with a request, and that the docs page is generated from your code -->
+<!-- Kind of why (for authors): Under the hood: what a server is, how a request reaches a function, and that the docs page is generated from the code -->
 
-The project runs on your laptop now. Meanwhile, the group chat hasn't stopped.
+The project runs on your laptop now. Over in the group chat:
 
-> **Rohan:** Arjun, what was my share of the villa again?
+> **Meera:** Okay, real talk. I'm not a developer 🙈 I can't do venvs and scripts every time I want to know what I owe. Can't we just have an *app*?
 >
-> **Meera:** And the parasailing? 🪂
+> **Arjun:** That's the plan! My splitter is just a script for now, and only I can run it. The app is the start of something you can all use.
 >
-> **Kabir:** Same question as Rohan, but for the beach-shack dinner 🙏
+> **Priya:** Then before we help build it, walk us through what you've set up so far. What's actually in there?
 >
-> **Arjun:** One at a time please 😅 Running my script for each of you…
+> **Arjun:** Easiest way is to run it. Start it up and I'll explain as you go 👇
 
-### ⌨️ Activity: run Arjun's script
+### ⌨️ Activity: start it up
 
-1. In your project folder, with `.venv` active and on `trip-app`, run Arjun's script for the villa.
-
-    ```bash
-    python -m scripts.split 30000 5
-    ```
-
-It works, but only on Arjun's laptop, and only when Arjun is there to run it.
-
-> **Meera:** Can't I just check it myself? From my phone, whenever I want, without waking Arjun up?
->
-> **Arjun:** That's literally what the app is for. It can't do much yet, but it runs. Try it!
-
-### ⌨️ Activity: start the server
-
-1. Start the app.
+1. In your project folder, with `.venv` active and on `trip-app`, start the app.
 
     ```bash
     uvicorn app.main:app --reload
     ```
 
-    Your terminal doesn't come back. The command hasn't finished, and it isn't stuck either.
+> **Priya:** It's just… sitting there. Did it hang?
+>
+> **Arjun:** Nope! That's **uvicorn**, a *server*. Unlike a script, it doesn't do one job and quit. It starts, then waits for requests, for as long as it's running. Open `/health` in your browser.
 
-1. Open http://127.0.0.1:8000/health in your browser. You get back `{}`.
+1. Open http://127.0.0.1:8000/health. You get back `{}`.
 
-### 📖 Theory: what just started
+1. Now look at the terminal where uvicorn is running. A new line appeared, something like `"GET /health HTTP/1.1" 200 OK`. That's your request arriving at the server.
 
-**uvicorn** is a *server*: a program that starts once, then keeps running and waits. It listens at an address (`127.0.0.1:8000` means "this computer, door number 8000"). Each time a request arrives, it hands the request to your app and sends the answer back. That's why your terminal didn't come back: uvicorn is waiting for the next request.
+### ⌨️ Activity: poke at it
 
-That's the difference from Arjun's script. A script runs when someone types the command, does one job and exits. A server is always there, so anyone who can reach it can ask it something at any time. Today that's your browser. One day it could be Meera's phone.
+1. Ask the same thing two more ways, and watch a new line appear in the server's terminal each time:
+    - Open http://127.0.0.1:8000/docs, a page FastAPI builds for every app. Open `GET /health`, click **Try it out**, then **Execute**.
+    - Open a *second* terminal (the first is busy running the server) and use `curl`, a small program that sends a request from the command line:
 
-### ⌨️ Activity: ask it three ways
+        ```bash
+        curl http://127.0.0.1:8000/health
+        ```
 
-The same request, from three places:
+> **Meera:** So the browser, that docs page and the terminal all just… ask the same URL?
+>
+> **Arjun:** Exactly. A request is just a URL sent to the server, and any program can send one. One day it'll be an app on your phone.
 
-1. **The browser's address bar:** you just did this with `/health`.
+1. Stop the server with `Ctrl+C`, then refresh `/health` in the browser. It can't connect. Start uvicorn again and refresh: it's back.
 
-1. **The docs page:** open http://127.0.0.1:8000/docs. FastAPI builds this page for every app. Open `GET /health`, click **Try it out**, then **Execute**.
+> **Meera:** So it only works while that thing is running?
+>
+> **Arjun:** Yep. No running server, no answer.
 
-1. **The terminal:** open a *second* terminal (the first one is busy running the server) and use `curl`, a small program that sends a request from the command line.
+1. Try a path nobody has written yet: http://127.0.0.1:8000/hello. You get `{"detail":"Not Found"}`.
 
-    ```bash
-    curl http://127.0.0.1:8000/health
-    ```
+> **Priya:** So where do the URLs that *do* work come from?
+>
+> **Arjun:** From the code. Open `app/main.py`.
 
-All three get the same `{}`. A request is just a URL sent to the server, and any program can send one.
+### ⌨️ Activity: find the URL in the code
 
-### 📖 Theory: reading `app/main.py`
+`app/main.py` is short. `app = FastAPI(...)` creates the app: **FastAPI** is the framework that turns ordinary Python functions into things the server can answer. That's what `app.main:app` in your uvicorn command points to.
 
-Open `app/main.py`. It's short:
+Above `def health():` there's `@app.get("/health")`. In Python, a line like this is called a **decorator**. Here it tells FastAPI which URL this function answers. Whatever the function returns is sent back as JSON. A URL plus the function behind it is called an **endpoint**.
 
-- `app = FastAPI(...)` creates the app. **FastAPI** is the framework that turns ordinary Python functions into things a server can answer. `app.main:app` in your uvicorn command means "the `app` object inside `app/main.py`".
-- `@app.get("/health")` is the line above the function. In Python this is called a **decorator**. Here it tells FastAPI: "when a request comes in for `/health`, call this function." (`get` is the kind of request; there's more on that in the next step.)
-- `def health():` is a normal function. Whatever it returns, FastAPI sends back as JSON. Right now that's `{}`.
+1. Change `"/health"` in that line to `"/ping"` and save. Open `/health`: it's not found now. Open `/ping`: it answers. You didn't restart anything, because `--reload` restarts the app whenever you save.
 
-A path plus the function that answers it is called an **endpoint**.
+1. Change it back to `"/health"`.
 
 ### ⌨️ Activity: make it say something
 
-1. Change `health()` to return `{"status": "ok", "app": "splitwise"}`. Save the file.
+1. Make `health()` return `{"status": "ok", "app": "splitwise"}`, then refresh `/health`.
 
-1. Refresh http://127.0.0.1:8000/health. You don't need to restart anything: `--reload` noticed the change and restarted the app for you.
+> **Meera:** "ok"… but what's this /health thing even *for*? 🤔
+>
+> **Arjun:** Real apps get checked by monitoring tools every few seconds: "are you alive?" If it stops answering, someone gets alerted. Hmm, the docs page doesn't say any of that, though.
 
-> **Priya:** Okay, it says ok. But what *is* /health for? The docs page doesn't say anything about it 🤔
+1. Add a one-line docstring as the first line inside `health()`. For example: `"""Says the server is up. Monitoring tools call this every few seconds."""`
 
-1. Add a one-line docstring as the first line inside `health()`, explaining what it's for. For example: `"""Says the server is up. Monitoring tools call this every few seconds."""`
-
-1. Refresh `/docs` and open `GET /health`. Your sentence is there.
-
-### 📖 Theory: the docs page is built from your code
-
-Nobody wrote the docs page by hand. FastAPI reads your code (each decorator's path, each function's name and docstring) and builds `/docs` from it. Change the code and the docs change with it, so they never drift out of date.
-
-As for what `/health` is for: in real systems, hosting platforms and monitoring tools call it every few seconds just to ask "are you alive?". If it stops answering, someone gets alerted.
+1. Refresh `/docs` and open `GET /health`. Your sentence is there. Nobody writes that page by hand: FastAPI builds it from your code (each URL, each function, each docstring), so it never falls out of date.
 
 ### ⌨️ Activity: check and push
 
-1. Stop the server with `Ctrl+C` in its terminal. Then run this step's tests.
+1. Stop the server with `Ctrl+C`. Then run this step's tests.
 
     ```bash
     python -m pytest tests/test_step_03_app.py tests/test_step_03_why.py
