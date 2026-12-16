@@ -2,7 +2,7 @@
 
 <!-- Kind of why (for authors): Trade-offs: 409 vs 422 for a request that clashes with existing data, and 404 vs a 500 or an empty 200 for something that doesn't exist -->
 
-The plan is pinned in `PLAN.md`, and every endpoint is in `/docs`, answering "Not built yet". Back in the group chat:
+The plan is in `PLAN.md`, and the group has read it. Back in the group chat:
 
 > **Priya:** 13 days to rent day 😬
 >
@@ -16,13 +16,27 @@ The plan is pinned in `PLAN.md`, and every endpoint is in `/docs`, answering "No
 >
 > **Arjun:** And you took the notes, so you know the plan best: members and the group page are yours. Rohan's two open questions get answered there.
 
-### ⌨️ Activity: fill in the members stub
+### ⌨️ Activity: build "put people in a group"
+
+Your first row of the contract: `POST /groups/{group_id}/members`, with a body like `{"name": "Arjun"}`.
 
 1. In `create_group()`, give every new group an empty members list: `"members": []` next to its id and name.
 
-1. Replace the `raise` in your `add_member()` stub with the real thing: append the member's name to that group's `"members"` list, and return the group. Keep the `201`.
+1. Add a `NewMember` shape with a `name`, like `NewGroup`.
 
-1. Start the server. In `/docs`, create the Goa trip (group 1), then add the five friends to it, one body each: `{"name": "Arjun"}`, then Priya, Kabir, Meera and Rohan. Each answers `201`, and the last answer lists all five in `"members"`.
+1. Add the endpoint, below `create_group()`:
+
+    ```python
+    @app.post("/groups/{group_id}/members", status_code=201)
+    def add_member(group_id: int, member: NewMember):
+        """Adds one person to a group."""
+    ```
+
+    The path has the blank from the plan, `{group_id}`, and the function has a parameter with the same name. That's how FastAPI fills it in: whatever number is in that spot of the URL arrives as `group_id`. The names must match. The `int` type hint works just like in step 4, and `member` is the body, like `group` in `create_group()`.
+
+1. Your turn: write the body of `add_member()`. Append the member's name to that group's `"members"` list, and return the group.
+
+1. Start the server. In `/docs`, create the Goa trip (group 1). Then open `POST /groups/{group_id}/members`, type `1` for `group_id`, and add the five friends, one body each: `{"name": "Arjun"}`, then Priya, Kabir, Meera and Rohan. Each answers `201`, and the last answer lists all five in `"members"`.
 
 > **Kabir:** 🐞 **Bug report #1**
 > **Try:** add Arjun to Goa a second time.
@@ -47,13 +61,17 @@ The plan is pinned in `PLAN.md`, and every endpoint is in `/docs`, answering "No
 
 ### ⌨️ Activity: fix bug #1
 
-1. In `add_member()`, before the append, check whether the name is already in that group's members. If it is, raise an `HTTPException` with the code Arjun named, the same way your stubs raise 501. Make the `detail` name the person:
+To answer with an error code yourself, you **raise** an `HTTPException`. FastAPI turns it into an answer with your code and message, and `raise` stops the function right there: nothing below it runs, so Arjun never gets appended.
 
-    ```python
-    detail=f"{member.name} is already in this group"
-    ```
+```python
+raise HTTPException(status_code=409, detail=f"{member.name} is already in this group")
+```
 
-    The `f` before the quotes lets you put a variable inside `{}`.
+The `f` before the quotes lets you put a variable inside `{}`, so the message names the person.
+
+1. Add `HTTPException` to your import: `from fastapi import FastAPI, HTTPException`.
+
+1. In `add_member()`, before the append, check whether the name is already in that group's members. If it is, raise the `409` above.
 
 1. Saving restarted the app, so create the Goa trip again and add Arjun: `201`. Add Arjun again: `409`, with your message.
 
@@ -61,9 +79,9 @@ The plan is pinned in `PLAN.md`, and every endpoint is in `/docs`, answering "No
 
 > **Meera:** Okay, my turn. I'm not paying anyone anything until I can *see* who's in Goa. A link I can open, with the names on it 👀
 
-### ⌨️ Activity: fill in the group page
+### ⌨️ Activity: build "see who's in a group"
 
-1. Replace the `raise` in `get_group()`: return that group from `groups`.
+1. Your turn: add `GET /groups/{group_id}` from the contract. Call the function `get_group()`, give it a one-line docstring, and return that group from `groups`.
 
 1. Saving emptied `groups`, so create the Goa trip and add Meera and Rohan. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip","members":["Meera","Rohan"]}`. That's the Goa group's own link.
 
@@ -133,6 +151,8 @@ The plan is pinned in `PLAN.md`, and every endpoint is in `/docs`, answering "No
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
+- **`422` with `"Field required"` and `"query"`:** the name in `{}` doesn't match the function parameter, so FastAPI looks for it in the query string instead. `{group_id}` needs `group_id: int`.
+- **`NameError: name 'HTTPException' is not defined`:** change the import to `from fastapi import FastAPI, HTTPException`.
 - **`KeyError: 'members'`:** `create_group()` isn't giving new groups `"members": []`. Check that line.
 - **Filling in `add_member()`:** `groups[group_id]["members"].append(member.name)`, then `return groups[group_id]`.
 - **`KeyError: 1` when adding:** group 1 doesn't exist yet. Saving restarted the app, so create the Goa trip again first.
