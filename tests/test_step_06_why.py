@@ -1,41 +1,41 @@
-"""Step 6 why: a path identifies a record, a stub must not pretend to work, and pydantic checks a whole expense."""
+"""Step 6 why: a path picks out a thing, a query string narrows a list, the method is the verb, and balances are worked out."""
 
-from fastapi.testclient import TestClient
+import re
+from pathlib import Path
 
-from app.main import app
-
-client = TestClient(app, raise_server_exceptions=False)
-
-
-def parameters(method, path):
-    return {p["name"]: p for p in app.openapi()["paths"][path][method].get("parameters", [])}
+PLAN = Path(__file__).resolve().parent.parent / "PLAN.md"
 
 
-def test_a_group_is_identified_by_its_path():
-    params = parameters("get", "/groups/{group_id}")
-    assert params.get("group_id", {}).get("in") == "path", (
-        "Show a group should take group_id from the path: /groups/{group_id}. "
-        "The name in {} and the function parameter must match."
-    )
-    assert params["group_id"]["schema"].get("type") == "integer", (
-        "group_id should have the int type hint. Ids are whole numbers."
-    )
+def planned_requests():
+    found = []
+    for line in PLAN.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip().strip("`").strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 4 and cells[2].upper() in {"GET", "POST", "PUT", "PATCH", "DELETE"}:
+            found.append((cells[2].upper(), cells[3]))
+    return found
 
 
-def test_a_stub_does_not_pretend_to_work():
-    group_id = client.post("/groups", json={"name": "Goa trip"}).json()["id"]
-    response = client.get(f"/groups/{group_id}/balances")
-    pretends = response.status_code == 200 and response.json() in (None, {}, [])
-    assert not pretends, (
-        f"GET /groups/{group_id}/balances answered 200 with {response.text}. "
-        "That says it worked when nothing was worked out. A stub should answer 501: not built yet."
-    )
+def test_a_path_picks_out_one_group():
+    for method, path in planned_requests():
+        assert not re.search(r"[?&]id=", path), (
+            f"{method} {path} picks out a group with a query string. "
+            "A query string narrows a list down; the path says which thing: /groups/{group_id}."
+        )
 
 
-def test_an_expense_has_the_agreed_shape():
-    schema = app.openapi()["components"]["schemas"].get("NewExpense")
-    assert schema, "There's no NewExpense shape in /docs. Does add_expense() take one?"
-    fields = schema["properties"]
-    for name in ["description", "amount", "paid_by", "shared_by"]:
-        assert name in fields, f"NewExpense is missing {name}."
-    assert fields["shared_by"].get("type") == "array", "shared_by should be a list of names: list[str]."
+def test_the_method_is_the_verb():
+    for method, path in planned_requests():
+        words = re.split(r"[/?{}_=&]+", path.lower())
+        verbs = [w for w in words if re.match(r"^(add|get|create|show|list|make|delete|update)", w)]
+        assert not verbs, (
+            f"{method} {path} has a verb in its path ({verbs[0]}). "
+            "The method already says the action: POST adds, GET looks."
+        )
+
+
+def test_balances_are_worked_out_not_stored():
+    for method, path in planned_requests():
+        assert not ("balance" in path and method != "GET"), (
+            f"{method} {path} would store a balance. Balances are worked out from the expenses, "
+            "so they can never be out of date: only GET them."
+        )
