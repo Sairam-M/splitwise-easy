@@ -1,7 +1,22 @@
-"""Step 6 why tests: not written yet (author TODO)."""
+"""Step 6 why: a group that doesn't exist is a 404, not a crash or an empty 200."""
 
-import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app, raise_server_exceptions=False)
 
 
-def test_not_written_yet():
-    pytest.fail("Step 6 why tests are not written yet.")
+def test_missing_group_is_404():
+    group = client.post("/groups", json={"name": "Goa trip"}).json()
+    assert client.get(f"/groups/{group['id']}").status_code == 200, (
+        "Make GET /groups/{group_id} work for a real group first."
+    )
+    response = client.get("/groups/99999")
+    assert response.status_code != 500, (
+        "GET /groups/99999 crashed with a 500. A group that doesn't exist isn't a server error."
+    )
+    assert response.status_code == 404, (
+        f"GET /groups/99999 answered {response.status_code} {response.text}. "
+        "There's no such group: which code says that?"
+    )

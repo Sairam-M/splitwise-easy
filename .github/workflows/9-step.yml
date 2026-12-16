@@ -1,5 +1,5 @@
 name: Step 9
-# Write tests that catch bugs
+# Split money without losing paise
 
 on:
   push:

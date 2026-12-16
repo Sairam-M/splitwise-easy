@@ -1,5 +1,5 @@
 name: Step 6
-# Add the five friends
+# Show a group
 
 on:
   push:

@@ -1,8 +1,8 @@
-## Step 11: Change the database without losing data
+## Step 11: Remember everything after a restart
 
-"Can we tag expenses as food?" Add a column without losing anything.
+The app forgets the whole trip on restart. Give it a database.
 
-<!-- Kind of why (for authors): Under the hood: what a migration records -->
+<!-- Kind of why (for authors): Under the hood: the SQL your ORM sends -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

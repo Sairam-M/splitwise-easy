@@ -1,8 +1,8 @@
-## Step 10: Remember everything after a restart
+## Step 10: Write tests that catch bugs
 
-The app forgets the whole trip on restart. Give it a database.
+Bugs will come. Write tests that catch them first.
 
-<!-- Kind of why (for authors): Under the hood: the SQL your ORM sends -->
+<!-- Kind of why (for authors): Trade-offs: testing behaviour vs testing code -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
