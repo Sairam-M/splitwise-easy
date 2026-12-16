@@ -95,7 +95,7 @@ You've now seen four:
 | `422 Unprocessable Content` | The URL is right, but the inputs aren't | Your broken links |
 | `500 Internal Server Error` | The server's own code crashed | `split()` before the type hints |
 
-The 422s came from FastAPI, not from your code. Because of your type hints, it checked the inputs *before* calling `split()` and refused anything that wasn't the right type. Your function only ever sees good numbers. A 500 is different: the request was fine, and the code broke.
+The 422s came from FastAPI, not from your code. Because of your type hints, it checked the inputs *before* calling `split()` and refused anything that wasn't the right type. Your function only ever sees good numbers. A 500 is different: the request was fine, but your code raised an error that nothing caught (here, inside `share()`), so the server answered with a generic 500. Later in the course, you'll catch errors like that yourself and answer with something more helpful.
 
 1. Open http://127.0.0.1:8000/docs and open `GET /split`. Both inputs are listed as required, with their types. Under **Responses** you'll see `200` and `422`. FastAPI worked all of that out from your function.
 
