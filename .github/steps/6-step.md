@@ -1,6 +1,6 @@
 ## Step 6: Plan the app together
 
-<!-- Kind of why (for authors): Trade-offs: design before you build. A path identifies a record and a query string filters; balances are calculated, not stored -->
+<!-- Kind of why (for authors): Trade-offs: design before you build. Balances are calculated, not stored; a path identifies a record and a query string narrows a list -->
 
 The app can make groups now. Back in the group chat:
 
@@ -12,7 +12,7 @@ The app can make groups now. Back in the group chat:
 
 It's Saturday, and everyone's on a call. Arjun has pushed a `PLAN.md` to the repo with what people said in the chat. Pull it up on your copy: you're taking the notes.
 
-> **Arjun:** Right, chai's here. Let's start planning ☕ Three questions, in order. What do we need? What are the *things* the app has to remember? And what can we do with them? Then we put the plan into the code.
+> **Arjun:** Right, chai's here. Let's start planning ☕ Three questions, in order. What do we need? What are the *things* the app has to remember? And what can we do with them? By the end, we'll have one plan everyone builds from.
 
 ### ⌨️ Activity: what do we need?
 
@@ -26,7 +26,7 @@ It's Saturday, and everyone's on a call. Arjun has pushed a `PLAN.md` to the rep
 >
 > **Rohan:** Know when we're all square, so I can stop thinking about it.
 
-1. Open `PLAN.md`. The friends' wishes are under **What we need**. Add one of your own: something you'd want from a bill-splitting app.
+1. Open `PLAN.md`. The friends' wishes are in the table under **What we need**, with who wished for each. Add a row with one of your own: something you'd want from a bill-splitting app.
 
 > **Arjun:** Keep them coming. If one isn't needed to settle Goa by the 1st, we'll park it under **Open questions** and come back to it.
 
@@ -64,41 +64,79 @@ How did you mark Balance? The friends didn't agree either:
 
 That's **data modelling**: deciding which things to store, what each one holds, and what you can work out from the rest instead of storing it twice. Your list of things becomes the app's shapes, like `NewGroup`, and later its database tables.
 
+Here's the model so far. A group holds its members and its expenses, and balances are worked out from the expenses, never stored:
+
+```mermaid
+flowchart LR
+    G["Group<br/>id, name"] --> M["Members<br/>names"]
+    G --> E["Expenses<br/>description, amount,<br/>paid by, shared by"]
+    E -. worked out from .-> B(["Balances<br/>not stored"])
+```
+
+1. Under **Things** in `PLAN.md`, fix anything you marked differently, and note *why* balances are worked out.
+
 ### ⌨️ Activity: what can we do with them?
 
-> **Arjun:** Question three. Each wish becomes a request: a method, a path, a body if it sends data, and the code it answers with. That list is our **contract**, the promise of what the server accepts. Two rows nobody said out loud, though: a group needs people in it, and you need to see who's in it.
-
-The first row is already done, from step 5:
-
-| What | Method | Path | Body | Answers |
-| --- | --- | --- | --- | --- |
-| Make a group | `POST` | `/groups` | `{"name": "Goa trip"}` | `201` |
-
-1. Your turn first: under **Contract** in `PLAN.md`, write a row for each wish, plus Arjun's two: add a member, and show a group. Use what you know: GET or POST, a path, a body, a code. Two wishes might share a row.
-
-> **Kabir:** I've got mine: `GET /group?id=1` to show a group, and `POST /addExpense` for adding a bill. Easy to read!
+> **Arjun:** Question three. Each wish becomes a **request**: a method and a path, plus a body if it sends data. The whole list is our **contract**: the promise of what the server accepts and answers. I added two wishes nobody said out loud, but we'll need them: put people in a group, and see who's in it.
 >
-> **Arjun:** Readable, but it fights the conventions. Two things. A **path identifies** one record, so group 1 is `/groups/1`. A query string **filters** a list, so your "just the bills I paid" is `/groups/1/expenses?paid_by=Kabir`. And the method already says the action. `POST` to `/groups/1/expenses` *is* "add an expense", so `add` in the path says it twice.
+> **Priya:** Wait. If my flat and Goa are both groups, how does the app know which one I mean?
 >
-> **Priya:** And starting every path with the group keeps the flat's bills out of Goa. That's my wish sorted.
+> **Arjun:** Same way the postman knows your flat from the one next door: each has its own number. `/groups/1` is Goa, `/groups/2` is your flat. In the plan we don't know the number yet, so we leave a blank to fill in: `/groups/{group_id}`.
 
-Look at Arjun's paths: `/groups/1` is the Goa trip, and `/groups/2` would be Priya's flat. The word `groups` stays the same, but the number changes with the group you want. A part of the path that changes like that is a **path parameter**. In the contract, you write it as a name in curly brackets, a placeholder for whichever id comes in: `/groups/{group_id}`. It's a bit like a query parameter from step 4, but it sits inside the path, because it says *which* record.
+A part of the path that changes from request to request, like that blank, is a **path parameter**. In the plan, you write it as a name in curly brackets.
+
+Turning a wish into a request comes down to three questions:
+
+1. **Which thing is it about?** That's the path: the thing's name, in plural, like `/groups`. Things that live inside a group go under that group's path: `/groups/{group_id}/...`
+1. **Is it adding something new, or looking?** Adding is `POST`, and it answers `201`. Looking is `GET`, and it answers `200`.
+1. **Does it send data?** Then it has a body, shaped like the thing in your **Things** list.
+
+The first row is already done, from step 5: Priya's wish needs groups, and `POST /groups` makes one.
+
+1. Your turn first: fill in the **Method**, **Path** and **Body** for every other row of the table in `PLAN.md`. Two wishes might need the same request.
+
+<details>
+<summary>Want a second opinion before you compare? 🤖</summary><br/>
+
+Copy this into any AI chat, then paste your `PLAN.md` under it:
+
+```text
+I'm learning to design a REST API. Below is my plan for a bill-splitting app for a group trip: the wishes, the things the app stores, and the request I chose for each wish. Don't rewrite it or give me the answers. Ask me one question at a time about anything that misses a wish or breaks a common REST convention, and let me fix it myself.
+```
+
+</details>
+
+> **Kabir:** I did mine already 😎 `GET /group?id=1` to see a group, and `POST /addExpense` to add a bill. Easy to read!
+>
+> **Arjun:** Easy for *us*. But most APIs follow the same habits, so anyone can guess our paths, and these break two of them. A query string, like the `?amount=` from step 4, is for narrowing a list down: your "just the bills I paid" is `?paid_by=Kabir`. Picking out *one* group is the path's job. And `POST` already means "add", so `addExpense` says it twice.
+
+Here's one request from the contract, taken apart:
+
+```text
+GET  /groups/1/expenses  ?paid_by=Kabir
+ │    │                   └── query string: narrows the list down
+ │    └── path: which thing (group 1's expenses)
+ └── method: what to do (look)
+```
 
 <details>
 <summary>Compare with the group's contract</summary><br/>
 
-| What | Wish | Method | Path | Body | Answers |
-| --- | --- | --- | --- | --- | --- |
-| Make a group | Priya | `POST` | `/groups` | `{"name": "Goa trip"}` | `201` |
-| Add a member | Arjun | `POST` | `/groups/{group_id}/members` | `{"name": "Arjun"}` | `201` |
-| Show a group | Arjun | `GET` | `/groups/{group_id}` | | `200` |
-| Add an expense | Kabir | `POST` | `/groups/{group_id}/expenses` | `{"description": "Villa", "amount": 30000, "paid_by": "Priya", "shared_by": ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]}` | `201` |
-| List expenses | Kabir | `GET` | `/groups/{group_id}/expenses`, optionally `?paid_by=Kabir` | | `200` |
-| Show balances | Meera, Rohan | `GET` | `/groups/{group_id}/balances` | | `200` |
+| Wish | Who | Method | Path | Body |
+| --- | --- | --- | --- | --- |
+| Keep the flat separate from Goa | Priya | `POST` | `/groups` | `{"name": "Goa trip"}` |
+| Put people in a group | Arjun | `POST` | `/groups/{group_id}/members` | `{"name": "Arjun"}` |
+| See who's in a group | Arjun | `GET` | `/groups/{group_id}` | |
+| Add a bill the second I pay | Kabir | `POST` | `/groups/{group_id}/expenses` | `{"description": "Villa", "amount": 30000, "paid_by": "Priya", "shared_by": ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]}` |
+| Show me just the bills I paid | Kabir | `GET` | `/groups/{group_id}/expenses?paid_by=Kabir` | |
+| See what I owe | Meera | `GET` | `/groups/{group_id}/balances` | |
+| Know when we're all square | Rohan | `GET` | `/groups/{group_id}/balances` | |
+
+Every `POST` answers `201`, and every `GET` answers `200`. Balances only have a `GET`: nobody adds a balance, because it's worked out.
 
 </details>
 
-1. Everyone builds against the same contract, so the group agrees on these exact paths. Where yours differ, copy the group's rows into `PLAN.md`.
+1. Everyone builds against the same contract, so the group agrees on these exact paths. Where yours differ, change your rows to match. Your own wish can stay as it is.
 
 > **Rohan:** What happens if someone adds Arjun twice? Or opens a group that doesn't exist?
 >
@@ -109,70 +147,22 @@ Look at Arjun's paths: `/groups/1` is the Goa trip, and `/groups/2` would be Pri
 1. Under **Open questions** in `PLAN.md`, write down Rohan's two questions, and any of your own. They'll get answered as the app gets built.
 
 > **Meera:** I understood the whole app from one table. Who knew 😄
-
-### ⌨️ Activity: put the plan in the code
-
-> **Kabir:** One problem. How do I know what's built and what isn't? I don't want to report a bug on something nobody's started.
 >
-> **Arjun:** Easy. We put every row of the contract into the app *now*, as an empty endpoint. Then `/docs` shows the whole plan, and we fill them in one by one.
+> **Arjun:** That's the plan. Now there's a lot to build, and 2 weeks to rent day. Let's split it up.
 
-An empty endpoint like that is a **stub**. Start with "show a group", because you can try it straight from the address bar.
+### ⌨️ Activity: check and push
 
-1. Add this, below `create_group()`:
-
-    ```python
-    @app.get("/groups/{group_id}")
-    def get_group(group_id: int):
-        """Shows one group and who's in it."""
-        return {"you asked for group": group_id}
-    ```
-
-    `{group_id}` in the path is the placeholder, and the `group_id` parameter receives whatever is in that spot of the URL. The two names must match: that's how FastAPI knows to take it from the path. The `int` type hint works just like in step 4.
-
-1. Start the server and open http://127.0.0.1:8000/groups/1. It answers `{"you asked for group":1}`. Change the `1` to `2`: same function, a different id. Now try `/groups/goa`: a `422`, because `goa` isn't a whole number.
-
-> **Kabir:** Hang on. Nobody's made group 999. I bet it answers `200` for that too 🤨
-
-1. Open http://127.0.0.1:8000/groups/999. Kabir wins: `200`, and `{"you asked for group":999}`.
-
-> **Kabir:** If my phone said "Here's your group!" for a group that doesn't exist, I'd file that as a bug 🐞
-
-Kabir's right: a stub that answers `200` pretends to work. A stub should answer with **501 Not Implemented**: "this is on the plan, but it isn't built yet". To answer with an error code yourself, you **raise** an `HTTPException`, and FastAPI turns it into an answer with your code and message. `raise` stops the function right there: nothing below it runs.
-
-1. Add `HTTPException` to your import: `from fastapi import FastAPI, HTTPException`.
-
-1. Replace the `return` in `get_group()`:
-
-    ```python
-        raise HTTPException(status_code=501, detail="Not built yet")
-    ```
-
-1. Open http://127.0.0.1:8000/groups/1 again: `{"detail":"Not built yet"}`. In `/docs`, `GET /groups/{group_id}` answers `501` too. Kabir knows to leave it alone.
-
-1. Your turn: add stubs for the other four rows. Name them `add_member()`, `add_expense()`, `list_expenses()` and `get_balances()`, each with a one-line docstring, and each raising a `501`. The two `POST` rows make something new, so give them `status_code=201`, like `create_group()`.
-    - `add_member()` needs a body shape, `NewMember`, with a `name`, like `NewGroup`.
-    - `add_expense()` needs a body shape, `NewExpense`, with the four fields from the contract: `description: str`, `amount: float`, `paid_by: str`, and `shared_by: list[str]`, a list of names. Here pydantic pays off: it checks all four fields, and every name inside the list.
-    - `list_expenses()` only needs `group_id` for now. Kabir's `paid_by` filter gets added when expenses are built.
-
-1. Refresh `/docs`. Under `/health` and `/split`, there's the whole plan: the six rows of the contract. Try `POST /groups/{group_id}/members`: type `1` for `group_id`, send `{"name": "Arjun"}`, and it answers `501`. Its **Responses** section still lists `201`: that's the promise in the contract, and the `501` says it isn't kept yet. Scroll to **Schemas** and open `NewExpense`: your four fields, with `shared_by` as a list of text.
-
-1. Run this step's tests. They check that your stubs match the contract and don't pretend to work. If one fails, its message says which row is off: fix it, and run them again.
+1. Run this step's tests. They read your `PLAN.md` and check the contract rows. If one fails, its message says which row is off: fix it, and run them again.
 
     ```bash
     python -m pytest tests/test_step_06_app.py tests/test_step_06_why.py
     ```
 
-> **Arjun:** There's the plan. Now there's a lot to build, and 2 weeks to rent day. Let's split it up.
-
-### ⌨️ Activity: check and push
-
-1. Stop the server with `Ctrl+C`. All this step's tests pass.
-
-1. Commit and push. `PLAN.md` goes with it, so the group has your notes.
+1. Commit and push, so the group has your notes.
 
     ```bash
     git add -A
-    git commit -m "Plan the app, with a stub for every endpoint"
+    git commit -m "Plan the app together"
     git push
     ```
 
@@ -181,10 +171,8 @@ Kabir's right: a stub that answers `200` pretends to work. A stub should answer 
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
-- **`NameError: name 'HTTPException' is not defined`:** change the import to `from fastapi import FastAPI, HTTPException`.
-- **`422` with `"Field required"` and `"query"` when you try a stub:** the name in `{}` doesn't match the function parameter, so FastAPI looks for it in the query string instead. `{group_id}` needs `group_id: int`.
-- **A test says a path is missing:** compare the decorator's method and path with the group's contract, character by character. `/groups/{group_id}/expenses`, not `/groups/{id}/expense`.
-- **A test says a stub pretends to work:** it still returns something. Make it `raise HTTPException(status_code=501, detail="Not built yet")`.
-- **`list[str]` gives a `TypeError`:** you're on an older Python. The course needs Python 3.12 or newer (see the README).
+- **The diagram shows as text:** it draws on GitHub. In VS Code, the preview may not draw it, and that's fine.
+- **A test says a row is missing:** each row needs its method and path on the same line, like `| POST | /groups/{group_id}/members |`. Compare yours with the group's contract, character by character.
+- **A test mentions a verb in a path:** the method already says the action. `/groups/{group_id}/expenses`, not `/groups/{group_id}/addExpense`.
 
 </details>
