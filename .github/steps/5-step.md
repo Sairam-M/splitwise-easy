@@ -1,41 +1,37 @@
 ## Step 5: Make the trip group
 
-<!-- Kind of why (for authors): Trade-offs: 201 vs 200 when something is created -->
+<!-- Kind of why (for authors): Trade-offs: request body vs query string for data that creates something -->
 
 `/split` works, and it's pushed. Back in the group chat:
 
 > **Priya:** Rohan and I want this for our flat bills too. But please don't mix our electricity bill into Goa 😂
 >
 > **Arjun:** Fair! So the app needs **groups**: "Goa trip", "Flat 4B", each with its own people and expenses. First thing: the app has to be able to make one.
+>
+> **Meera:** And one day I can do that from my phone? 📱
+>
+> **Arjun:** That's the plan: an app on your phone that calls these same URLs, instead of a browser.
 
 ### ⌨️ Activity: a URL that makes something
 
-1. In `app/main.py`, add these lines below your imports. `groups` is an ordinary dictionary: it will hold every group, by its id.
+1. In `app/main.py`, add a dictionary below your imports. It will hold every group, by its id.
 
     ```python
-    from pydantic import BaseModel
-
     groups = {}
-
-
-    class NewGroup(BaseModel):
-        name: str
     ```
 
-    `NewGroup` describes the shape of some data. You don't need to know classes for this course: read it as "a NewGroup has a `name`, which is text". `BaseModel` comes from **pydantic**, the library FastAPI uses to check inputs. It's what gave you the 422s in step 4.
-
-1. Add this endpoint at the bottom. Notice it says `@app.post`, not `@app.get`.
+1. Add this endpoint at the bottom. It takes the group's name as a query parameter, just like `/split` in step 4. But notice it says `@app.post`, not `@app.get`.
 
     ```python
     @app.post("/groups")
-    def create_group(group: NewGroup):
+    def create_group(name: str):
         """Creates a group, like "Goa trip"."""
         group_id = len(groups) + 1
-        groups[group_id] = {"id": group_id, "name": group.name}
+        groups[group_id] = {"id": group_id, "name": name}
         return groups[group_id]
     ```
 
-1. Start the server and open http://127.0.0.1:8000/groups in your browser. You get `{"detail":"Method Not Allowed"}`, and the server's terminal shows `405 Method Not Allowed`.
+1. Start the server and open http://127.0.0.1:8000/groups?name=Goa%20trip in your browser (`%20` is how a URL writes a space). You get `{"detail":"Method Not Allowed"}`, and the server's terminal shows a new status code: `405 Method Not Allowed`.
 
 ### 📖 Theory: methods
 
@@ -48,23 +44,62 @@ Your browser's address bar only ever sends GET, and this endpoint only answers P
 
 ### ⌨️ Activity: create the Goa trip
 
-1. Open http://127.0.0.1:8000/docs and open `POST /groups`. Click **Try it out**. There's a **Request body** box with an example in it.
+1. Open http://127.0.0.1:8000/docs and open `POST /groups`. Click **Try it out**, type `Goa trip` in the `name` box, and click **Execute**. Under **Server response** you get `{"id": 1, "name": "Goa trip"}`.
 
-1. Replace the example with `{}` and click **Execute**. Under **Server response** you get `422`, and the body says `"msg": "Field required"` for `name`.
+> **Arjun:** It works! But peek at your server's terminal. Every request gets a line there, URL and all.
 
-The **request body** is where the data for something new travels, as JSON, instead of in the URL. FastAPI checked yours against `NewGroup`, found no `name`, and refused it before `create_group()` ran, just like the 422s in step 4.
+1. Look at the line for your request: `"POST /groups?name=Goa%20trip HTTP/1.1" 200 OK`. The group's name is sitting in the URL.
 
-1. Now send a real one: `{"name": "Goa trip"}`. You get `{"id": 1, "name": "Goa trip"}`, with code `200`. That's how `group.name` works in your function: FastAPI handed it the checked body as `group`.
-
-1. Send `{"name": "Flat 4B"}` too. That's group 2.
-
-> **Priya:** When Meera's phone makes a group one day, how will it know the group really got made, and not just that the request went through?
+> **Kabir:** Later we'll add who's in each group, and expenses with amounts and who paid. All of that in the URL? 😵
 >
-> **Arjun:** There's a status code for exactly that: **201 Created**. 200 just means "OK". 201 means "OK, and something new exists now", so the phone could show "Group created! 🎉" from the code alone. The decorator takes a `status_code=` to set it.
+> **Arjun:** Exactly why it's not how it's done. Here's one expense as a query string:
+>
+> `POST /expenses?group=1&amount=4000&paid_by=Arjun&shared_by=Arjun&shared_by=Priya&shared_by=Kabir`
+>
+> And URLs get written to logs like that one, and saved in browser history. A query string is fine for asking a question, like `/split`. Data that *creates* something goes in the request body.
 
-1. Make `POST /groups` answer `201`, and save.
+### 📖 Theory: the request body
 
-1. Saving restarts the app, so `groups` is empty again. Create the Goa trip again in `/docs`: the code is now `201`. Under **Responses**, `201` has replaced `200` too.
+Besides a method and a URL, a request can carry a **body**: the data itself, sent separately from the URL, usually as JSON. That expense, as a body:
+
+```json
+{"amount": 4000, "paid_by": "Arjun", "shared_by": ["Arjun", "Priya", "Kabir"]}
+```
+
+To tell FastAPI what the body should look like, you describe its shape with **pydantic**. FastAPI uses pydantic behind the scenes for all its input checks, including the 422s in step 4.
+
+```python
+from pydantic import BaseModel
+
+
+class NewGroup(BaseModel):
+    name: str
+```
+
+You don't need to know classes for this course: read it as "a NewGroup has a `name`, which is text". When a function takes `group: NewGroup`, FastAPI reads the body, checks it against that shape, and hands it to your function as `group`. Then `group.name` is the name.
+
+### ⌨️ Activity: send the name in the body
+
+1. Add `from pydantic import BaseModel` with your other imports, and the `NewGroup` class just above `groups = {}`.
+
+1. Change `create_group()` to take the body instead of the query parameter:
+
+    ```python
+    @app.post("/groups")
+    def create_group(group: NewGroup):
+        """Creates a group, like "Goa trip"."""
+        group_id = len(groups) + 1
+        groups[group_id] = {"id": group_id, "name": group.name}
+        return groups[group_id]
+    ```
+
+1. Saving restarts the app, and `groups` starts empty again. Refresh `/docs` and open `POST /groups`. The `name` box is gone, and there's a **Request body** box instead. Scroll to **Schemas** at the bottom of the page: there's `NewGroup`.
+
+1. Click **Try it out**, replace the example body with `{}` and click **Execute**. You get `422`, with `"msg": "Field required"` for `name`. The inputs were wrong, in the body this time, and pydantic refused them before `create_group()` ran.
+
+1. Now send `{"name": "Goa trip"}`, then `{"name": "Flat 4B"}`. You get groups 1 and 2. The terminal lines are just `"POST /groups HTTP/1.1" 200 OK`: no names in the URL.
+
+For one field, pydantic may look like a lot. It pays off as inputs grow: an expense will have an amount, who paid and who shares it, and pydantic checks every field, and anything nested inside, before your code runs. The shape is also the **API's contract**: a written-down promise of what the server accepts. `/docs` shows it under **Schemas**, for anyone who builds against it, like Meera's phone app one day.
 
 ### ⌨️ Activity: check and push
 
@@ -74,11 +109,13 @@ The **request body** is where the data for something new travels, as JSON, inste
     python -m pytest tests/test_step_05_app.py tests/test_step_05_why.py
     ```
 
+    All the tests pass.
+
 1. Commit and push.
 
     ```bash
     git add -A
-    git commit -m "Create trip groups"
+    git commit -m "Create trip groups from a request body"
     git push
     ```
 
@@ -88,8 +125,8 @@ The **request body** is where the data for something new travels, as JSON, inste
 <summary>Having trouble? 🤷</summary><br/>
 
 - **`NameError: name 'BaseModel' is not defined`:** the pydantic import is missing at the top of `app/main.py`.
+- **`/docs` still shows a `name` box:** refresh the page after saving.
 - **`/docs` won't send your body, or shows an error:** check it's valid JSON, with double quotes: `{"name": "Goa trip"}`.
-- **Setting the code:** it goes inside the decorator's brackets, after the path: `@app.post("/groups", status_code=...)`.
 - **Group ids keep restarting at 1:** that's expected. Each save restarts the app and empties `groups`.
 
 </details>
