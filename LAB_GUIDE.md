@@ -34,6 +34,7 @@ Every rule further down traces back to one of these.
 11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
 12. **Keep the story honest.** Every action the learner takes must make sense inside the story: who does it, where, and why. Every instruction must be something they can actually do in their real setup.
 13. **Let the story carry the step.** It's a course, not a list of instructions. The opening sets up stakes the friends feel. Each new idea comes from a problem the learner hits or a question a friend asks, and the step ends with a payoff that goes back to those stakes. The learner writes code themselves wherever they can, instead of pasting whole blocks.
+14. **Let the learner pitch in.** Where a step calls for judgment (what to build, how to shape it, which answer fits), the learner tries first, then compares with the friends. What they contribute feeds the result: an idea that's ignored or overwritten teaches them their input doesn't matter.
 
 ## Examples: good and bad
 
@@ -70,6 +71,11 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 7. Small steps | PUT vs PATCH added to a step about members, on a group with one field | Moved to editing an expense, where several fields make the difference visible |
 | 5. Introduce before use | "Make it answer 201", with the `status_code=` syntax only in the hints, and `group.name` for learners who only know `group["name"]` | New syntax is shown inline the first time it's needed, with a line on how it differs from what they know |
 | 13. Story carries the step | Steps 6 and 7 after persona fixes: friends' lines cut for honesty, leaving numbered chores and full code blocks to paste | Stakes up front (Priya's ₹6,000 villa share), a friend's question before each idea, the learner fills in the function, and a payoff on the same stakes |
+| 14. Learner pitches in | The friends design the app and the learner copies it down, or the learner drafts rows that the group's table then replaces | The learner adds a wish, lists the things, drafts a contract row per wish, then compares. Each wish maps to a row they wrote |
+| 14. Learner pitches in | Rohan asks an open question and Arjun answers it in the next line | The learner writes their own answer in `PLAN.md` first, then Kabir guesses wrong and Arjun corrects him |
+| 1. Experience first | Explaining stubs, 501 and `raise` before the learner wrote one | A `pass` stub answers 200 and `null`, Kabir: "200 means it worked?", then 501 and `raise` as the fix |
+| 12. Story honest | Kabir's bug report "Did: … Got: …" on a server he can't reach | The report reads "Try / Expected / I bet you get", so Kabir predicts and the learner runs it |
+| 13. Story carries the step | Meera pays after seeing the member list, which settles the rent arc six steps early | She signs off on the list, then raises the stakes: "show me what I *owe*" |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
