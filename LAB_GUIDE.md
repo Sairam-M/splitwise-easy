@@ -105,6 +105,19 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 
 ## Authoring workflow
 
+### Review loop for each step
+
+1. **Draft** the step and its tests.
+2. **Writer and designer reviews, then Sairam's review,** repeated as often as needed.
+    - The **writer** checks story consistency and plot holes, using principle 12.
+    - The **instructional designer** checks that the step builds block by block on what the learner already knows, with the right mix and placement of hands-on work and theory. It uses principles 1 to 8.
+    - Fold in what's real, and tell Sairam what changed and what was ignored.
+3. **Student, once, when the step looks good.** The student is blind: it gets only what a learner gets (the step text and a fresh template copy), never this guide or `solutions`. It runs every command and reports:
+    - Where it got stuck executing.
+    - Where it struggled to follow a concept, or couldn't tell what the step wanted.
+    - What it thinks the step taught, which we compare with the step's objective.
+4. **One fix round** after the student's report. A story or structure problem goes back to step 2, not a quick patch.
+
 - To check the Mona flow: make a template copy with "Include all branches" ticked, then create `trip-app` from `solutions`. Delete old copies afterwards.
 - Gotchas we've hit:
   - Tick **Template repository** before the first push.
