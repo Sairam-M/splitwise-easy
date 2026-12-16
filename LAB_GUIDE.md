@@ -33,6 +33,7 @@ Every rule further down traces back to one of these.
 10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
 11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
 12. **Keep the story honest.** Every action the learner takes must make sense inside the story: who does it, where, and why. Every instruction must be something they can actually do in their real setup.
+13. **Let the story carry the step.** It's a course, not a list of instructions. The opening sets up stakes the friends feel. Each new idea comes from a problem the learner hits or a question a friend asks, and the step ends with a payoff that goes back to those stakes. The learner writes code themselves wherever they can, instead of pasting whole blocks.
 
 ## Examples: good and bad
 
@@ -68,6 +69,7 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 7. Small steps | 201 moved out of "Make the trip group" to keep it small, so creating a group ended without saying "created" | 201 stays as a short close to the step that creates the group |
 | 7. Small steps | PUT vs PATCH added to a step about members, on a group with one field | Moved to editing an expense, where several fields make the difference visible |
 | 5. Introduce before use | "Make it answer 201", with the `status_code=` syntax only in the hints, and `group.name` for learners who only know `group["name"]` | New syntax is shown inline the first time it's needed, with a line on how it differs from what they know |
+| 13. Story carries the step | Steps 6 and 7 after persona fixes: friends' lines cut for honesty, leaving numbered chores and full code blocks to paste | Stakes up front (Priya's ₹6,000 villa share), a friend's question before each idea, the learner fills in the function, and a payoff on the same stakes |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
@@ -121,7 +123,8 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 
 1. **Draft** the step and its tests.
 2. **Writer and designer reviews, then Sairam's review,** repeated as often as needed.
-    - The **writer** checks story consistency and plot holes, using principle 12.
+    - The **writer** checks story consistency and plot holes, using principles 12 and 13. It also gives a verdict: does the step read like a course or like an instruction list?
+    - When fixing a finding, keep the story. If friends react to the learner's screen, turn the reaction into a prediction or a question. Don't delete it.
     - The **instructional designer** checks that the step builds block by block on what the learner already knows, with the right mix and placement of hands-on work and theory. It uses principles 1 to 8.
     - Fold in what's real, and tell Sairam what changed and what was ignored.
 3. **Student, once, when the step looks good.** The student is blind: it gets only what a learner gets (the step text and a fresh template copy), never this guide or `solutions`. It runs every command and reports:
