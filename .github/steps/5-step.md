@@ -1,6 +1,6 @@
 ## Step 5: Make the trip group
 
-<!-- Kind of why (for authors): Trade-offs: request body vs query string for data that creates something -->
+<!-- Kind of why (for authors): Trade-offs: request body vs query string for data that creates something, and 201 vs 200 -->
 
 `/split` works, and it's pushed. Back in the group chat:
 
@@ -101,6 +101,14 @@ You don't need to know classes for this course: read it as "a NewGroup has a `na
 
 For one field, pydantic may look like a lot. It pays off as inputs grow: an expense will have an amount, who paid and who shares it, and pydantic checks every field, and anything nested inside, before your code runs. The shape is also the **API's contract**: a written-down promise of what the server accepts. `/docs` shows it under **Schemas**, for anyone who builds against it, like Meera's phone app one day.
 
+### ⌨️ Activity: say "created"
+
+One last thing before the group is really done. Creating a group answers `200`, the same code `/split` gets, though `/split` creates nothing. The convention for "it worked, and something new exists now" is **201 Created**, so Meera's phone app could show "Group created! 🎉" from the code alone. The decorator takes a `status_code=` to set it.
+
+1. Make `POST /groups` answer `201`.
+
+1. Refresh `/docs`. Under `POST /groups`, **Responses** now lists `201` instead of `200`. Create the Goa trip again (saving emptied `groups`): the code is `201`.
+
 ### ⌨️ Activity: check and push
 
 1. Stop the server with `Ctrl+C`. Then run this step's tests.
@@ -115,7 +123,7 @@ For one field, pydantic may look like a lot. It pays off as inputs grow: an expe
 
     ```bash
     git add -A
-    git commit -m "Create trip groups from a request body"
+    git commit -m "Create trip groups from a request body, answering 201"
     git push
     ```
 
@@ -127,6 +135,7 @@ For one field, pydantic may look like a lot. It pays off as inputs grow: an expe
 - **`NameError: name 'BaseModel' is not defined`:** the pydantic import is missing at the top of `app/main.py`.
 - **`/docs` still shows a `name` box:** refresh the page after saving.
 - **`/docs` won't send your body, or shows an error:** check it's valid JSON, with double quotes: `{"name": "Goa trip"}`.
+- **Setting the code:** it goes inside the decorator's brackets, after the path: `@app.post("/groups", status_code=...)`.
 - **Group ids keep restarting at 1:** that's expected. Each save restarts the app and empties `groups`.
 
 </details>
