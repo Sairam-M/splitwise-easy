@@ -24,9 +24,11 @@ The project runs on your laptop now. Over in the group chat, Arjun has gone quie
     python -m scripts.split 3600 3
     ```
 
-1. Post the numbers back in the chat. It works, but every answer had to go through someone with the project set up.
+It works, but every answer had to go through someone with the project set up.
 
-> **Meera:** Thanks! But okay, real talk. I'm not a developer 🙈 I can't do venvs and scripts every time I want to know what I owe. Can't we just have an *app*?
+> **Rohan:** ₹6,000, got it 🙏
+>
+> **Meera:** ₹1,200 for parasailing, thanks! But okay, real talk. I'm not a developer 🙈 I can't do venvs and scripts every time I want to know what I owe. Can't we just have an *app*?
 >
 > **Arjun:** Back! That's the plan. The script is a stopgap. The app is the start of something you can all use.
 >
