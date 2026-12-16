@@ -4,7 +4,7 @@
 
 Groups can be made and shown. Back in the group chat:
 
-> **Arjun:** Next up: a group needs its people. Goa is the five of us.
+> **Arjun:** Right, people! Goa is the five of us.
 >
 > **Kabir:** And please, nobody gets counted twice this time. Remember my beach-shack dinner in the sheet? 😅
 >
