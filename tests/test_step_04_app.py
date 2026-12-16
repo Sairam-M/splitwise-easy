@@ -15,3 +15,12 @@ def test_split_the_villa():
     assert response.json() == {"share": 6000}, (
         f"₹30,000 between 5 people is ₹6,000 each. /split returned {response.json()}."
     )
+
+
+def test_amounts_can_have_paise():
+    response = client.get("/split", params={"amount": 1000.5, "people": 2})
+    assert response.status_code == 200, (
+        "amount=1000.5 should work: amounts can have paise. "
+        "The script reads amount with float(). What type hint matches that?"
+    )
+    assert response.json() == {"share": 500.25}
