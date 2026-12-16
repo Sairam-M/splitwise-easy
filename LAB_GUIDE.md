@@ -62,6 +62,7 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 12. Story honest | The friends opening links to a server that only runs on the learner's laptop | The learner tries the mistakes the friends *will* make |
 | 12. Story honest | "Try it in /docs and see the 422" (the docs page blocks that request before sending it) | Only ask for what the tool really does. Try every instruction before shipping |
 | 1. Experience first | Pydantic handed over in the first activity, while the learner came to learn POST | A POST with a query parameter first, then the name visible in the log line and a messy expense URL, then the body, then pydantic |
+| 3. Real need | One-line chats ("show it back") as filler before long theory blocks | A need the friends feel (Meera wants a link to just the Goa group, Kabir shares a wrong one) carries every idea, and the step ends with a payoff |
 | 3. Real need | A friend asks how the phone will know a group was made, when the 200 and the new id already say so | Present a convention as a convention: "when a POST makes something new, say so: 201" |
 | 7. Small steps | One step with POST, body, pydantic, 201, path parameters and 404 (about 8 ideas) | Split into "Make the trip group" and "Show a group" |
 | 7. Small steps | 201 moved out of "Make the trip group" to keep it small, so creating a group ended without saying "created" | 201 stays as a short close to the step that creates the group |
