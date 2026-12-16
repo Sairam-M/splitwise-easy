@@ -1,10 +1,19 @@
-"""Step 6 why: a group that doesn't exist is a 404, not a crash or an empty 200."""
+"""Step 6 why: the status code fits what happened. 201 for created, 404 for not there."""
 
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app, raise_server_exceptions=False)
+
+
+
+def test_creating_answers_201():
+    response = client.post("/groups", json={"name": "Goa trip"})
+    assert response.status_code == 201, (
+        f"Creating a group answered {response.status_code}. "
+        "Something new exists now: which code says that?"
+    )
 
 
 def test_missing_group_is_404():

@@ -9,6 +9,10 @@ client = TestClient(app)
 
 def test_create_the_goa_trip():
     response = client.post("/groups", json={"name": "Goa trip"})
+    assert response.status_code != 422, (
+        "POST /groups refused the body {\"name\": \"Goa trip\"}. "
+        "Does create_group() take the body (group: NewGroup) instead of a name query parameter?"
+    )
     assert response.status_code in (200, 201), (
         f"POST /groups should create a group. It answered {response.status_code}. "
         "Is the decorator @app.post(\"/groups\")?"
