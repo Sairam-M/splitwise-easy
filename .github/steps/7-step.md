@@ -24,7 +24,7 @@ You know everything this needs: a GET, and a path parameter like `{group_id}` in
 
 1. Add an endpoint that answers `GET /groups/{group_id}` with that group. Call it `get_group()`, give it a docstring, and return the group from `groups`.
 
-1. Start the server. In `/docs`, create the Goa trip and add Meera and Rohan to it. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip","members":["Meera","Rohan"]}`. That's Meera's link, and Rohan is in it.
+1. Start the server. In `/docs`, create the Goa trip and add Meera and Rohan to it. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip","members":["Meera","Rohan"]}`. That's the Goa group's own link.
 
 > **Kabir:** When this is on our phones, I'll be the one sending everyone `/groups/0`. Computers count from zero, right? 🤓
 >
