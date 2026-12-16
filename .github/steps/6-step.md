@@ -1,100 +1,169 @@
-## Step 6: Add the five friends
+## Step 6: Plan the app together
 
-<!-- Kind of why (for authors): Trade-offs: 409 vs 422 for a request that clashes with existing data -->
+<!-- Kind of why (for authors): Trade-offs: design before you build. A path identifies a record and a query string filters; balances are calculated, not stored -->
 
-The app can make groups, and says so with a 201. Back in the group chat:
+The app can make groups now. Back in the group chat:
 
-> **Priya:** So the Goa group exists… but who's in it? 👀 That matters more than it sounds. My villa only splits right if the app knows *exactly* who was in Goa. ₹30,000 ÷ 5, not ÷ 4, not ÷ 6.
+> **Priya:** Okay, real deadline: my rent is due on the 1st, and ₹30,000 of it went on the villa 😬 Can we please settle Goa before then?
 >
-> **Kabir:** And it had better not let anyone in twice. Last time a *bill* got counted twice in my copy of the sheet. I don't want a *person* counted twice 🙈
+> **Arjun:** We can! But I keep adding bits as people ask, and I've lost track of what's left. Chai and laptops on Saturday? Let's plan the whole app properly, then build.
 >
-> **Arjun:** Deal. Let's add the five of us, then try to break it.
+> **Meera:** A planning meeting I can actually help with? I'm in ☕
 
-### ⌨️ Activity: put people in the group
+It's Saturday, and everyone's on a call. Arjun has pushed a `PLAN.md` to the repo with what people said in the chat. Pull it up on your copy: you're taking the notes.
 
-1. In `create_group()`, give every new group an empty members list: `"members": []` next to its id and name.
+### ⌨️ Activity: what do we need?
 
-1. Add a pydantic shape `NewMember` with a `name`, just like `NewGroup`.
-
-> **Priya:** But add them to *which* group? There'll be Goa and the flat.
+> **Arjun:** Forget code for a minute. What should the app let you *do*?
 >
-> **Arjun:** The group's id goes right into the path: `/groups/1/members`, "the members of group 1", the way a folder name goes in a file path. Not in the query string: that's for inputs to a question, like `/split`.
+> **Meera:** Open it and see what I owe. That's it. That's all I want 😅
+>
+> **Kabir:** Add a bill the second I pay, so I don't forget it. Or add it twice 🙈 Oh, and show me just the bills *I* paid. I swear I'm not the problem.
+>
+> **Priya:** Keep the flat's bills separate from Goa.
+>
+> **Rohan:** Know when we're all square, so I can stop thinking about it.
 
-A part of the path that changes is a **path parameter**. Write it in curly brackets in the decorator, like `{group_id}`, and that part of the URL is handed to the function parameter with the same name. Group ids are whole numbers, like the keys in `groups`, so it gets the `int` type hint.
+1. Open `PLAN.md`. The friends' wishes are under **What we need**. Add one of your own: something you'd want from a bill-splitting app.
 
-1. Add the endpoint:
+> **Arjun:** Keep them coming. If one isn't needed to settle Goa by the 1st, we'll park it under **Open questions** and come back to it.
+
+### ⌨️ Activity: what are the things?
+
+> **Arjun:** Now look at those wishes and pick out the *things* in them, the nouns. Each one is something the app might keep track of.
+
+1. Your turn first: under **Things** in `PLAN.md`, list the things you can spot in the wishes. Write a few words on what each one holds, the way the Goa trip group has an id and a name.
+
+1. Then mark each one: does the app **store** it, or can it **work it out** from the others?
+
+<details>
+<summary>Compare with the group's list</summary><br/>
+
+- **Group:** an id, a name, and its members. *(Goa trip, Flat 4B)*
+- **Member:** a person's name, inside a group.
+- **Expense:** what it was for, the amount, who paid, and who shares it. *(the villa: ₹30,000, paid by Priya, shared by all five)*
+- **Balance:** what each person is owed, or owes.
+
+</details>
+
+How did you mark Balance? The friends didn't agree either:
+
+> **Kabir:** Easy. We keep a balance for each person and update it every time someone adds a bill.
+>
+> **Priya:** And when someone fixes a bill? Like when *somebody* types ₹60,000 for dinner instead of ₹6,000? Then every balance it touched is wrong, and we have to remember to fix them all.
+>
+> **Kabir:** …that was hypothetical, right? 😶
+>
+> **Arjun:** 😂 Priya's right. Balances come *from* the expenses. If we work them out fresh every time someone asks, they can never be out of date. So we store groups, members and expenses, and we **calculate** balances.
+
+That's **data modelling**: deciding which things to store, what each one holds, and what you can work out from the rest instead of storing it twice.
+
+### ⌨️ Activity: what can we do with them?
+
+> **Arjun:** Last part. Each wish becomes a request: a method, a path, a body if it sends data, and the code it answers with. That list is our **contract**, the promise of what the server accepts. Two rows nobody said out loud, though: a group needs people in it, and you need to see who's in it.
+
+The first row is already done, from step 5:
+
+| What | Method | Path | Body | Answers |
+| --- | --- | --- | --- | --- |
+| Make a group | `POST` | `/groups` | `{"name": "Goa trip"}` | `201` |
+
+1. Your turn first: under **Contract** in `PLAN.md`, write a row for each wish, plus Arjun's two: add a member, and show a group. Use what you know: GET or POST, a path, a body, a code. Two wishes might share a row.
+
+> **Kabir:** I've got mine: `GET /group?id=1` to show a group, and `POST /addExpense` for adding a bill. Easy to read!
+>
+> **Arjun:** Readable, but it fights the conventions. Two things. A **path identifies** one record, so group 1 is `/groups/1`. A query string **filters** a list, so your "just the bills I paid" is `/groups/1/expenses?paid_by=Kabir`. And the method already says the action. `POST` to `/groups/1/expenses` *is* "add an expense", so `add` in the path says it twice.
+>
+> **Priya:** And starting every path with the group keeps the flat's bills out of Goa. That's my wish sorted.
+
+A part of the path that changes, like the `1` in `/groups/1`, is a **path parameter**. You'll write them in curly brackets: `/groups/{group_id}`.
+
+<details>
+<summary>Compare with the group's contract</summary><br/>
+
+| What | Wish | Method | Path | Body | Answers |
+| --- | --- | --- | --- | --- | --- |
+| Make a group | Priya | `POST` | `/groups` | `{"name": "Goa trip"}` | `201` |
+| Add a member | Arjun | `POST` | `/groups/{group_id}/members` | `{"name": "Arjun"}` | `201` |
+| Show a group | Arjun | `GET` | `/groups/{group_id}` | | `200` |
+| Add an expense | Kabir | `POST` | `/groups/{group_id}/expenses` | `{"description": "Villa", "amount": 30000, "paid_by": "Priya", "shared_by": ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]}` | `201` |
+| List expenses | Kabir | `GET` | `/groups/{group_id}/expenses`, optionally `?paid_by=Kabir` | | `200` |
+| Show balances | Meera, Rohan | `GET` | `/groups/{group_id}/balances` | | `200` |
+
+</details>
+
+1. Everyone builds against the same contract, so the group agrees on these exact paths. Where yours differ, copy the group's rows into `PLAN.md`.
+
+> **Rohan:** What happens if someone adds Arjun twice? Or opens a group that doesn't exist?
+>
+> **Arjun:** Great questions. No answers yet 😄 Park them.
+>
+> **Rohan:** Then they're mine. Every open question gets an answer before the 1st.
+
+1. Under **Open questions** in `PLAN.md`, write down Rohan's two questions, and any of your own. They'll get answered as the app gets built.
+
+> **Meera:** I understood the whole app from one table. Who knew 😄
+
+### ⌨️ Activity: put the plan in the code
+
+> **Kabir:** One problem. How do I know what's built and what isn't? I don't want to report a bug on something nobody's started.
+>
+> **Arjun:** Easy. We put every row of the contract into the app *now*, as an empty endpoint. Then `/docs` shows the whole plan, and we fill them in one by one.
+
+An empty endpoint like that is a **stub**. Start with the "add a member" row.
+
+1. Add a `NewMember` shape with a `name`, like `NewGroup`.
+
+1. Add the stub. `pass` is Python for "do nothing":
 
     ```python
     @app.post("/groups/{group_id}/members", status_code=201)
     def add_member(group_id: int, member: NewMember):
         """Adds one person to a group."""
+        pass
     ```
 
-    Fill in the body yourself: append the member's name to that group's `"members"` list, and return the group.
+    `group_id: int` takes the id from the path, with the type hint from step 4. The name in `{}` and the function parameter must match: that's how FastAPI knows to take it from the path.
 
-1. Start the server. In `/docs`, create the Goa trip (group 1). Then open `POST /groups/{group_id}/members`: `/docs` shows a `group_id` box for the path parameter and a body box for the member. Add the five friends to group 1, one body each: `{"name": "Arjun"}`, then Priya, Kabir, Meera and Rohan. Each answers `201`, and the last answer lists all five in `"members"`.
+1. Start the server, open `/docs` and try `POST /groups/{group_id}/members`. Type `1` for `group_id`, and send `{"name": "Arjun"}`. It answers `200` and `null`.
 
-> **Arjun:** Once all five of us are in, try Kabir's worry: add me again.
+> **Kabir:** `200` means it worked, right? So Arjun's in? Because if my phone said "Member added!" and nobody got added, I'd file that as a bug 🐞
 
-### ⌨️ Activity: count Arjun twice
+Kabir's right: a stub that answers `200` pretends to work. A stub should answer with **501 Not Implemented**: "this is on the plan, but it isn't built yet". To answer with an error code yourself, you **raise** an `HTTPException`, and FastAPI turns it into an answer with your code and message. `raise` stops the function right there: nothing below it runs.
 
-1. Add `{"name": "Arjun"}` again. It answers `201`, and `"members"` now has six names, two of them Arjun.
+1. Add `HTTPException` to your import: `from fastapi import FastAPI, HTTPException`.
 
-> **Priya:** Wait, if that gets in, the Goa group has *six* people. Then my villa splits ₹5,000 each instead of ₹6,000, and Arjun pays two shares 😑
->
-> **Kabir:** It's the dinner all over again, just with a person! Can't the app just say no?
->
-> **Arjun:** It can. But with which status code?
->
-> **Kabir:** 422? That's the "bad input" one, right?
->
-> **Arjun:** Close, but the input's fine: it has a `name`, and it's text, so pydantic was right to let it through. The problem is it *clashes* with who's already in the group. That's **409 Conflict**: a valid request that clashes with what the server already holds.
->
-> **Priya:** And only our code knows who's in the group, so only our code can check.
->
-> **Rohan:** Make it catch the sneaky ones too. When I copy names out of the sheet I get " Arjun" with a space in front. And Kabir types everything in caps lock.
->
-> **Kabir:** THAT WAS ONE TIME.
->
-> **Arjun:** 😂 Then compare cleaned-up names: `name.strip().lower()` turns `" Arjun"` and `"ARJUN"` into `"arjun"`.
-
-### ⌨️ Activity: refuse duplicates
-
-1. In `add_member()`, before the append, check whether the new name, cleaned up, matches any existing member's name, cleaned up. Clean names up only to compare: save the name as it was typed. If it matches, answer with the code Arjun named, like this:
+1. Replace the `pass` in `add_member()`:
 
     ```python
-    raise HTTPException(status_code=409, detail=f"{member.name} is already in this group")
+        raise HTTPException(status_code=501, detail="Not built yet")
     ```
 
-    Import it next to `FastAPI`: `from fastapi import FastAPI, HTTPException`. The `f` before the quotes lets you put a variable inside `{}`, so the message names whoever was refused.
+1. Try it in `/docs` again: `501` and `"Not built yet"`. Kabir knows to leave it alone. The **Responses** section still lists `201`: that's the promise in the contract, and the `501` says it isn't kept yet.
 
-1. Saving restarted the app, so create the Goa trip again and add `{"name": "Arjun"}`: `201`.
+1. Your turn: add stubs for the other four rows. Name them `get_group()`, `add_expense()`, `list_expenses()` and `get_balances()`, each with a one-line docstring, and each raising a `501`.
+    - `add_expense()` needs a body shape, `NewExpense`, with the four fields from the contract: `description: str`, `amount: float`, `paid_by: str`, and `shared_by: list[str]`, a list of names. Here pydantic pays off: it checks all four fields, and every name inside the list.
+    - `list_expenses()` only needs `group_id` for now. Kabir's `paid_by` filter gets added when expenses are built.
 
-1. Now try all three of the friends' versions: `{"name": "Arjun"}`, Rohan's `{"name": " Arjun"}` (with a space before the `A`) and Kabir's `{"name": "ARJUN"}`. All three are refused with `409` and your message. Add `{"name": "Priya"}`: `201`, and `"members"` shows Arjun once and Priya.
+1. Refresh `/docs`. Under `/health` and `/split`, there's the whole plan: the six rows of the contract. Scroll to **Schemas** and open `NewExpense`: your four fields, with `shared_by` as a list of text.
 
-You've seen errors stop code before: the `TypeError` in step 4's `share()` was Python **raising** an error that nothing handled, so FastAPI answered 500. `raise` stops the function right there, like `return` does, so the `append` below never runs. The difference is that `HTTPException` is an error FastAPI expects: it turns it into an answer with your code and message, instead of a 500.
-
-> **Priya:** If it says no to all three, the villa stays ₹6,000 each and Arjun pays once 🙌
->
-> **Meera:** Hmm. And how do *I* check who's in Goa, without adding someone? 🤔
->
-> **Arjun:** Good question. Right now you can't. Next step.
-
-### ⌨️ Activity: check and push
-
-1. Stop the server with `Ctrl+C`. Then run this step's tests.
+1. Run this step's tests. They check that your stubs match the contract and don't pretend to work. If one fails, its message says which row is off: fix it, and run them again.
 
     ```bash
     python -m pytest tests/test_step_06_app.py tests/test_step_06_why.py
     ```
 
-    All the tests pass.
+> **Arjun:** There's the plan. Now there's a lot to build, and 2 weeks to rent day. Let's split it up.
 
-1. Commit and push.
+### ⌨️ Activity: check and push
+
+1. Stop the server with `Ctrl+C`. All this step's tests pass.
+
+1. Commit and push. `PLAN.md` goes with it, so the group has your notes.
 
     ```bash
     git add -A
-    git commit -m "Add members, without counting anyone twice"
+    git commit -m "Plan the app, with a stub for every endpoint"
     git push
     ```
 
@@ -103,11 +172,10 @@ You've seen errors stop code before: the `TypeError` in step 4's `share()` was P
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
-- **`KeyError: 'members'`:** `create_group()` isn't giving new groups `"members": []`. Check that line.
-- **Writing `add_member()`:** `groups[group_id]["members"].append(member.name)`, then `return groups[group_id]`.
-- **`KeyError: 1`:** group 1 doesn't exist yet. Saving restarted the app, so create the Goa trip again first.
-- **Checking for duplicates:** loop over `groups[group_id]["members"]` and compare each one with `.strip().lower()` on both sides. Python's `any(...)` can do it in one line, but a plain `for` loop is fine.
-- **`"Arjun"` is refused but `" Arjun"` gets in:** clean up *both* names before comparing, not just the new one.
-- **`NameError: name 'HTTPException' is not defined`:** the import is missing at the top of `app/main.py`.
+- **`NameError: name 'HTTPException' is not defined`:** change the import to `from fastapi import FastAPI, HTTPException`.
+- **`422` with `"Field required"` and `"query"` when you try a stub:** the name in `{}` doesn't match the function parameter, so FastAPI looks for it in the query string instead. `{group_id}` needs `group_id: int`.
+- **A test says a path is missing:** compare the decorator's method and path with the group's contract, character by character. `/groups/{group_id}/expenses`, not `/groups/{id}/expense`.
+- **A test says a stub pretends to work:** it still has `pass` or returns something. Make it `raise HTTPException(status_code=501, detail="Not built yet")`.
+- **`list[str]` gives a `TypeError`:** you're on an older Python. The course needs Python 3.12 or newer (see the README).
 
 </details>

@@ -1,6 +1,6 @@
-## Step 13: Explain it back
+## Step 13: Settle up and explain it back
 
-The trip is set up. Show you know why it works.
+Fill in the balances stub, settle Goa before Priya's rent is due, and show you know why it all works.
 
 <!-- Kind of why (for authors): Explain it back -->
 

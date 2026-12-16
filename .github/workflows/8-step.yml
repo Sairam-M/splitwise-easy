@@ -1,5 +1,5 @@
 name: Step 8
-# Record an expense, safely
+# Write tests that catch bugs
 
 on:
   push:
