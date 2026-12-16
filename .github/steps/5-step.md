@@ -54,16 +54,16 @@ Your browser's address bar only ever sends GET, and this endpoint only answers P
 >
 > **Arjun:** Exactly why it's not how it's done. Here's one expense as a query string:
 >
-> `POST /expenses?group=1&amount=4000&paid_by=Arjun&shared_by=Arjun&shared_by=Priya&shared_by=Kabir`
+> `POST /expenses?group=1&amount=4000&paid_by=Arjun&shared_by=Arjun,Priya,Kabir&note=Scooters%20and%20fuel`
 >
-> And URLs get written to logs like that one, and saved in browser history. A query string is fine for asking a question, like `/split`. Data that *creates* something goes in the request body.
+> And URLs get written to logs like that one, for anyone reading the logs to see. A query string is fine for asking a question, like `/split`. Data that *creates* something goes in the request body.
 
 ### 📖 Theory: the request body
 
-Besides a method and a URL, a request can carry a **body**: the data itself, sent separately from the URL, usually as JSON. That expense, as a body:
+Besides a method and a URL, a request can carry a **body**: the data itself, sent separately from the URL, usually as **JSON**. That's the format your endpoints have been answering in all along: it looks like a Python dictionary, with text always in double quotes. That expense, as a body:
 
 ```json
-{"amount": 4000, "paid_by": "Arjun", "shared_by": ["Arjun", "Priya", "Kabir"]}
+{"amount": 4000, "paid_by": "Arjun", "shared_by": ["Arjun", "Priya", "Kabir"], "note": "Scooters and fuel"}
 ```
 
 To tell FastAPI what the body should look like, you describe its shape with **pydantic**. FastAPI uses pydantic behind the scenes for all its input checks, including the 422s in step 4.
@@ -76,7 +76,7 @@ class NewGroup(BaseModel):
     name: str
 ```
 
-You don't need to know classes for this course: read it as "a NewGroup has a `name`, which is text". When a function takes `group: NewGroup`, FastAPI reads the body, checks it against that shape, and hands it to your function as `group`. Then `group.name` is the name.
+You don't need to know classes for this course: read it as "a NewGroup has a `name`, which is text". When a function takes `group: NewGroup`, FastAPI reads the body, checks it against that shape, and hands it to your function as `group`. To get the name, write `group.name`, with a dot. (A dictionary would be `group["name"]`, but a pydantic shape uses dots.) The `(BaseModel)` after the name is what makes `NewGroup` a pydantic shape.
 
 ### ⌨️ Activity: send the name in the body
 
@@ -93,7 +93,7 @@ You don't need to know classes for this course: read it as "a NewGroup has a `na
         return groups[group_id]
     ```
 
-1. Saving restarts the app, and `groups` starts empty again. Refresh `/docs` and open `POST /groups`. The `name` box is gone, and there's a **Request body** box instead. Scroll to **Schemas** at the bottom of the page: there's `NewGroup`.
+1. Saving restarts the app, and `groups` starts empty again. Refresh `/docs` and open `POST /groups`. The `name` box is gone, and there's a **Request body** box instead. Scroll to **Schemas** at the bottom of the page: there's `NewGroup`, next to two shapes FastAPI adds itself for its error answers.
 
 1. Click **Try it out**, replace the example body with `{}` and click **Execute**. You get `422`, with `"msg": "Field required"` for `name`. The inputs were wrong, in the body this time, and pydantic refused them before `create_group()` ran.
 
@@ -105,7 +105,7 @@ For one field, pydantic may look like a lot. It pays off as inputs grow: an expe
 
 One last thing before the group is really done. Creating a group answers `200`, the same code `/split` gets, though `/split` creates nothing. The convention for "it worked, and something new exists now" is **201 Created**, so Meera's phone app could show "Group created! 🎉" from the code alone. The decorator takes a `status_code=` to set it.
 
-1. Make `POST /groups` answer `201`.
+1. Make `POST /groups` answer `201`: add `status_code=201` inside the decorator's brackets, after the path.
 
 1. Refresh `/docs`. Under `POST /groups`, **Responses** now lists `201` instead of `200`. Create the Goa trip again (saving emptied `groups`): the code is `201`.
 
@@ -135,7 +135,7 @@ One last thing before the group is really done. Creating a group answers `200`, 
 - **`NameError: name 'BaseModel' is not defined`:** the pydantic import is missing at the top of `app/main.py`.
 - **`/docs` still shows a `name` box:** refresh the page after saving.
 - **`/docs` won't send your body, or shows an error:** check it's valid JSON, with double quotes: `{"name": "Goa trip"}`.
-- **Setting the code:** it goes inside the decorator's brackets, after the path: `@app.post("/groups", status_code=...)`.
+- **Setting the code:** the decorator becomes `@app.post("/groups", status_code=201)`. The code is a plain number, not text.
 - **Group ids keep restarting at 1:** that's expected. Each save restarts the app and empties `groups`.
 
 </details>
