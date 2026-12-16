@@ -1,4 +1,4 @@
-"""Step 5 why: data that creates something travels in the body, not the URL."""
+"""Step 5 why: data that creates something travels in the body, and creating answers 201."""
 
 from fastapi.testclient import TestClient
 
@@ -17,4 +17,12 @@ def test_name_comes_from_the_body_not_the_url():
     assert response.status_code == 422, (
         "POST /groups?name=... with no body still made a group. "
         "The name should come from the request body now, not a query parameter."
+    )
+
+
+def test_creating_answers_201():
+    response = client.post("/groups", json={"name": "Goa trip"})
+    assert response.status_code == 201, (
+        f"Creating a group answered {response.status_code}. "
+        "Something new exists now: which code says that?"
     )
