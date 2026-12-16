@@ -29,9 +29,10 @@ Every rule further down traces back to one of these.
 6. **Build on what they know.** Each step starts where the last one ended, and difficulty grows gradually.
 7. **Small steps, few new ideas.** One or two new ideas per step, and short activities. When a step or activity grows, split it.
 8. **Put each idea where it lands naturally.** If a concept feels forced in a step, move it to the step where the story needs it.
-9. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are or what to do next.
+9. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are, what to do next, or what result to expect.
 10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
 11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
+12. **Keep the story honest.** Every action the learner takes must make sense inside the story: who does it, where, and why. Every instruction must be something they can actually do in their real setup.
 
 ## Examples: good and bad
 
@@ -52,6 +53,14 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 9. Respect the learner | "On your copy's page" | "The repository you created from the template, `github.com/<your-username>/<repo-name>`, the same one this issue is in" |
 | 10. Check through what they build | A `predictions.py` quiz file | Tests on their work: `.venv` isn't committed, their docstring appears in `/docs` |
 | 11. Minimal tools | Adding Postman | The built-in `/docs` page, plus one `curl` command to show a request is just a URL |
+| 1. Experience first | Theory blocks between activities, so the activity felt like more theory | Each experiment raises a question a friend asks, and the explanation is the answer |
+| 12. Story honest | The learner runs "Arjun's script", which only works on Arjun's laptop | Arjun is busy and asks the learner to run it from their own copy |
+| 12. Story honest | "Post the numbers back in the chat" (there's no chat to post in) | The friends react to the numbers in the story |
+| 1. Experience first | Explaining type hints before the learner had written any code | The learner leaves out type hints, gets a 500 from text arriving as strings, then learns type hints as the fix |
+| 5. Introduce before use | "An error that nothing caught", to learners who haven't met exceptions | "Your code crashed, and nothing in it handled that error" |
+| 9. Respect the learner | "Try the parasailing too" with no expected answer, and "a message" for a 422 body that is really a list | Every action says what result to expect, and what the output really looks like |
+| 12. Story honest | The friends opening links to a server that only runs on the learner's laptop | The learner tries the mistakes the friends *will* make |
+| 12. Story honest | "Try it in /docs and see the 422" (the docs page blocks that request before sending it) | Only ask for what the tool really does. Try every instruction before shipping |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
@@ -100,6 +109,20 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 - `solutions` is the answers branch, used for testing. Learners copy without it.
 
 ## Authoring workflow
+
+### Review loop for each step
+
+1. **Draft** the step and its tests.
+2. **Writer and designer reviews, then Sairam's review,** repeated as often as needed.
+    - The **writer** checks story consistency and plot holes, using principle 12.
+    - The **instructional designer** checks that the step builds block by block on what the learner already knows, with the right mix and placement of hands-on work and theory. It uses principles 1 to 8.
+    - Fold in what's real, and tell Sairam what changed and what was ignored.
+3. **Student, once, when the step looks good.** The student is blind: it gets only what a learner gets (the step text and a fresh template copy), never this guide or `solutions`. It runs every command and reports:
+    - Where it got stuck executing.
+    - Where it struggled to follow a concept, or couldn't tell what the step wanted.
+    - What it thinks the step taught, which we compare with the step's objective.
+   - Set the student up with the learner's real state: a copy of the repo with the previous steps' answers in, and the step text kept outside it. With no GUI, it uses `curl -i` for the browser and a log file for the server's terminal.
+4. **One fix round** after the student's report. A story or structure problem goes back to step 2, not a quick patch.
 
 - To check the Mona flow: make a template copy with "Include all branches" ticked, then create `trip-app` from `solutions`. Delete old copies afterwards.
 - Gotchas we've hit:
