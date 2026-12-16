@@ -66,6 +66,7 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 7. Small steps | One step with POST, body, pydantic, 201, path parameters and 404 (about 8 ideas) | Split into "Make the trip group" and "Show a group" |
 | 7. Small steps | 201 moved out of "Make the trip group" to keep it small, so creating a group ended without saying "created" | 201 stays as a short close to the step that creates the group |
 | 7. Small steps | PUT vs PATCH added to a step about members, on a group with one field | Moved to editing an expense, where several fields make the difference visible |
+| 5. Introduce before use | "Make it answer 201", with the `status_code=` syntax only in the hints, and `group.name` for learners who only know `group["name"]` | New syntax is shown inline the first time it's needed, with a line on how it differs from what they know |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
