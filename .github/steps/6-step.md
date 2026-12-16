@@ -12,9 +12,11 @@ The app can make groups now. Back in the group chat:
 
 It's Saturday, and everyone's on a call. Arjun has pushed a `PLAN.md` to the repo with what people said in the chat. Pull it up on your copy: you're taking the notes.
 
+> **Arjun:** Right, chai's here. Let's start planning ☕ Three questions, in order. What do we need? What are the *things* the app has to remember? And what can we do with them? Then we put the plan into the code.
+
 ### ⌨️ Activity: what do we need?
 
-> **Arjun:** Forget code for a minute. What should the app let you *do*?
+> **Arjun:** Question one, and forget code for a minute. What should the app let you *do*?
 >
 > **Meera:** Open it and see what I owe. That's it. That's all I want 😅
 >
@@ -30,9 +32,13 @@ It's Saturday, and everyone's on a call. Arjun has pushed a `PLAN.md` to the rep
 
 ### ⌨️ Activity: what are the things?
 
-> **Arjun:** Now look at those wishes and pick out the *things* in them, the nouns. Each one is something the app might keep track of.
+> **Arjun:** Question two. Every wish is about some *thing*: a bill, a group, a person. The app has to remember those things, and everything it does is adding one, showing one, or working something out from them. So if we get the things right, the rest follows.
+>
+> **Meera:** Like the Goa trip itself? We already made that.
+>
+> **Arjun:** Exactly. The Goa trip is a **group**, and the app keeps its id and its name. Priya's flat would be another group.
 
-1. Your turn first: under **Things** in `PLAN.md`, list the things you can spot in the wishes. Write a few words on what each one holds, the way the Goa trip group has an id and a name.
+1. Your turn first: under **Things** in `PLAN.md`, list the other things you can spot in the wishes. Look for the nouns. For each one, write a few words on what it holds, the way a group has an id and a name.
 
 1. Then mark each one: does the app **store** it, or can it **work it out** from the others?
 
@@ -56,11 +62,11 @@ How did you mark Balance? The friends didn't agree either:
 >
 > **Arjun:** 😂 Priya's right. Balances come *from* the expenses. If we work them out fresh every time someone asks, they can never be out of date. So we store groups, members and expenses, and we **calculate** balances.
 
-That's **data modelling**: deciding which things to store, what each one holds, and what you can work out from the rest instead of storing it twice.
+That's **data modelling**: deciding which things to store, what each one holds, and what you can work out from the rest instead of storing it twice. Your list of things becomes the app's shapes, like `NewGroup`, and later its database tables.
 
 ### ⌨️ Activity: what can we do with them?
 
-> **Arjun:** Last part. Each wish becomes a request: a method, a path, a body if it sends data, and the code it answers with. That list is our **contract**, the promise of what the server accepts. Two rows nobody said out loud, though: a group needs people in it, and you need to see who's in it.
+> **Arjun:** Question three. Each wish becomes a request: a method, a path, a body if it sends data, and the code it answers with. That list is our **contract**, the promise of what the server accepts. Two rows nobody said out loud, though: a group needs people in it, and you need to see who's in it.
 
 The first row is already done, from step 5:
 
@@ -76,7 +82,7 @@ The first row is already done, from step 5:
 >
 > **Priya:** And starting every path with the group keeps the flat's bills out of Goa. That's my wish sorted.
 
-A part of the path that changes, like the `1` in `/groups/1`, is a **path parameter**. You'll write them in curly brackets: `/groups/{group_id}`.
+Look at Arjun's paths: `/groups/1` is the Goa trip, and `/groups/2` would be Priya's flat. The word `groups` stays the same, but the number changes with the group you want. A part of the path that changes like that is a **path parameter**. In the contract, you write it as a name in curly brackets, a placeholder for whichever id comes in: `/groups/{group_id}`. It's a bit like a query parameter from step 4, but it sits inside the path, because it says *which* record.
 
 <details>
 <summary>Compare with the group's contract</summary><br/>
@@ -110,42 +116,45 @@ A part of the path that changes, like the `1` in `/groups/1`, is a **path parame
 >
 > **Arjun:** Easy. We put every row of the contract into the app *now*, as an empty endpoint. Then `/docs` shows the whole plan, and we fill them in one by one.
 
-An empty endpoint like that is a **stub**. Start with the "add a member" row.
+An empty endpoint like that is a **stub**. Start with "show a group", because you can try it straight from the address bar.
 
-1. Add a `NewMember` shape with a `name`, like `NewGroup`.
-
-1. Add the stub. `pass` is Python for "do nothing":
+1. Add this, below `create_group()`:
 
     ```python
-    @app.post("/groups/{group_id}/members", status_code=201)
-    def add_member(group_id: int, member: NewMember):
-        """Adds one person to a group."""
-        pass
+    @app.get("/groups/{group_id}")
+    def get_group(group_id: int):
+        """Shows one group and who's in it."""
+        return {"you asked for group": group_id}
     ```
 
-    `group_id: int` takes the id from the path, with the type hint from step 4. The name in `{}` and the function parameter must match: that's how FastAPI knows to take it from the path.
+    `{group_id}` in the path is the placeholder, and the `group_id` parameter receives whatever is in that spot of the URL. The two names must match: that's how FastAPI knows to take it from the path. The `int` type hint works just like in step 4.
 
-1. Start the server, open `/docs` and try `POST /groups/{group_id}/members`. Type `1` for `group_id`, and send `{"name": "Arjun"}`. It answers `200` and `null`.
+1. Start the server and open http://127.0.0.1:8000/groups/1. It answers `{"you asked for group":1}`. Change the `1` to `2`: same function, a different id. Now try `/groups/goa`: a `422`, because `goa` isn't a whole number.
 
-> **Kabir:** `200` means it worked, right? So Arjun's in? Because if my phone said "Member added!" and nobody got added, I'd file that as a bug 🐞
+> **Kabir:** Hang on. Nobody's made group 999. I bet it answers `200` for that too 🤨
+
+1. Open http://127.0.0.1:8000/groups/999. Kabir wins: `200`, and `{"you asked for group":999}`.
+
+> **Kabir:** If my phone said "Here's your group!" for a group that doesn't exist, I'd file that as a bug 🐞
 
 Kabir's right: a stub that answers `200` pretends to work. A stub should answer with **501 Not Implemented**: "this is on the plan, but it isn't built yet". To answer with an error code yourself, you **raise** an `HTTPException`, and FastAPI turns it into an answer with your code and message. `raise` stops the function right there: nothing below it runs.
 
 1. Add `HTTPException` to your import: `from fastapi import FastAPI, HTTPException`.
 
-1. Replace the `pass` in `add_member()`:
+1. Replace the `return` in `get_group()`:
 
     ```python
         raise HTTPException(status_code=501, detail="Not built yet")
     ```
 
-1. Try it in `/docs` again: `501` and `"Not built yet"`. Kabir knows to leave it alone. The **Responses** section still lists `201`: that's the promise in the contract, and the `501` says it isn't kept yet.
+1. Open http://127.0.0.1:8000/groups/1 again: `{"detail":"Not built yet"}`. In `/docs`, `GET /groups/{group_id}` answers `501` too. Kabir knows to leave it alone.
 
-1. Your turn: add stubs for the other four rows. Name them `get_group()`, `add_expense()`, `list_expenses()` and `get_balances()`, each with a one-line docstring, and each raising a `501`.
+1. Your turn: add stubs for the other four rows. Name them `add_member()`, `add_expense()`, `list_expenses()` and `get_balances()`, each with a one-line docstring, and each raising a `501`. The two `POST` rows make something new, so give them `status_code=201`, like `create_group()`.
+    - `add_member()` needs a body shape, `NewMember`, with a `name`, like `NewGroup`.
     - `add_expense()` needs a body shape, `NewExpense`, with the four fields from the contract: `description: str`, `amount: float`, `paid_by: str`, and `shared_by: list[str]`, a list of names. Here pydantic pays off: it checks all four fields, and every name inside the list.
     - `list_expenses()` only needs `group_id` for now. Kabir's `paid_by` filter gets added when expenses are built.
 
-1. Refresh `/docs`. Under `/health` and `/split`, there's the whole plan: the six rows of the contract. Scroll to **Schemas** and open `NewExpense`: your four fields, with `shared_by` as a list of text.
+1. Refresh `/docs`. Under `/health` and `/split`, there's the whole plan: the six rows of the contract. Try `POST /groups/{group_id}/members`: type `1` for `group_id`, send `{"name": "Arjun"}`, and it answers `501`. Its **Responses** section still lists `201`: that's the promise in the contract, and the `501` says it isn't kept yet. Scroll to **Schemas** and open `NewExpense`: your four fields, with `shared_by` as a list of text.
 
 1. Run this step's tests. They check that your stubs match the contract and don't pretend to work. If one fails, its message says which row is off: fix it, and run them again.
 
@@ -175,7 +184,7 @@ Kabir's right: a stub that answers `200` pretends to work. A stub should answer 
 - **`NameError: name 'HTTPException' is not defined`:** change the import to `from fastapi import FastAPI, HTTPException`.
 - **`422` with `"Field required"` and `"query"` when you try a stub:** the name in `{}` doesn't match the function parameter, so FastAPI looks for it in the query string instead. `{group_id}` needs `group_id: int`.
 - **A test says a path is missing:** compare the decorator's method and path with the group's contract, character by character. `/groups/{group_id}/expenses`, not `/groups/{id}/expense`.
-- **A test says a stub pretends to work:** it still has `pass` or returns something. Make it `raise HTTPException(status_code=501, detail="Not built yet")`.
+- **A test says a stub pretends to work:** it still returns something. Make it `raise HTTPException(status_code=501, detail="Not built yet")`.
 - **`list[str]` gives a `TypeError`:** you're on an older Python. The course needs Python 3.12 or newer (see the README).
 
 </details>
