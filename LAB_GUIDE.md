@@ -27,7 +27,7 @@ Every rule further down traces back to one of these.
 4. **Explore before you build.** Learners meet existing code and tools the way a new teammate would: read, run, poke at it, change something small. Only then are they asked to extend it.
 5. **Introduce before use.** Every new concept, term or tool is named and briefly explained the moment the learner first meets it, never used ahead of that.
 6. **Build on what they know.** Each step starts where the last one ended, and difficulty grows gradually.
-7. **Small steps, few new ideas.** One or two new ideas per step, and short activities. When a step or activity grows, split it.
+7. **Small steps, few new ideas.** One or two new ideas per step, and short activities. When a step or activity grows, split it. But a step finishes the outcome it set out to achieve, even if that makes it a little bigger.
 8. **Put each idea where it lands naturally.** If a concept feels forced in a step, move it to the step where the story needs it.
 9. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are, what to do next, or what result to expect.
 10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
@@ -64,6 +64,7 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 1. Experience first | Pydantic handed over in the first activity, while the learner came to learn POST | A POST with a query parameter first, then the name visible in the log line and a messy expense URL, then the body, then pydantic |
 | 3. Real need | A friend asks how the phone will know a group was made, when the 200 and the new id already say so | Present a convention as a convention: "when a POST makes something new, say so: 201" |
 | 7. Small steps | One step with POST, body, pydantic, 201, path parameters and 404 (about 8 ideas) | Split into "Make the trip group" and "Show a group" |
+| 7. Small steps | 201 moved out of "Make the trip group" to keep it small, so creating a group ended without saying "created" | 201 stays as a short close to the step that creates the group |
 | 7. Small steps | PUT vs PATCH added to a step about members, on a group with one field | Moved to editing an expense, where several fields make the difference visible |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
