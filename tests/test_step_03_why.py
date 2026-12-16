@@ -1,7 +1,12 @@
-"""Step 3 why tests: not written yet (author TODO)."""
+"""Step 3 why (under the hood): the docs page is generated from your code."""
 
-import pytest
+from app.main import app
 
 
-def test_not_written_yet():
-    pytest.fail("Step 3 why tests are not written yet.")
+def test_health_is_described_in_the_docs():
+    operation = app.openapi()["paths"]["/health"]["get"]
+    description = (operation.get("description") or "").strip()
+    assert description, (
+        "/docs doesn't describe /health yet. Add a docstring (a \"\"\"short sentence\"\"\" "
+        "as the first line inside the function), then refresh /docs."
+    )
