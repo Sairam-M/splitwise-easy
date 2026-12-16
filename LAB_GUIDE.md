@@ -32,6 +32,7 @@ Every rule further down traces back to one of these.
 9. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are or what to do next.
 10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
 11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
+12. **Keep the story honest.** Every action the learner takes must make sense inside the story: who does it, where, and why. Every instruction must be something they can actually do in their real setup.
 
 ## Examples: good and bad
 
@@ -52,6 +53,9 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 9. Respect the learner | "On your copy's page" | "The repository you created from the template, `github.com/<your-username>/<repo-name>`, the same one this issue is in" |
 | 10. Check through what they build | A `predictions.py` quiz file | Tests on their work: `.venv` isn't committed, their docstring appears in `/docs` |
 | 11. Minimal tools | Adding Postman | The built-in `/docs` page, plus one `curl` command to show a request is just a URL |
+| 1. Experience first | Theory blocks between activities, so the activity felt like more theory | Each experiment raises a question a friend asks, and the explanation is the answer |
+| 12. Story honest | The learner runs "Arjun's script", which only works on Arjun's laptop | Arjun is busy and asks the learner to run it from their own copy |
+| 12. Story honest | "Post the numbers back in the chat" (there's no chat to post in) | The friends react to the numbers in the story |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
