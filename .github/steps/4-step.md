@@ -53,7 +53,7 @@ You get `Internal Server Error`. Look at the server's terminal: a long error end
 >
 > **Arjun:** Everything in a URL is text, `"30000"` included. My script has the same problem with the command line. Look at how it reads its inputs.
 
-1. Open `scripts/split.py` and find the line with `float(...)` and `int(...)`. That's where the script converts the text by hand with `float(...)` and `int(...)`.
+1. Open `scripts/split.py` and find the line with `float(...)` and `int(...)`. That's where the script converts the text into numbers by hand.
 
 ### 📖 Theory: type hints
 
