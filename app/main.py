@@ -7,5 +7,5 @@ app = FastAPI(title="Trip Splitwise")
 
 @app.get("/health")
 def health():
-    # TODO (step 3): return {"status": "ok", "app": "splitwise"}
-    return {}
+    """Says the server is up. Monitoring tools call this every few seconds."""
+    return {"status": "ok", "app": "splitwise"}
