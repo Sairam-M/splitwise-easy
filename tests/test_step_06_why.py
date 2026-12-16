@@ -1,38 +1,41 @@
-"""Step 6 why: a duplicate is a valid request that clashes with the group, so 409."""
+"""Step 6 why: a path identifies a record, a stub must not pretend to work, and pydantic checks a whole expense."""
 
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app, raise_server_exceptions=False)
-FRIENDS = ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]
 
 
-def make_goa_trip():
-    group = client.post("/groups", json={"name": "Goa trip"}).json()
-    for name in FRIENDS:
-        assert client.post(f"/groups/{group['id']}/members", json={"name": name}).status_code == 201, (
-            "Make adding a member work first."
-        )
-    return group["id"]
+def parameters(method, path):
+    return {p["name"]: p for p in app.openapi()["paths"][path][method].get("parameters", [])}
 
 
-def test_same_name_twice_is_a_conflict():
-    group_id = make_goa_trip()
-    response = client.post(f"/groups/{group_id}/members", json={"name": "Arjun"})
-    assert response.status_code == 409, (
-        f"Adding Arjun twice answered {response.status_code}. "
-        "The body is valid, but it clashes with who's already there: which code says that?"
+def test_a_group_is_identified_by_its_path():
+    params = parameters("get", "/groups/{group_id}")
+    assert params.get("group_id", {}).get("in") == "path", (
+        "Show a group should take group_id from the path: /groups/{group_id}. "
+        "The name in {} and the function parameter must match."
+    )
+    assert params["group_id"]["schema"].get("type") == "integer", (
+        "group_id should have the int type hint. Ids are whole numbers."
     )
 
 
-def test_same_person_written_differently_is_a_conflict():
-    group_id = make_goa_trip()
-    for name in ["arjun", " Arjun", "ARJUN "]:
-        response = client.post(f"/groups/{group_id}/members", json={"name": name})
-        assert response.status_code == 409, (
-            f"{name!r} is still Arjun, but it answered {response.status_code}. "
-            "Clean up both names with .strip().lower() before comparing."
-        )
-    members = client.post(f"/groups/{group_id}/members", json={"name": "Zoya"}).json()["members"]
-    assert members == FRIENDS + ["Zoya"], f"Arjun should be in the group once. Members: {members}"
+def test_a_stub_does_not_pretend_to_work():
+    group_id = client.post("/groups", json={"name": "Goa trip"}).json()["id"]
+    response = client.get(f"/groups/{group_id}/balances")
+    pretends = response.status_code == 200 and response.json() in (None, {}, [])
+    assert not pretends, (
+        f"GET /groups/{group_id}/balances answered 200 with {response.text}. "
+        "That says it worked when nothing was worked out. A stub should answer 501: not built yet."
+    )
+
+
+def test_an_expense_has_the_agreed_shape():
+    schema = app.openapi()["components"]["schemas"].get("NewExpense")
+    assert schema, "There's no NewExpense shape in /docs. Does add_expense() take one?"
+    fields = schema["properties"]
+    for name in ["description", "amount", "paid_by", "shared_by"]:
+        assert name in fields, f"NewExpense is missing {name}."
+    assert fields["shared_by"].get("type") == "array", "shared_by should be a list of names: list[str]."

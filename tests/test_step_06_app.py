@@ -1,26 +1,30 @@
-"""Step 6: add members to a group."""
+"""Step 6: every row of the contract is in the app, as a stub or for real."""
 
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app)
-FRIENDS = ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]
+
+CONTRACT = [
+    ("post", "/groups", "Make a group"),
+    ("post", "/groups/{group_id}/members", "Add a member"),
+    ("get", "/groups/{group_id}", "Show a group"),
+    ("post", "/groups/{group_id}/expenses", "Add an expense"),
+    ("get", "/groups/{group_id}/expenses", "List expenses"),
+    ("get", "/groups/{group_id}/balances", "Show balances"),
+]
 
 
-def test_add_the_five_friends():
-    group = client.post("/groups", json={"name": "Goa trip"}).json()
-    for name in FRIENDS:
-        response = client.post(f"/groups/{group['id']}/members", json={"name": name})
-        assert response.status_code == 201, (
-            f"Adding {name} answered {response.status_code}. "
-            "Is there a POST /groups/{group_id}/members endpoint answering 201?"
+def test_every_row_of_the_contract_is_in_the_app():
+    paths = app.openapi()["paths"]
+    for method, path, what in CONTRACT:
+        assert method in paths.get(path, {}), (
+            f'"{what}" should be {method.upper()} {path}, but /docs has no such endpoint. '
+            "Check the decorator's method and path against the contract."
         )
-    assert response.json().get("members") == FRIENDS, (
-        f"After adding the five friends, the group's members were {response.json().get('members')}."
-    )
 
 
-def test_new_groups_start_empty():
-    group = client.post("/groups", json={"name": "Flat 4B"}).json()
-    assert group.get("members") == [], "A new group should start with an empty members list."
+def test_making_a_group_still_works():
+    response = client.post("/groups", json={"name": "Goa trip"})
+    assert response.status_code == 201

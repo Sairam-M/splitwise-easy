@@ -1,22 +1,26 @@
-"""Step 7: show a group, with its members."""
+"""Step 7: add members to a group, and show the group."""
 
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app)
+FRIENDS = ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]
 
 
-def test_read_back_the_goa_trip():
+def test_add_the_five_friends_and_see_them():
     group = client.post("/groups", json={"name": "Goa trip"}).json()
-    for name in ["Meera", "Rohan"]:
-        client.post(f"/groups/{group['id']}/members", json={"name": name})
+    assert group.get("members") == [], "A new group should start with an empty members list."
+    for name in FRIENDS:
+        response = client.post(f"/groups/{group['id']}/members", json={"name": name})
+        assert response.status_code == 201, (
+            f"Adding {name} answered {response.status_code}. Is add_member() still a stub?"
+        )
     response = client.get(f"/groups/{group['id']}")
     assert response.status_code == 200, (
-        f"GET /groups/{group['id']} should show the group. "
-        f"It answered {response.status_code}. Does group_id have the int type hint?"
+        f"GET /groups/{group['id']} answered {response.status_code}. Is get_group() still a stub?"
     )
-    assert response.json() == {"id": group["id"], "name": "Goa trip", "members": ["Meera", "Rohan"]}
+    assert response.json() == {"id": group["id"], "name": "Goa trip", "members": FRIENDS}
 
 
 def test_each_group_has_its_own_url():

@@ -1,10 +1,10 @@
-## Step 9: Split money without losing paise
+## Step 9: Record an expense, safely
 
-1,000 split three ways must still add up to 1,000. Your app should now reproduce Arjun's ₹1,300 from step 1.
+"I paid for dinner." Validate it before trusting it.
 
-<!-- Kind of why (for authors): Under the hood: why 0.1 + 0.2 is not 0.3 -->
+<!-- Kind of why (for authors): Under the hood: what Pydantic checks before your code runs -->
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
+<!-- AUTHOR TODO: story, Theory, Activity and hints. Also teach PUT vs PATCH here by editing an expense (agreed with Sairam 16 Dec): several fields, so a partial PUT gets a real 422 and PATCH with optional fields keeps the rest. Fills in the add_expense and list_expenses stubs from step 6, and adds Kabir's optional `paid_by` query filter (`str | None = None`) to list_expenses. Story: Arjun said in step 7 he'd take expenses "if work lets him"; here work swamps him and he hands them to the learner. -->
 
 ### 📖 Theory: TODO
 

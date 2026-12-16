@@ -1,8 +1,8 @@
-## Step 7: Show a group
+## Step 7: Your part of the plan
 
-Meera wants to see who's in Goa before paying: GET a group by id, and 404 for a wrong link.
+Fill in the members and group-page stubs: 409 for a duplicate, 404 for a wrong link.
 
-<!-- Kind of why (for authors): Trade-offs: 404 vs a 500 or an empty 200 -->
+<!-- Kind of why (for authors): Trade-offs: 409 vs 422, and 404 vs a 500 or an empty 200 -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
