@@ -1,8 +1,8 @@
-## Step 5: Add the five friends
+## Step 5: Make the trip group
 
-Add members, block duplicates, rename the group.
+Create the Goa trip group and read it back.
 
-<!-- Kind of why (for authors): Trade-offs: PUT vs PATCH -->
+<!-- Kind of why (for authors): Trade-offs: 201 vs 200, and 404 vs an empty 200 -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

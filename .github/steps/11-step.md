@@ -1,8 +1,8 @@
-## Step 11: Explain it back
+## Step 11: Change the database without losing data
 
-The trip is set up. Show you know why it works.
+"Can we tag expenses as food?" Add a column without losing anything.
 
-<!-- Kind of why (for authors): Explain it back -->
+<!-- Kind of why (for authors): Under the hood: what a migration records -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

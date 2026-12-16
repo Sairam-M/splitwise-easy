@@ -1,5 +1,5 @@
 name: Step 4
-# Make the trip group
+# Your first endpoint
 
 on:
   push:

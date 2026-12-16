@@ -1,5 +1,5 @@
 name: Step 10
-# Change the database without losing data
+# Remember everything after a restart
 
 on:
   push:
