@@ -1,8 +1,8 @@
-## Step 7: Add the five friends
+## Step 7: Show a group
 
-Add members, block duplicates, rename the group.
+Meera wants to see who's in Goa before paying: GET a group by id, and 404 for a wrong link.
 
-<!-- Kind of why (for authors): Trade-offs: PUT vs PATCH -->
+<!-- Kind of why (for authors): Trade-offs: 404 vs a 500 or an empty 200 -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

@@ -1,65 +1,86 @@
-## Step 6: Show a group
+## Step 6: Add the five friends
 
-<!-- Kind of why (for authors): Trade-offs: 404 vs a 500 or an empty 200 for something that doesn't exist -->
+<!-- Kind of why (for authors): Trade-offs: 409 vs 422 for a request that clashes with existing data -->
 
-The app can make groups now. Back in the group chat:
+The app can make groups, and says so with a 201. Back in the group chat:
 
-> **Meera:** So the app will hold Goa *and* your flat? I only care about Goa 😅 When it's on my phone, can I get a link to just our trip?
+> **Meera:** So the Goa group exists… but who's in it? 👀
 >
-> **Priya:** Like how every WhatsApp group has its own link! Open it, and you only see that group.
+> **Priya:** That matters more than it sounds. My villa only splits right if the app knows *exactly* who was in Goa. ₹30,000 ÷ 5, not ÷ 4, not ÷ 6.
 >
-> **Arjun:** Exactly that. Every group gets its own address: `/groups/1` for Goa, `/groups/2` for the flat. Same endpoint, just a different number at the end. Let's build it.
+> **Kabir:** And it had better not let anyone in twice. Last time a *bill* got counted twice in my copy of the sheet. I don't want a *person* counted twice 🙈
+>
+> **Arjun:** Deal. Let's add the five of us, then try to break it.
 
-### ⌨️ Activity: one link per group
+### ⌨️ Activity: put people in the group
 
-1. Add this endpoint to `app/main.py`. The `{group_id}` in the path is a **path parameter**: that part of the URL is handed to the function parameter with the same name. Replace the `...` with that parameter. Group ids are whole numbers, like the keys in `groups`, so give it that type hint.
+1. In `create_group()`, give every new group an empty members list: `"members": []` next to its id and name.
+
+1. Add a pydantic shape `NewMember` with a `name`, just like `NewGroup`.
+
+> **Priya:** But add them to *which* group? There'll be Goa and the flat.
+>
+> **Arjun:** The group's id goes right into the path: `/groups/1/members` reads like a sentence, "the members of group 1". For the flat, it's `/groups/2/members`.
+
+A part of the path that changes is a **path parameter**. Write it in curly brackets in the decorator, like `{group_id}`, and whatever is in that part of the URL is handed to the function parameter with the same name. Group ids are whole numbers, like the keys in `groups`, so it gets the `int` type hint.
+
+1. Add the endpoint:
 
     ```python
-    @app.get("/groups/{group_id}")
-    def get_group(...):
-        """Shows one group."""
-        return groups[group_id]
+    @app.post("/groups/{group_id}/members", status_code=201)
+    def add_member(group_id: int, member: NewMember):
+        """Adds one person to a group."""
     ```
 
-1. Start the server and create the Goa trip and `Flat 4B` in `/docs`. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip"}`. That's Meera's link. And http://127.0.0.1:8000/groups/2 is Priya and Rohan's flat. (If you get `KeyError: '1'` instead, the type hint is missing.)
+    Fill in the body yourself: append the member's name to that group's `"members"` list, and return the group.
 
-> **Priya:** Why not `/groups?id=1`, like `/split`?
+1. Start the server. In `/docs`, create the Goa trip (group 1). Then open `POST /groups/{group_id}/members`: `/docs` shows a `group_id` box for the path parameter and a body box for the member. Add the five friends to group 1, one body each: `{"name": "Arjun"}`, then Priya, Kabir, Meera and Rohan. Each answers `201`, and the last answer lists all five in `"members"`.
+
+> **Priya:** Why `/groups/1/members`, and not `/members?group=1`, like `/split`?
 >
-> **Arjun:** `/split` works out an answer from inputs, so they go in the query string. `/groups/1` names one thing that already exists, so the name goes in the path, like a WhatsApp group link. Both are GETs, both just ask.
+> **Arjun:** `/split` works out an answer from inputs, so they go in the query string. Group 1 is one thing that already exists, so it goes in the path, the way a folder name goes in a file path. Anyway, now that all five of us are in, try Kabir's worry: add me again.
+
+### ⌨️ Activity: count Arjun twice
+
+1. Add `{"name": "Arjun"}` again. It answers `201`, and `"members"` now has six names, two of them Arjun.
+
+> **Priya:** Wait, if that gets in, the Goa group has *six* people. Then my villa splits ₹5,000 each instead of ₹6,000, and Arjun pays two shares 😑
 >
-> **Kabir:** Ooh, let me send Meera the Goa link then. `/groups/0`? Computers count from zero, right? 🤓
+> **Kabir:** It's the dinner all over again, just with a person! Can't the app just say no?
 >
-> **Arjun:** Not ours, Kabir 😂 But people will share wrong links all the time. What does the app even do with that? Try it.
-
-### ⌨️ Activity: follow Kabir's link
-
-1. Open Kabir's link: http://127.0.0.1:8000/groups/0. You get `Internal Server Error`, and the terminal ends in `KeyError: 0`. There's no key `0` in the dictionary, and nothing in your code handled that. Step 4 said your code would one day handle errors like this itself. Here it is.
-
-> **Arjun:** Yep, a crash. A 500.
+> **Arjun:** It can. But with which status code?
 >
-> **Meera:** So one typo and I get told *the server broke*? 😬 I'd think the whole app was down, when it's just a wrong number.
+> **Kabir:** 422? That's the "bad input" one, right?
 >
-> **Kabir:** Couldn't it just send back nothing, `{}`, with a 200?
+> **Arjun:** Close, but the input's fine: it has a `name`, and it's text, so pydantic was right to let it through. The problem is it *clashes* with who's already in the group. That's **409 Conflict**: a valid request that clashes with what the server already holds.
 >
-> **Arjun:** Then Meera's phone would happily show an empty group with no name, and she'd wonder where Goa went. Nothing broke, and the group isn't empty: it just doesn't exist. That's a **404**, so the phone can say "Group not found, check your link".
-
-404 isn't only for URLs with no endpoint, like `/hello`. It also fits a URL that reaches an endpoint, but asks for something that isn't there. To answer with an error code yourself, **raise** an `HTTPException`. `raise` is how Python stops a function with an error, and FastAPI turns this one into an answer with your status code and message:
-
-```python
-raise HTTPException(status_code=404, detail="Group not found")
-```
-
-### ⌨️ Activity: say "not found"
-
-1. Import `HTTPException` next to `FastAPI` at the top of `app/main.py`: `from fastapi import FastAPI, HTTPException`.
-
-1. In `get_group()`, before the `return`, check whether `group_id` is in `groups`. (`group_id in groups` is `True` when the dictionary has that key.) If it isn't, raise the 404.
-
-1. Saving restarted the app, so create the Goa trip and `Flat 4B` again. Then follow Kabir's link, `/groups/0`: you get `{"detail":"Group not found"}`, and the terminal shows `404 Not Found`. `/groups/1` and `/groups/2` still work.
-
-> **Meera:** "Group not found, check your link" 👍 Much better than "the server broke".
+> **Priya:** And only our code knows who's in the group, so only our code can check.
 >
-> **Arjun:** Next, the Goa group needs its five people in it.
+> **Rohan:** Make it catch the sneaky ones too. When I copy names out of the sheet I get " Arjun" with a space in front. And Kabir types everything in caps lock.
+>
+> **Kabir:** THAT WAS ONE TIME.
+>
+> **Arjun:** 😂 Then compare cleaned-up names: `name.strip().lower()` turns `" Arjun"` and `"ARJUN"` into `"arjun"`.
+
+### ⌨️ Activity: refuse duplicates
+
+1. In `add_member()`, before the append, check whether the new name, cleaned up, matches any existing member's name, cleaned up. If it does, raise the code Arjun named. To answer with an error code yourself, **raise** an `HTTPException` (`raise` is how Python stops a function with an error, and FastAPI turns this one into an answer with your code and message):
+
+    ```python
+    raise HTTPException(status_code=409, detail="Arjun is already in this group")
+    ```
+
+    Import it next to `FastAPI`: `from fastapi import FastAPI, HTTPException`. Make the `detail` use the actual name.
+
+1. Saving restarted the app, so create the Goa trip again and add `{"name": "Arjun"}`: `201`.
+
+1. Now try all three of the friends' versions: `{"name": "Arjun"}`, Rohan's `{"name": " Arjun"}` (with a space before the `A`) and Kabir's `{"name": "ARJUN"}`. All three are refused with `409` and your message. Add `{"name": "Priya"}`: `201`, and `"members"` shows Arjun once and Priya.
+
+> **Priya:** If it says no to all three, the villa stays ₹6,000 each and Arjun pays once 🙌
+>
+> **Meera:** Hmm. And how do *I* check who's in Goa, without adding someone? 🤔
+>
+> **Arjun:** Good question. Right now you can't. Next step.
 
 ### ⌨️ Activity: check and push
 
@@ -75,7 +96,7 @@ raise HTTPException(status_code=404, detail="Group not found")
 
     ```bash
     git add -A
-    git commit -m "Show a group, or say it's not found"
+    git commit -m "Add members, without counting anyone twice"
     git push
     ```
 
@@ -84,9 +105,11 @@ raise HTTPException(status_code=404, detail="Group not found")
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
+- **`KeyError: 'members'`:** `create_group()` isn't giving new groups `"members": []`. Check that line.
+- **Writing `add_member()`:** `groups[group_id]["members"].append(member.name)`, then `return groups[group_id]`.
+- **`KeyError: 1`:** group 1 doesn't exist yet. Saving restarted the app, so create the Goa trip again first.
+- **Checking for duplicates:** loop over `groups[group_id]["members"]` and compare each one with `.strip().lower()` on both sides. Python's `any(...)` can do it in one line, but a plain `for` loop is fine.
+- **`"Arjun"` is refused but `" Arjun"` gets in:** clean up *both* names before comparing, not just the new one.
 - **`NameError: name 'HTTPException' is not defined`:** the import is missing at the top of `app/main.py`.
-- **`/groups/1` gives `Internal Server Error` with `KeyError: '1'`**, or **always says `Group not found`:** `group_id` needs a type hint. Without one, it arrives as the text `"1"`, like the URL values in step 4, and the dictionary's keys are numbers.
-- **Still `Internal Server Error` for `/groups/0`:** the check has to come *before* `return groups[group_id]`. Python's `in` tells you whether a key is in a dictionary.
-- **`/groups/1` says `Group not found` but you created it:** you saved after creating it, so the app restarted and forgot. Create it again.
 
 </details>
