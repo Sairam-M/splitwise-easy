@@ -4,7 +4,7 @@
 
 <!-- Kind of why (for authors): Under the hood: what Pydantic checks before your code runs -->
 
-<!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
+<!-- AUTHOR TODO: story, Theory, Activity and hints. Also teach PUT vs PATCH here by editing an expense (agreed with Sairam 16 Dec): several fields, so a partial PUT gets a real 422 and PATCH with optional fields keeps the rest. Split into its own step if it makes this one too big. -->
 
 ### 📖 Theory: TODO
 
