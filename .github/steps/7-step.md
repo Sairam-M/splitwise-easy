@@ -4,13 +4,15 @@
 
 The five friends can be added, each exactly once. Back in the group chat:
 
-> **Meera:** Okay, before I pay *anyone* anything, I want to see who's in Goa with my own eyes. Kabir's copy of the sheet had extras last time 👀
+> **Priya:** Okay, villa money! ₹6,000 each please 🙏
 >
-> **Kabir:** One time!!
+> **Meera:** ₹6,000 is only right if it's ÷ 5. After all that Arjun-twice chaos, I want to see the list before I pay. Who's actually in Goa? 👀
 >
-> **Rohan:** Honestly, same. Am I even in there? Nobody told me 😅
+> **Kabir:** Trust issues 😂
 >
-> **Arjun:** Fair. Right now the only time you see the members is in the answer when someone gets *added*. The group needs its own page.
+> **Meera:** Earned ones.
+>
+> **Arjun:** Fair. Right now the only time anyone sees the members is in the answer when someone gets *added*. The group needs its own page.
 >
 > **Priya:** Like how every WhatsApp group has its own link! Open it, and you see that group and who's in it.
 >
@@ -24,17 +26,15 @@ You know everything this needs: a GET, and a path parameter like `{group_id}` in
 
 1. Start the server. In `/docs`, create the Goa trip and add Meera and Rohan to it. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip","members":["Meera","Rohan"]}`. That's Meera's link, and Rohan is in it.
 
-> **Kabir:** Ooh, let me send Meera the Goa link then. `/groups/0`? Computers count from zero, right? 🤓
+> **Kabir:** When this is on our phones, I'll be the one sending everyone `/groups/0`. Computers count from zero, right? 🤓
 >
-> **Arjun:** Not ours, Kabir 😂 But people will share wrong links all the time. What does the app even do with that? Try it.
+> **Arjun:** Not ours, Kabir 😂 And there's no group 0. My bet: it crashes. Try Kabir's link before he sends it for real.
 
 ### ⌨️ Activity: follow Kabir's link
 
 1. Open Kabir's link: http://127.0.0.1:8000/groups/0. You get `Internal Server Error`, and the terminal ends in `KeyError: 0`. There's no key `0` in the dictionary, and nothing in your code handled that.
 
-> **Arjun:** Yep, a crash. A 500.
->
-> **Meera:** So one typo and I get told *the server broke*? 😬 I'd think the whole app was down, when it's just a wrong number.
+> **Meera:** So one typo and I'd get told *the server broke*? 😬 I'd think the whole app was down, when it's just a wrong number.
 >
 > **Kabir:** Couldn't it just send back nothing, `{}`, with a 200?
 >
@@ -52,11 +52,21 @@ You know everything this needs: a GET, and a path parameter like `{group_id}` in
 
 1. In `/docs`, add `{"name": "Kabir"}` to group `0`. Another `Internal Server Error`, with `KeyError: 0`: `add_member()` has the same gap.
 
-1. Put the same 404 check at the start of `add_member()`. Adding to group `0` now answers `404`, and adding to group `1` still works.
+1. Put the same 404 check at the start of `add_member()`.
 
-> **Meera:** "Group not found, check your link" 👍 Much better than "the server broke". And when the five of us are in, I can finally see it for myself.
+1. Saving restarted the app again, so create the Goa trip. Adding to group `0` now answers `404`, and adding to group `1` answers `201`.
+
+> **Meera:** So my phone would say "Group not found, check your link" 👍 Much better than "the server broke". Now, the list please!
+
+### ⌨️ Activity: show Meera the list
+
+1. Add the five friends to group 1: Arjun, Priya, Kabir, Meera and Rohan.
+
+1. Open http://127.0.0.1:8000/groups/1. You get the Goa trip, with exactly five names in `"members"`.
+
+> **Meera:** If that's five names, it's ÷ 5, and ₹6,000 is right. Paying tonight, Priya 💸
 >
-> **Rohan:** And I'm in. Good 😌
+> **Priya:** 🙌
 
 ### ⌨️ Activity: check and push
 
