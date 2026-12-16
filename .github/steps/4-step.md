@@ -53,7 +53,7 @@ You get `Internal Server Error`. Look at the server's terminal: a long error end
 >
 > **Arjun:** Everything in a URL is text, `"30000"` included. My script has the same problem with the command line. Look at how it reads its inputs.
 
-1. Open `scripts/split.py` and find the line that reads `amount` and `people`. The script converts the text by hand with `float(...)` and `int(...)`.
+1. Open `scripts/split.py` and find the line with `float(...)` and `int(...)`. That's where the script converts the text by hand with `float(...)` and `int(...)`.
 
 ### 📖 Theory: type hints
 
@@ -61,7 +61,7 @@ FastAPI can do that conversion for you. Write the type next to each parameter, l
 
 1. Add type hints to `split()`: the same types the script uses.
 
-1. Refresh the villa URL. You get `{"share":6000.0}`. Try the parasailing too: `amount=3600&people=3`.
+1. Refresh the villa URL. You get `{"share":6000.0}`. Try the parasailing too, `amount=3600&people=3`: ₹1,200 each, same as in step 3.
 
 > **Arjun:** ₹6,000, same as my script 🙌 Same function, now behind a URL.
 >
@@ -78,7 +78,7 @@ Try the mistakes the friends are bound to make, and watch the server's terminal 
 1. Kabir's joke that Rohan only half came: http://127.0.0.1:8000/split?amount=30000&people=2.5
 1. And a URL that doesn't exist, from step 3: http://127.0.0.1:8000/hello
 
-The first three come back with `"detail"` and a message, not a share. If the half-Rohan one gives you a share, check your type for `people` against the script.
+The three broken links come back with a `"detail"` list instead of a share. Look for `"msg"` in it: it says what's wrong, like `Field required` or `Input should be a valid integer`. If the half-Rohan one gives you a share, check your type for `people` against the script.
 
 > **Meera:** Every line in that terminal has a number. 200, 500, 422, 404… what are they?
 >
@@ -90,12 +90,12 @@ You've now seen four:
 
 | Code | Meaning | When you saw it |
 | --- | --- | --- |
-| `200 OK` | It worked | Every request that got an answer |
+| `200 OK` | It worked | The villa and parasailing splits |
 | `404 Not Found` | No endpoint at that URL | `/hello` |
 | `422 Unprocessable Content` | The URL is right, but the inputs aren't | Your broken links |
 | `500 Internal Server Error` | The server's own code crashed | `split()` before the type hints |
 
-The 422s came from FastAPI, not from your code. Because of your type hints, it checked the inputs *before* calling `split()` and refused anything that wasn't the right type. Your function only ever sees good numbers. A 500 is different: the request was fine, but your code raised an error that nothing caught (here, inside `share()`), so the server answered with a generic 500. Later in the course, you'll catch errors like that yourself and answer with something more helpful.
+The 422s came from FastAPI, not from your code. Because of your type hints, it checked the inputs *before* calling `split()` and refused anything that wasn't the right type. Your function only ever sees inputs of the right type. A 500 is different: the request was fine, but your code crashed (the `TypeError` inside `share()`). Nothing in your code handled that error, so the server answered with a generic 500. Later in the course, your code will handle errors like that itself and give a more helpful answer.
 
 1. Open http://127.0.0.1:8000/docs and open `GET /split`. Both inputs are listed as required, with their types. Under **Responses** you'll see `200` and `422`. FastAPI worked all of that out from your function.
 
