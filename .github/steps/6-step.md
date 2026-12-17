@@ -95,17 +95,6 @@ The first row is already done, from step 5: Priya's wish needs groups, and `POST
 
 1. Your turn first: fill in the **Method**, **Path** and **Body** for every other row of the table in `PLAN.md`. Two wishes might need the same request.
 
-<details>
-<summary>Want a second opinion before you compare? 🤖</summary><br/>
-
-Copy this into any AI chat, then paste your `PLAN.md` under it:
-
-```text
-I'm learning to design a REST API. Below is my plan for a bill-splitting app for a group trip: the wishes, the things the app stores, and the request I chose for each wish. Don't rewrite it or give me the answers. Ask me one question at a time about anything that misses a wish or breaks a common REST convention, and let me fix it myself.
-```
-
-</details>
-
 > **Kabir:** I did mine already 😎 `GET /group?id=1` to see a group, and `POST /addExpense` to add a bill. Easy to read!
 >
 > **Arjun:** Easy for *us*. But most APIs follow the same habits, so anyone can guess our paths, and these break two of them. A query string, like the `?amount=` from step 4, is for narrowing a list down: your "just the bills I paid" is `?paid_by=Kabir`. Picking out *one* group is the path's job. And `POST` already means "add", so `addExpense` says it twice.
@@ -149,6 +138,23 @@ Every `POST` answers `201`, and every `GET` answers `200`. Balances only have a 
 > **Meera:** I understood the whole app from one table. Who knew 😄
 >
 > **Arjun:** That's the plan. Now there's a lot to build, and 2 weeks to rent day. Let's split it up.
+
+### ⌨️ Activity: practise on a new app
+
+Planning gets easier with practice, and every app starts the same way: wishes, things, requests. If you want another go, an AI chat can play the friends.
+
+<details>
+<summary>Practise with an AI chat 🤖</summary><br/>
+
+Copy this into any AI chat:
+
+```text
+I'm learning to plan a small web API. Make up a short, everyday scenario: a few people who want a simple app, each saying one thing they want from it, in their own words (no technical terms). Then stop and let me work. I'll reply with (1) the things the app should store, what each one holds, and anything it should work out instead of storing, and (2) a contract: one row per wish, with a method, a path and a body. Don't show me an answer. Check my plan one point at a time: ask me about any wish I missed, anything I stored that could be worked out, any path that uses a query string to pick out one record, or any verb in a path. Let me fix each one myself before you move on. At the end, show me your version to compare.
+```
+
+Keep your practice notes out of `PLAN.md`: that file is the group's plan.
+
+</details>
 
 ### ⌨️ Activity: check and push
 
