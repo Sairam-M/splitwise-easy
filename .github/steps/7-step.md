@@ -1,8 +1,8 @@
-## Step 7: Record an expense, safely
+## Step 7: Your part of the plan
 
-"I paid for dinner." Validate it before trusting it.
+Fill in the members and group-page stubs: 409 for a duplicate, 404 for a wrong link.
 
-<!-- Kind of why (for authors): Under the hood: what Pydantic checks before your code runs -->
+<!-- Kind of why (for authors): Trade-offs: 409 vs 422, and 404 vs a 500 or an empty 200 -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

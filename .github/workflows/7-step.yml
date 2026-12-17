@@ -1,5 +1,5 @@
 name: Step 7
-# Record an expense, safely
+# Your part of the plan
 
 on:
   push:
