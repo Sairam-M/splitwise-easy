@@ -9,21 +9,24 @@ Goal: **settle Goa before Priya's rent is due on the 1st.**
 | Wish | Who | Method | Path | Body |
 | --- | --- | --- | --- | --- |
 | Keep the flat separate from Goa | Priya | `POST` | `/groups` | `{"name": "Goa trip"}` |
-| Put people in a group | Arjun |  |  |  |
-| See who's in a group | Arjun |  |  |  |
-| Add a bill the second I pay | Kabir |  |  |  |
-| Show me just the bills I paid | Kabir |  |  |  |
-| See what I owe | Meera |  |  |  |
-| Know when we're all square | Rohan |  |  |  |
-|  | You |  |  |  |
+| Put people in a group | Arjun | `POST` | `/groups/{group_id}/members` | `{"name": "Arjun"}` |
+| See who's in a group | Arjun | `GET` | `/groups/{group_id}` |  |
+| Add a bill the second I pay | Kabir | `POST` | `/groups/{group_id}/expenses` | an expense |
+| Show me just the bills I paid | Kabir | `GET` | `/groups/{group_id}/expenses?paid_by=Kabir` |  |
+| See what I owe | Meera | `GET` | `/groups/{group_id}/balances` |  |
+| Know when we're all square | Rohan | `GET` | `/groups/{group_id}/balances` |  |
+| Export to a spreadsheet | You |  |  |  |
 
 ## Things
 
 What the app keeps track of, what each one holds, and whether we store it or work it out.
 
 - **Group:** an id and a name. Stored.
--
+- **Member:** a name, inside a group. Stored.
+- **Expense:** description, amount, who paid, who shares it. Stored.
+- **Balance:** what each person owes or is owed. Worked out from expenses.
 
 ## Open questions
 
--
+- Someone added twice?
+- A group that doesn't exist?
