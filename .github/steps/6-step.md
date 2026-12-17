@@ -83,7 +83,7 @@ flowchart LR
 >
 > **Arjun:** Same way the postman knows your flat from the one next door: each has its own number. `/groups/1` is Goa, `/groups/2` is your flat. In the plan we don't know the number yet, so we leave a blank to fill in: `/groups/{group_id}`.
 
-A part of the path that changes from request to request, like that blank, is a **path parameter**. In the plan, you write it as a name in curly brackets.
+A part of the path that changes from request to request, like that blank, is a **path parameter**. In the plan, you write it as a name in curly brackets. When you build it, the code fills the blank with the real number.
 
 Turning a wish into a request comes down to three questions:
 
@@ -121,7 +121,7 @@ GET  /groups/1/expenses  ?paid_by=Kabir
 | See what I owe | Meera | `GET` | `/groups/{group_id}/balances` | |
 | Know when we're all square | Rohan | `GET` | `/groups/{group_id}/balances` | |
 
-Every `POST` answers `201`, and every `GET` answers `200`. Balances only have a `GET`: nobody adds a balance, because it's worked out.
+"See who's in a group" is `GET /groups/{group_id}`, not `.../members`: the members are part of the group, so showing the group shows them, along with its name. Every `POST` answers `201`, and every `GET` answers `200`. Balances only have a `GET`: nobody adds a balance, because it's worked out.
 
 </details>
 

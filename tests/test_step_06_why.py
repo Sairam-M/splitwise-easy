@@ -39,3 +39,23 @@ def test_balances_are_worked_out_not_stored():
             f"{method} {path} would store a balance. Balances are worked out from the expenses, "
             "so they can never be out of date: only GET them."
         )
+
+
+def section(title):
+    text = PLAN.read_text(encoding="utf-8")
+    match = re.search(rf"## {title}\n(.*?)(\n## |\Z)", text, re.S)
+    return match.group(1) if match else ""
+
+
+def test_the_plan_says_balances_are_worked_out():
+    things = section("Things").lower()
+    lines = [line for line in things.splitlines() if "balance" in line]
+    assert lines, "Add Balance to the Things list in PLAN.md, with what it holds."
+    assert any("work" in line or "calculat" in line for line in lines), (
+        "In Things, mark Balance as worked out (calculated), not stored. Why? Think of Priya's ₹60,000 typo."
+    )
+
+
+def test_open_questions_are_parked():
+    questions = [line for line in section("Open questions").splitlines() if line.strip("-* \t")]
+    assert questions, "Write Rohan's two questions under Open questions in PLAN.md, so they get answered later."
