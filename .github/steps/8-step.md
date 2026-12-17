@@ -1,8 +1,10 @@
-## Step 8: Split money without losing paise
+## Step 8: Write tests that catch bugs
 
-1,000 split three ways must still add up to 1,000. Your app should now reproduce Arjun's ₹1,300 from step 1.
+Kabir's bug reports keep coming, and re-checking everything by hand after every save is getting old. Write tests that catch bugs first.
 
-<!-- Kind of why (for authors): Under the hood: why 0.1 + 0.2 is not 0.3 -->
+<!-- Kind of why (for authors): Trade-offs: testing behaviour vs testing code -->
+
+<!-- AUTHOR NOTE: name cleanup (.strip().lower(), Rohan's copy-pasted " Arjun", Kabir's CAPS LOCK) lands here as one of Kabir's bug reports (Sairam, 16 Dec). Tests must not assume group ids (shared in-memory groups). -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
