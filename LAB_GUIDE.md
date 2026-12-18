@@ -80,7 +80,7 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 10. Check through what they build | Writing the learner's answers into `PLAN.md` in a step that adds no endpoints | `PLAN.md` changes only when a step adds endpoints or features. Decide-first moments are a pause in the text |
 | 7. Small steps | Separate "reproduce the bug" and "fix the bug" activities (7 activities in one step) | Reproducing sits inside the bug report that leads into it, and the fix is one activity (4 in total) |
 | 9. Respect the learner | A pick-your-answer prompt listing only the codes they'd met, when the answer was a new one | Leave room for the new idea: "or does none of them quite fit?" |
-| 11. Minimal tools | `requirements.txt` without `httpx2`, so the tests crashed on a fresh install | The student run uses a clean venv from `requirements.txt` only, which catches missing packages |
+| Confirmed steps | Adding `httpx2` to `requirements.txt` after a student run crashed on it, which deleted step 2's own lesson (the learner adds it) | Fix the student's setup, not the course: a confirmed step changes only after discussing it with Sairam |
 | 12. Story honest | Kabir's bug report "Did: … Got: …" on a server he can't reach | The report reads "Try / Expected / I bet you get", so Kabir predicts and the learner runs it |
 | 13. Story carries the step | Meera pays after seeing the member list, which settles the rent arc six steps early | She signs off on the list, then raises the stakes: "show me what I *owe*" |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
@@ -132,6 +132,8 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 
 ## Authoring workflow
 
+**No changes to confirmed steps without discussion.** Once Sairam has confirmed a step, any change to it, its tests or the files it depends on goes to him first, even a fix a persona asks for. A later step's PR may only touch an earlier step after he agrees.
+
 ### Review loop for each step
 
 1. **Draft** the step and its tests.
@@ -144,7 +146,7 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
     - Where it got stuck executing.
     - Where it struggled to follow a concept, or couldn't tell what the step wanted.
     - What it thinks the step taught, which we compare with the step's objective.
-   - Set the student up with the learner's real state: a copy of the repo with the previous steps' answers in, and the step text kept outside it. With no GUI, it uses `curl -i` for the browser and a log file for the server's terminal.
+   - Set the student up with the learner's real state: a copy of the repo with the previous steps' answers in, and the step text kept outside it. Tell it up front anything earlier steps had it install or change (for example, `pip install httpx2` from step 2), then let it proceed. With no GUI, it uses `curl -i` for the browser and a log file for the server's terminal.
 4. **One fix round** after the student's report. A story or structure problem goes back to step 2, not a quick patch.
 
 - To check the Mona flow: make a template copy with "Include all branches" ticked, then create `trip-app` from `solutions`. Delete old copies afterwards.
