@@ -1,4 +1,4 @@
-"""Step 9: record, list, filter and fix expenses."""
+"""Step 9: record, list and filter expenses."""
 
 import os
 import subprocess
@@ -57,6 +57,11 @@ def test_filter_by_who_paid():
     assert [e["description"] for e in kabirs] == ["Dinner"], (
         f"?paid_by=Kabir returned {kabirs}. It should return only the bills Kabir paid."
     )
+
+
+def test_a_missing_group_has_no_expenses():
+    response = client.get("/groups/99999/expenses")
+    assert response.status_code == 404, f"Listing expenses of group 99999 answered {response.status_code}."
 
 
 def test_your_tests_pass():

@@ -1,5 +1,4 @@
-"""Step 9 why: pydantic checks the shape before your code runs, your code checks what only your data knows,
-and PATCH changes part of a record while PUT replaces all of it."""
+"""Step 9 why: pydantic checks the shape before your code runs, and your code checks what only your data knows."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -14,8 +13,13 @@ def test_a_negative_amount_never_reaches_your_code():
     group_id = make_goa_trip()
     response = client.post(f"/groups/{group_id}/expenses", json=bill("Dinner", -6000, "Kabir"))
     assert response.status_code == 422, f"A bill of -₹6,000 answered {response.status_code}. Which rule stops it?"
-    assert "amount" in str(response.json()["detail"]), (
-        "The 422 for a negative amount should come from pydantic, and name the amount field: Field(gt=0)."
+    detail = response.json()["detail"]
+    from_pydantic = isinstance(detail, list) and any(
+        d.get("loc") == ["body", "amount"] and d.get("type") == "greater_than" for d in detail
+    )
+    assert from_pydantic, (
+        f"The 422 for a negative amount said {detail}. Let pydantic stop it before your code runs: "
+        "amount: float = Field(gt=0)."
     )
 
 
@@ -28,38 +32,6 @@ def test_a_stranger_cant_pay():
     )
     response = client.post(f"/groups/{group_id}/expenses", json=bill("Dinner", 6000, "Kabir", ["Kabir", "Rahul"]))
     assert response.status_code == 422, "Rahul can't share a bill either: check shared_by too."
-
-
-def test_put_needs_the_whole_expense():
-    group_id = make_goa_trip()
-    expense_id = client.post(f"/groups/{group_id}/expenses", json=bill("Dinner", 60000, "Kabir")).json()["id"]
-    response = client.put(f"/groups/{group_id}/expenses/{expense_id}", json={"amount": 6000})
-    assert response.status_code == 422, (
-        f"PUT with only an amount answered {response.status_code}. PUT replaces the whole expense, "
-        "so it needs all four fields: it should take a NewExpense."
-    )
-
-
-def test_patch_keeps_the_rest():
-    group_id = make_goa_trip()
-    expense_id = client.post(f"/groups/{group_id}/expenses", json=bill("Dinner", 60000, "Kabir")).json()["id"]
-    response = client.patch(f"/groups/{group_id}/expenses/{expense_id}", json={"amount": 6000})
-    assert response.status_code == 200, f"PATCH with only an amount answered {response.status_code} {response.text}."
-    fixed = response.json()
-    assert fixed["amount"] == 6000, f"After the PATCH, the amount is {fixed['amount']}, not 6000."
-    assert fixed["description"] == "Dinner" and fixed["paid_by"] == "Kabir", (
-        f"PATCH changed more than the amount: {fixed}. Use exclude_unset=True, so fields you didn't send stay as they were."
-    )
-
-
-def test_a_missing_expense_is_404():
-    group_id = make_goa_trip()
-    client.post(f"/groups/{group_id}/expenses", json=bill("Dinner", 60000, "Kabir"))
-    assert client.patch(f"/groups/{group_id}/expenses/1", json={"amount": 6000}).status_code == 200, (
-        "Make fixing an expense with PATCH work first."
-    )
-    response = client.patch(f"/groups/{group_id}/expenses/99999", json={"amount": 6000})
-    assert response.status_code == 404, f"Fixing expense 99999 answered {response.status_code}. It doesn't exist."
 
 
 @pytest.mark.parametrize("bug, what", [

@@ -1,10 +1,12 @@
 ## Step 9: Record an expense, safely
 
-<!-- Kind of why (for authors): Under the hood: what pydantic checks before your code runs, and what only your code can check. Trade-offs: PUT replaces a whole record, PATCH changes part of it -->
+<!-- Kind of why (for authors): Under the hood: what pydantic checks before your code runs, and what only your code can check -->
+
+Back in the group chat:
 
 > **Arjun:** Bad news, team. Work's buried me this week 😩 I haven't touched expenses.
 >
-> **Priya:** 11 days 😬
+> **Priya:** 10 days 😬
 >
 > **Arjun:** I know, I know. You built members and tests in a few evenings, so can you take expenses too? The plan has everything you need.
 
@@ -14,7 +16,10 @@ You open `PLAN.md`. Kabir's "add a bill the second I pay" is a `POST` to `/group
 
 1. Expenses get their own dictionary, next to `groups`: `expenses = {}`. Its keys are group ids, and each value is that group's list of expenses. In `create_group()`, start the new group's list: `expenses[group_id] = []`.
 
-1. Add the expense shape from the plan, next to `NewMember`:
+1. Your turn: write the `NewExpense` shape, next to `NewMember`. You already designed it: it's the Expense row under **Things** in `PLAN.md`. Pick a type for each field. "Who shares it" is several names, and `list[str]` means a list of text, like `["Arjun", "Priya"]`. Pydantic checks every item in it.
+
+    <details>
+    <summary>Compare with the group's shape</summary><br/>
 
     ```python
     class NewExpense(BaseModel):
@@ -24,12 +29,13 @@ You open `PLAN.md`. Kabir's "add a bill the second I pay" is a `POST` to `/group
         shared_by: list[str]
     ```
 
-    `list[str]` means a list of text, like `["Arjun", "Priya"]`. Pydantic checks every item in it.
+    </details>
 
 1. Your turn: add `POST /groups/{group_id}/expenses`, with `status_code=201`. Call the function `add_expense()`, and give it a docstring. It takes `group_id` from the path and `expense: NewExpense` from the body, like `add_member()`. In it:
     - Answer `404` if the group doesn't exist, like `add_member()`.
-    - Give the expense an id, one more than the number of expenses the group has: `len(expenses[group_id]) + 1`.
-    - Build a dictionary with the id and the expense's fields, append it to the group's expenses, and return it. `expense.model_dump()` turns the body into a plain dictionary, so `{"id": expense_id, **expense.model_dump()}` is the id plus all four fields. The `**` spreads one dictionary into another.
+    - Turn the body into a plain dictionary with `record = expense.model_dump()`. It holds the four fields.
+    - Give it an id, one more than the number of expenses the group has: `record["id"] = len(expenses[group_id]) + 1`.
+    - Append `record` to the group's list, and return it.
 
 1. Start the server. In `/docs`, create the Goa trip and add the five friends. Then add the villa, the trip's biggest bill:
 
@@ -37,7 +43,7 @@ You open `PLAN.md`. Kabir's "add a bill the second I pay" is a `POST` to `/group
     {"description": "Villa", "amount": 30000, "paid_by": "Priya", "shared_by": ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]}
     ```
 
-    It answers `201`, with `"id": 1` and the four fields.
+    It answers `201`, with the four fields and `"id": 1`.
 
 Then, of course:
 
@@ -67,9 +73,9 @@ amount: float = Field(gt=0)
 
 `gt=0` means "greater than 0". Now a negative amount gets a `422` before your code runs, just like `"six thousand"`.
 
-Rahul is different. `"Rahul"` is perfectly good text. Whether he's *in this group* is a fact in your data, and pydantic never sees your data. Only your code can check that.
+Rahul is different. `"Rahul"` is perfectly good text. Whether he's *in this group* is a fact in your data, and pydantic never sees your data. Only your code can check that. But what should it answer? Pick your code first: 404, 409, 422, or does none quite fit?
 
-> **Kabir:** So for Rahul, the app says… 409? He clashes with the group?
+> **Kabir:** 409? He clashes with the group?
 >
 > **Arjun:** Nothing clashes: there's nothing stored that Rahul conflicts with. The bill just makes no sense: it names someone who isn't there. That's still **422**: "I understood your request, but I can't accept what's in it". Pydantic raises it for the shape, and we raise it ourselves for the facts only our data knows.
 
@@ -81,7 +87,13 @@ Rahul is different. `"Rahul"` is perfectly good text. Whether he's *in this grou
 
 1. Saving restarted the app, so create the Goa trip and add the five again. Then try Kabir's three bills: `422` each time, and each detail says what's wrong. The villa still answers `201`.
 
-Kabir found it, so it becomes a test.
+> **Rohan:** One for my list: what if someone types `"kabir"` in a bill, all small? Step 8 taught the app that's Kabir, but this check wants the name exactly as stored.
+>
+> **Arjun:** Good catch. Not needed to settle Goa, so park it.
+
+1. Under **Open questions** in `PLAN.md`, add Rohan's question.
+
+Kabir found bug #4, so it becomes a test.
 
 1. Create `tests/test_expenses.py`. Your turn: start it like `tests/test_members.py`, with a helper that makes the Goa trip *and* adds the five friends, then write three tests:
     - `test_add_an_expense()`: the villa answers `201`.
@@ -102,76 +114,29 @@ Kabir found it, so it becomes a test.
     def list_expenses(group_id: int, paid_by: str | None = None):
     ```
 
-    `str | None` means "text, or nothing", and `= None` makes nothing the default. So `/groups/1/expenses` arrives with `paid_by` set to `None`, and `/groups/1/expenses?paid_by=Kabir` arrives with `"Kabir"`. If `paid_by` is `None`, return every expense. If it isn't, return only the expenses whose `"paid_by"` matches it.
+    `str | None` means "text, or nothing", and `= None` makes nothing the default. So `/groups/1/expenses` arrives with `paid_by` set to `None`, and `/groups/1/expenses?paid_by=Kabir` arrives with `"Kabir"`.
 
-1. Saving emptied the app again. Create the Goa trip, add the five, and add two bills: the villa, and Kabir's dinner. Kabir's typing, so he enters the dinner as `"amount": 60000` instead of `6000`. Then open http://127.0.0.1:8000/groups/1/expenses?paid_by=Kabir: only the dinner. Without `?paid_by=Kabir`, both bills.
+1. Your turn: if `paid_by` is `None`, return every expense. If it isn't, build a new list with only the expenses whose `"paid_by"` matches, and return that.
 
-> **Priya:** Kabir. ₹60,000 for dinner? 😐
+Kabir posts his bill in the chat for you to add:
+
+> **Kabir:** Dinner at the beach shack: 60000, paid by me, shared by all five 🍤
+
+1. Saving emptied the app again. Create the Goa trip, add the five, and add two bills: the villa, then Kabir's dinner, exactly as he posted it:
+
+    ```json
+    {"description": "Dinner at the beach shack", "amount": 60000, "paid_by": "Kabir", "shared_by": ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]}
+    ```
+
+1. Open http://127.0.0.1:8000/groups/1/expenses?paid_by=Kabir: only the dinner. Without `?paid_by=Kabir`, both bills.
+
+> **Priya:** Wait. *Sixty* thousand? For dinner? Kabir. That was ₹6,000.
 >
-> **Kabir:** …remember when you said that was hypothetical? 😶
+> **Kabir:** …remember when I asked if that was hypothetical? 😶
 >
 > **Priya:** Fix it. Before anyone sees a balance.
 
-### ⌨️ Activity: fix a bill
-
-Fixing a bill needs something new: a way to reach *one* expense. The plan doesn't have it yet. Expenses have ids, so it's one more path parameter, `/groups/{group_id}/expenses/{expense_id}`.
-
-> **Kabir:** I'll just send the dinner again with the right number. That's what `PUT` is for, right?
->
-> **Arjun:** Right: **`PUT`** means "here's the whole new version, replace the old one".
-
-1. Add the new row to the contract in `PLAN.md`: `PUT` to `/groups/{group_id}/expenses/{expense_id}`, with a whole expense as the body.
-
-1. Add a helper that finds one expense, below your endpoints. It answers `404` for a group or an expense that isn't there:
-
-    ```python
-    def find_expense(group_id: int, expense_id: int):
-        if group_id not in groups:
-            raise HTTPException(status_code=404, detail="Group not found")
-        for expense in expenses[group_id]:
-            if expense["id"] == expense_id:
-                return expense
-        raise HTTPException(status_code=404, detail="Expense not found")
-    ```
-
-1. Add the `PUT` endpoint. `expense.model_dump()` gives the four new fields, and `record.update()` copies them into the stored expense, keeping its id:
-
-    ```python
-    @app.put("/groups/{group_id}/expenses/{expense_id}")
-    def replace_expense(group_id: int, expense_id: int, expense: NewExpense):
-        """Replaces a whole expense."""
-        record = find_expense(group_id, expense_id)
-        record.update(expense.model_dump())
-        return record
-    ```
-
-1. Saving emptied the app again, so set up the Goa trip, the five and Kabir's ₹60,000 dinner (expense 2, after the villa). Then, in `/docs`, `PUT` to expense `2` with only the number Kabir wants to fix: `{"amount": 6000}`. It answers `422`: `description`, `paid_by` and `shared_by` are missing.
-
-> **Meera:** So to fix one number, I have to type the whole bill out again? Every name? On my phone? 😩
->
-> **Arjun:** With `PUT`, yes: you're replacing it, so you send all of it. What Meera wants is **`PATCH`**: "change just these fields, keep the rest".
-
-A `PATCH` body needs every field to be optional, because you only send the ones you're changing:
-
-```python
-class ExpenseChanges(BaseModel):
-    description: str | None = None
-    amount: float | None = Field(default=None, gt=0)
-    paid_by: str | None = None
-    shared_by: list[str] | None = None
-```
-
-When you send `{"amount": 6000}`, the other three are `None`. But `None` isn't a change, it's "not sent". `changes.model_dump(exclude_unset=True)` gives only the fields that were actually sent: `{"amount": 6000}`.
-
-1. Add `ExpenseChanges`, and a `PATCH` row to the contract in `PLAN.md`.
-
-1. Your turn: add `PATCH /groups/{group_id}/expenses/{expense_id}`, with a function called `change_expense()` that takes `changes: ExpenseChanges`. Find the expense with `find_expense()`, update it with only the fields that were sent, and return it.
-
-1. Saving emptied the app, so set up the dinner once more. Then `PATCH` expense `2` with `{"amount": 6000}`. It answers `200`, with the amount fixed and everything else as it was.
-
-> **Priya:** ₹6,000. Thank you 🙏
->
-> **Meera:** And I can fix a typo from my phone. Now *that's* an app.
+That's next. For now, push what you've built.
 
 ### ⌨️ Activity: check and push
 
@@ -187,7 +152,7 @@ When you send `{"amount": 6000}`, the other three are `None`. But `None` isn't a
 
     ```bash
     git add -A
-    git commit -m "Record, list and fix expenses safely"
+    git commit -m "Record and list expenses safely"
     git push
     ```
 
@@ -197,12 +162,11 @@ When you send `{"amount": 6000}`, the other three are `None`. But `None` isn't a
 <summary>Having trouble? 🤷</summary><br/>
 
 - **`KeyError` on `expenses[...]`:** `create_group()` isn't starting the group's list with `expenses[group_id] = []`.
-- **Building the stored expense:** `bills = expenses[group_id]`, then `record = {"id": len(bills) + 1, **expense.model_dump()}`, `bills.append(record)`, `return record`.
+- **Building the stored expense:** `record = expense.model_dump()`, `record["id"] = len(expenses[group_id]) + 1`, `expenses[group_id].append(record)`, `return record`.
 - **The member check:** `for person in [expense.paid_by] + expense.shared_by:` then `if person not in groups[group_id]["members"]:` raise the `422` with `detail=f"{person} isn't in this group"`.
-- **The filter:** `if paid_by is None: return expenses[group_id]`, then `return [e for e in expenses[group_id] if e["paid_by"] == paid_by]`.
-- **The `PATCH` body:** `record = find_expense(group_id, expense_id)`, `record.update(changes.model_dump(exclude_unset=True))`, `return record`.
-- **`PATCH` wiped the other fields to `null`:** you left out `exclude_unset=True`.
+- **The filter:** if `paid_by is None`, return `expenses[group_id]`. Otherwise start `mine = []`, loop over `expenses[group_id]`, append each expense whose `["paid_by"] == paid_by`, and return `mine`.
 - **`NameError: name 'Field' is not defined`:** change the import to `from pydantic import BaseModel, Field`.
 - **Your test gets `422` for the villa:** your helper must add the five friends first, or the member check rejects them.
+- **A name gets `422` though they're in the group:** the bill must use the name exactly as it's stored, like `"Kabir"`.
 
 </details>
