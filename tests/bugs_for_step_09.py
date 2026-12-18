@@ -22,7 +22,7 @@ class AnyAmount(BaseModel):
 def record(group_id, expense):
     if group_id not in main.groups:
         raise HTTPException(status_code=404, detail="Group not found")
-    expenses = main.groups[group_id].setdefault("expenses", [])
+    expenses = main.expenses.setdefault(group_id, [])
     saved = {"id": len(expenses) + 1, **expense.model_dump()}
     expenses.append(saved)
     return saved

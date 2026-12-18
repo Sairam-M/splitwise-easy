@@ -12,7 +12,7 @@ You open `PLAN.md`. Kabir's "add a bill the second I pay" is a `POST` to `/group
 
 ### ⌨️ Activity: record an expense
 
-1. In `create_group()`, give every new group an empty expenses list too: `"expenses": []` next to `"members"`.
+1. Expenses get their own dictionary, next to `groups`: `expenses = {}`. Its keys are group ids, and each value is that group's list of expenses. In `create_group()`, start the new group's list: `expenses[group_id] = []`.
 
 1. Add the expense shape from the plan, next to `NewMember`:
 
@@ -28,7 +28,7 @@ You open `PLAN.md`. Kabir's "add a bill the second I pay" is a `POST` to `/group
 
 1. Your turn: add `POST /groups/{group_id}/expenses`, with `status_code=201`. Call the function `add_expense()`, and give it a docstring. It takes `group_id` from the path and `expense: NewExpense` from the body, like `add_member()`. In it:
     - Answer `404` if the group doesn't exist, like `add_member()`.
-    - Give the expense an id, one more than the number of expenses the group has: `len(expenses) + 1`, where `expenses` is `groups[group_id]["expenses"]`.
+    - Give the expense an id, one more than the number of expenses the group has: `len(expenses[group_id]) + 1`.
     - Build a dictionary with the id and the expense's fields, append it to the group's expenses, and return it. `expense.model_dump()` turns the body into a plain dictionary, so `{"id": expense_id, **expense.model_dump()}` is the id plus all four fields. The `**` spreads one dictionary into another.
 
 1. Start the server. In `/docs`, create the Goa trip and add the five friends. Then add the villa, the trip's biggest bill:
@@ -128,7 +128,7 @@ Fixing a bill needs something new: a way to reach *one* expense. The plan doesn'
     def find_expense(group_id: int, expense_id: int):
         if group_id not in groups:
             raise HTTPException(status_code=404, detail="Group not found")
-        for expense in groups[group_id]["expenses"]:
+        for expense in expenses[group_id]:
             if expense["id"] == expense_id:
                 return expense
         raise HTTPException(status_code=404, detail="Expense not found")
@@ -196,10 +196,10 @@ When you send `{"amount": 6000}`, the other three are `None`. But `None` isn't a
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
-- **`KeyError: 'expenses'`:** `create_group()` isn't giving new groups `"expenses": []`.
-- **Building the stored expense:** `expenses = groups[group_id]["expenses"]`, then `record = {"id": len(expenses) + 1, **expense.model_dump()}`, `expenses.append(record)`, `return record`.
+- **`KeyError` on `expenses[...]`:** `create_group()` isn't starting the group's list with `expenses[group_id] = []`.
+- **Building the stored expense:** `bills = expenses[group_id]`, then `record = {"id": len(bills) + 1, **expense.model_dump()}`, `bills.append(record)`, `return record`.
 - **The member check:** `for person in [expense.paid_by] + expense.shared_by:` then `if person not in groups[group_id]["members"]:` raise the `422` with `detail=f"{person} isn't in this group"`.
-- **The filter:** `if paid_by is None: return expenses`, then `return [e for e in expenses if e["paid_by"] == paid_by]`.
+- **The filter:** `if paid_by is None: return expenses[group_id]`, then `return [e for e in expenses[group_id] if e["paid_by"] == paid_by]`.
 - **The `PATCH` body:** `record = find_expense(group_id, expense_id)`, `record.update(changes.model_dump(exclude_unset=True))`, `return record`.
 - **`PATCH` wiped the other fields to `null`:** you left out `exclude_unset=True`.
 - **`NameError: name 'Field' is not defined`:** change the import to `from pydantic import BaseModel, Field`.
