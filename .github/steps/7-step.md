@@ -2,7 +2,7 @@
 
 <!-- Kind of why (for authors): Trade-offs: 409 vs 422 for a request that clashes with existing data, and 404 vs a 500 or an empty 200 for something that doesn't exist -->
 
-The plan is in `PLAN.md`, and the group has read it. Back in the group chat:
+The plan's agreed. Back in the group chat:
 
 > **Priya:** 13 days to rent day 😬
 >
@@ -45,21 +45,19 @@ Your first row of the contract: `POST /groups/{group_id}/members`, with a body l
 >
 > **Arjun:** Only one way to find out. Reproduce it before you fix it: that's how you know you've fixed the right thing.
 
-### ⌨️ Activity: reproduce bug #1
-
 1. Add `{"name": "Arjun"}` to group 1 again. It answers `201`, and `"members"` now has six names, two of them Arjun.
 
 > **Priya:** Six people in Goa? Then my ₹30,000 villa splits ₹5,000 each instead of ₹6,000, and Arjun pays two shares 😑
 >
 > **Rohan:** That's my first open question. What *should* the app answer?
 
-1. Before the group weighs in: under **Open questions** in `PLAN.md`, write next to "someone added twice" the code you think the app should answer, and why. You've met 200, 201, 404, 405, 422 and 500.
+Before the group weighs in, pick your answer. You've met 200, 201, 404, 405, 422 and 500.
 
 > **Kabir:** A 422, surely? That's the "bad input" one.
 >
 > **Arjun:** Close, but the input's fine: it has a `name`, and it's text, so pydantic was right to let it through. The problem is it *clashes* with who's already in the group. That's **409 Conflict**: a valid request that clashes with what the server already holds. And only our code knows who's in the group, so only our code can check.
 
-### ⌨️ Activity: fix bug #1
+### ⌨️ Activity: say no to a second Arjun
 
 To answer with an error code yourself, you **raise** an `HTTPException`. FastAPI turns it into an answer with your code and message, and `raise` stops the function right there: nothing below it runs, so Arjun never gets appended.
 
@@ -75,15 +73,13 @@ The `f` before the quotes lets you put a variable inside `{}`, so the message na
 
 1. Saving restarted the app, so create the Goa trip again and add Arjun: `201`. Add Arjun again: `409`, with your message.
 
-1. Check your answer under **Open questions**. If you wrote something else, change it to `409`, and keep a note of why.
-
 > **Meera:** Okay, my turn. I'm not paying anyone anything until I can *see* who's in Goa. A link I can open, with the names on it 👀
 
 ### ⌨️ Activity: build "see who's in a group"
 
 1. Your turn: add `GET /groups/{group_id}` from the contract. Call the function `get_group()`, give it a one-line docstring, and return that group from `groups`.
 
-1. Saving emptied `groups`, so create the Goa trip and add Meera and Rohan. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip","members":["Meera","Rohan"]}`. That's the Goa group's own link.
+1. Saving emptied `groups`, so create the Goa trip and add Meera and Rohan. Then open http://127.0.0.1:8000/groups/1 in your browser: `{"id":1,"name":"Goa trip","members":["Meera","Rohan"]}`.
 
 > **Kabir:** 🐞 **Bug report #2**
 > **Try:** open `/groups/0`. Computers count from zero, right? 🤓
@@ -92,11 +88,9 @@ The `f` before the quotes lets you put a variable inside `{}`, so the message na
 >
 > **Arjun:** Not our zero, Kabir 😂 Reproduce it.
 
-### ⌨️ Activity: reproduce bug #2
-
 1. Open http://127.0.0.1:8000/groups/0. You get `Internal Server Error`, and the terminal ends in `KeyError: 0`. There's no key `0` in the dictionary, and nothing in your code handled that.
 
-1. That's Rohan's second open question. Before you read on, write next to "group doesn't exist" in `PLAN.md` what the app should answer instead.
+That's Rohan's second open question. Before you read on, pick what the app should answer instead.
 
 > **Meera:** So one typo and I'd get told *the server broke*? 😬 I'd think the whole app was down, when it's just a wrong number.
 >
@@ -106,7 +100,7 @@ The `f` before the quotes lets you put a variable inside `{}`, so the message na
 
 404 isn't only for URLs with no endpoint, like `/hello`. It also fits a URL that reaches an endpoint, but asks for something that isn't there.
 
-### ⌨️ Activity: fix bug #2
+### ⌨️ Activity: say "not found"
 
 1. In `get_group()`, before the `return`, check whether `group_id` is in `groups` (`group_id in groups` is `True` when the dictionary has that key). If it isn't, raise a `404` with the detail `"Group not found"`.
 
@@ -114,13 +108,9 @@ The `f` before the quotes lets you put a variable inside `{}`, so the message na
 
 1. Saving restarted the app, so create the Goa trip. Now `/groups/0` answers `{"detail":"Group not found"}`, adding Meera to group `0` answers `404`, and adding Meera to group `1` answers `201`.
 
-1. Check your second answer in `PLAN.md`: "group doesn't exist" is a `404`.
+1. For Meera's sign-off: she's already in group 1, so add the other four, then open http://127.0.0.1:8000/groups/1.
 
-> **Rohan:** Both questions answered. Ticking them off ✔️
-
-### ⌨️ Activity: Meera signs off
-
-1. Meera's already in group 1. Add the other four, then open http://127.0.0.1:8000/groups/1.
+> **Rohan:** Both my questions answered ✔️
 
 > **Meera:** If that's the five of us, once each, then the group's right. Signed off ✅ But a list of names isn't what I owe. Show me *that*, and I'll pay. Not a rupee before 😤
 >
