@@ -23,7 +23,7 @@ Your `409` check compares names exactly, and to Python, `"Arjun"`, `" Arjun"` an
 
 Before reading on, think about how you'd check, every time you save.
 
-Here's what that takes. Every save restarts the app and empties it. So after each change, you'd create the Goa trip again, add people, try a second Arjun, open `/groups/0`, and read every answer. That's the same dozen clicks, every time, forever. And the day you skip it is the day a bug comes back.
+Here's what that takes. Every fix can quietly break an old one, so after each change you'd redo every bug report Kabir ever filed: try a second Arjun, open `/groups/0`, and now the three Arjuns too, reading every answer. Three reports today, thirty by the end of the trip. And the day you skip one is the day that bug comes back.
 
 > **Arjun:** Do it once, write it down as code, and let the computer repeat it. That's a **test**. You've been running Mona's tests since step 2. Now you write your own.
 
@@ -43,7 +43,7 @@ response.json()        # {"id": 1, "name": "Goa trip", "members": []}
 
 ### ⌨️ Activity: write your first test
 
-1. Create a new file, `tests/test_members.py`, and start it with this. The first test does what you did by hand in step 7: make a group, add Arjun, and check the answer.
+1. Create a new file, `tests/test_members.py`, and start it with this. The test does what you did by hand for bug #1 in step 7: make a group, add Arjun twice, and check the second answer.
 
     ```python
     from fastapi.testclient import TestClient
@@ -57,12 +57,14 @@ response.json()        # {"id": 1, "name": "Goa trip", "members": []}
         return client.post("/groups", json={"name": "Goa trip"}).json()["id"]
 
 
-    def test_add_a_member():
+    def test_same_name_twice_is_409():
         group_id = make_goa_trip()
+        client.post(f"/groups/{group_id}/members", json={"name": "Arjun"})
         response = client.post(f"/groups/{group_id}/members", json={"name": "Arjun"})
-        assert response.status_code == 201
-        assert response.json()["members"] == ["Arjun"]
+        assert response.status_code == 409
     ```
+
+    Your app *raises* the `409`, but the test needs no `try` or `except` to catch it. FastAPI turns an `HTTPException` into a normal answer, so the test gets a response like any other and just reads its `status_code`. Only a crash that nothing handled, like the `KeyError` from bug #2, comes out in the test as an error.
 
     `make_goa_trip()` is a helper, not a test: its name doesn't start with `test_`. It returns the new group's id, and the test uses that id instead of assuming `1`. All your tests share the same running app, so the Goa trip could be group 1 or group 7, depending on which tests ran before it.
 
@@ -74,9 +76,9 @@ response.json()        # {"id": 1, "name": "Goa trip", "members": []}
 
     `1 passed`. Each passing test is a dot, so you'll see one `.`.
 
-1. Your turn: add a test for bug #1, `test_same_name_twice_is_409()`. Make the Goa trip, add Arjun, add Arjun again, and assert the second answer is `409`.
+1. Your turn: add `test_add_a_member()`. Make the Goa trip, add Arjun, and assert the answer is `201` and `"members"` is `["Arjun"]`. `response.json()` gives you the answer's body as a dictionary.
 
-1. And one for bug #2, `test_missing_group_is_404()`. Open a group that doesn't exist, like `/groups/99999`, and assert the answer is `404`.
+1. And one for bug #2, `test_missing_group_is_404()`. Open a group that doesn't exist, like `/groups/99999`, and assert the answer is `404`. If that bug ever comes back, this test won't get a `500`: it will stop with the `KeyError` itself, and pytest will show you the line in your app that crashed.
 
 1. Run them. `3 passed`, in well under a second.
 
