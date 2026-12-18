@@ -49,7 +49,7 @@ def test_a_missing_bill_is_404():
     assert response.status_code == 404, f"Fixing bill 99999 answered {response.status_code}. It doesn't exist."
 
 
-def test_your_tests_catch_bug_5():
+def test_your_tests_catch_bug_6():
     assert YOUR_TESTS.exists(), "There's no tests/test_expenses.py yet."
     code, _ = run_your_tests("patch_stranger")
-    assert code != 0, "Bug #5 is back (PATCH lets Rahul pay), but all your tests still pass. Add a test that catches it."
+    assert code != 0, "Bug #6 is back (PATCH lets Rahul pay), but all your tests still pass. Add a test that catches it."

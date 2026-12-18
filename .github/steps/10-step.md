@@ -78,7 +78,7 @@ When you send `{"amount": 6000}`, the other three arrive as `None`, because you 
 
 ### ⌨️ Activity: close the back door
 
-> **Kabir:** 🐞 **Bug report #5**
+> **Kabir:** 🐞 **Bug report #6**
 > **Try:** `PATCH` the dinner with `{"paid_by": "Rahul"}`.
 > **Expected:** `422`, like adding a bill paid by Rahul.
 > **I bet you get:** `200`. You guarded the front door and left the back door open 😏
@@ -93,7 +93,7 @@ The same check now needs to run in three places. Copying the loop three times me
 
 1. Saving emptied the app, so set it up again, and try Kabir's `PATCH`: `422`, `"Rahul isn't in this group"`. Fixing the amount still answers `200`.
 
-1. Bug #5 becomes a test. Your turn: add `test_patch_stranger_is_422()` to `tests/test_expenses.py`. Add the dinner, `PATCH` it with `{"paid_by": "Rahul"}`, and assert `422`. Run your tests: all pass.
+1. Bug #6 becomes a test. Your turn: add `test_patch_stranger_is_422()` to `tests/test_expenses.py`. Add the dinner, `PATCH` it with `{"paid_by": "Rahul"}`, and assert `422`. Run your tests: all pass.
 
 > **Meera:** Fixed in one line, and Rahul's out. Signed off ✅ Still not a balance, though 👀
 >
@@ -107,7 +107,7 @@ The same check now needs to run in three places. Copying the loop three times me
     python -m pytest tests/test_step_10_app.py tests/test_step_10_why.py tests/test_members.py tests/test_expenses.py
     ```
 
-    Mona's check puts bug #5 back and expects your tests to catch it.
+    Mona's check puts bug #6 back and expects your tests to catch it.
 
 1. Commit and push.
 

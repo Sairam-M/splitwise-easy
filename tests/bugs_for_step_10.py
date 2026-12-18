@@ -1,4 +1,4 @@
-"""Puts bug #5 back into the app, so step 10 can check that your tests catch it.
+"""Puts bug #6 back into the app, so step 10 can check that your tests catch it.
 
 Mona's step 10 check loads this with `pytest -p tests.bugs_for_step_10`, with BUG set
 to the name below. You never need to run it yourself.
