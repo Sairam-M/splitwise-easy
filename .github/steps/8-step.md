@@ -2,12 +2,12 @@
 
 <!-- Kind of why (for authors): Explain it back: a test is only worth having if it fails when the bug comes back -->
 
-Meera signed off on the group, and Arjun's started on expenses. Then, in the group chat:
+Meera signed off on the group, and Arjun's still hunting for time for expenses 🤞 Then, in the group chat:
 
-> **Rohan:** Added myself to the new Pondicherry group 👍 Copied my name from WhatsApp.
+> **Kabir:** Been thinking about how people will actually type names. Rohan copy-pastes everything from WhatsApp, and it always comes with a space in front. And my caps lock is… a lifestyle 😅
 >
 > **Kabir:** 🐞 **Bug report #3**
-> **Try:** add Arjun to a group, then add `" Arjun"` (with a space in front, like Rohan's copy-paste), then `"ARJUN"` (my caps lock, sorry).
+> **Try:** add Arjun to a group, then add `" Arjun"` (with a space in front), then `"ARJUN"`.
 > **Expected:** the app says Arjun's already there.
 > **I bet you get:** three Arjuns.
 >
@@ -21,7 +21,9 @@ Your `409` check compares names exactly, and to Python, `"Arjun"`, `" Arjun"` an
 
 > **Arjun:** Before you fix it: how are you going to check you didn't break bugs #1 and #2 while you're in there?
 
-Think about what that takes. Every save restarts the app and empties it. So after each change, you'd create the Goa trip again, add people, try a second Arjun, open `/groups/0`, and read every answer. That's the same dozen clicks, every time, forever. And the day you skip it is the day a bug comes back.
+Before reading on, think about how you'd check, every time you save.
+
+Here's what that takes. Every save restarts the app and empties it. So after each change, you'd create the Goa trip again, add people, try a second Arjun, open `/groups/0`, and read every answer. That's the same dozen clicks, every time, forever. And the day you skip it is the day a bug comes back.
 
 > **Arjun:** Do it once, write it down as code, and let the computer repeat it. That's a **test**. You've been running Mona's tests since step 2. Now you write your own.
 
@@ -84,11 +86,11 @@ response.json()        # {"id": 1, "name": "Goa trip", "members": []}
 
 He's right: a test is only worth having if it fails when the bug is there. So put bug #1 back on purpose, and watch.
 
-1. In `add_member()` in `app/main.py`, put a `#` in front of the `raise` line for the `409`, so Python skips it.
+1. In `add_member()` in `app/main.py`, put a `#` in front of both the `if` line of the duplicate check and its `raise` line, so Python skips them. (Commenting out only the `raise` leaves the `if` with nothing under it, and Python stops with an `IndentationError`.)
 
 1. Run your tests. `test_same_name_twice_is_409` fails: pytest prints `assert 201 == 409`, the answer your app gave and the one your test expected. Your test caught bug #1 coming back.
 
-1. Take the `#` out again, and run your tests: `3 passed`.
+1. Take both `#`s out again, and run your tests: `3 passed`.
 
 > **Kabir:** Okay, that's a bit scary. It's like having a me that never sleeps 😅
 
@@ -113,7 +115,13 @@ Now the fix. Two string methods help:
     taken = [m.lower() for m in groups[group_id]["members"]]
     ```
 
-    That line builds a new list from the members, with each name lower-cased.
+    That's a **list comprehension**: a one-line way to build a new list from another. It does the same as this loop:
+
+    ```python
+    taken = []
+    for m in groups[group_id]["members"]:
+        taken.append(m.lower())
+    ```
 
 1. Run your tests: `5 passed`. Bug #3 is fixed, and bugs #1 and #2 are still fixed, all in one command, with no clicking.
 
