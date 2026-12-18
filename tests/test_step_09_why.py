@@ -41,4 +41,4 @@ def test_a_stranger_cant_pay():
 def test_your_tests_catch_bug_4(bug, what):
     assert YOUR_TESTS.exists(), "There's no tests/test_expenses.py yet."
     code, _ = run_your_tests(bug)
-    assert code != 0, f"Bug #4 is back ({what}), but all your tests still pass. Write a test that catches it."
+    assert code != 0, f"Bug #5 is back ({what}), but all your tests still pass. Write a test that catches it."
