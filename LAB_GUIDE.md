@@ -83,6 +83,9 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | Confirmed steps | Adding `httpx2` to `requirements.txt` after a student run crashed on it, which deleted step 2's own lesson (the learner adds it) | Fix the student's setup, not the course: a confirmed step changes only after discussing it with Sairam |
 | 12. Story honest | Kabir's bug report "Did: … Got: …" on a server he can't reach | The report reads "Try / Expected / I bet you get", so Kabir predicts and the learner runs it |
 | 13. Story carries the step | Meera pays after seeing the member list, which settles the rent arc six steps early | She signs off on the list, then raises the stakes: "show me what I *owe*" |
+| 7. Small steps | "Record an expense" with about 11 new ideas (validation, filters, PUT, PATCH, helpers) | Split: step 9 records and lists bills safely, step 10 fixes a bill with PUT vs PATCH |
+| 12. Story honest | Kabir typing a ₹60,000 bill into the learner's app, and Rohan "adding himself" to a group | Kabir posts the bill in the chat and the learner enters it. Friends predict what *will* happen ("Rohan always pastes a space in front") |
+| 10. Check through what they build | Checking only that the learner's own tests pass | Mona puts each of Kabir's bugs back into the app and expects the learner's tests to fail |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
