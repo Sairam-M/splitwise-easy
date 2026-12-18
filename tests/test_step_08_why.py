@@ -10,8 +10,9 @@ from tests.test_step_08_app import YOUR_TESTS, run_your_tests
 
 BUGS = {
     "second_arjun": "Bug #1 is back (Arjun can be added twice)",
-    "missing_group": "Bug #2 is back (a missing group crashes with a 500)",
-    "untidy_names": 'Bug #3 is back (" Arjun" and "KABIR" count as new people)',
+    "missing_group": "Bug #2 is back (opening a missing group crashes with a 500)",
+    "rohans_slip": "Bug #3 is back (adding someone to a missing group crashes, like Rohan's shorter version)",
+    "untidy_names": 'Bug #4 is back (" Arjun" and "KABIR" count as new people)',
 }
 
 
