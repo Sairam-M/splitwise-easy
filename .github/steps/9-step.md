@@ -47,7 +47,7 @@ You open `PLAN.md`. Kabir's "add a bill the second I pay" is a `POST` to `/group
 
 Then, of course:
 
-> **Kabir:** 🐞 **Bug report #4**
+> **Kabir:** 🐞 **Bug report #5**
 > **Try:** add a bill with `"amount": "six thousand"`. Then one with `"amount": -6000`. Then one paid by `"Rahul"`, my cousin who wasn't even in Goa.
 > **Expected:** the app says no, three times.
 > **I bet you get:** at least one of them goes through 😏
@@ -79,7 +79,7 @@ Rahul is different. `"Rahul"` is perfectly good text. Whether he's *in this grou
 >
 > **Arjun:** Nothing clashes: there's nothing stored that Rahul conflicts with. The bill just makes no sense: it names someone who isn't there. That's still **422**: "I understood your request, but I can't accept what's in it". Pydantic raises it for the shape, and we raise it ourselves for the facts only our data knows.
 
-### ⌨️ Activity: close bug #4
+### ⌨️ Activity: close bug #5
 
 1. Import `Field`, and give `amount` the rule `Field(gt=0)`.
 
@@ -93,7 +93,7 @@ Rahul is different. `"Rahul"` is perfectly good text. Whether he's *in this grou
 
 1. Under **Open questions** in `PLAN.md`, add Rohan's question.
 
-Kabir found bug #4, so it becomes a test.
+Kabir found bug #5, so it becomes a test.
 
 1. Create `tests/test_expenses.py`. Your turn: start it like `tests/test_members.py`, with a helper that makes the Goa trip *and* adds the five friends, then write three tests:
     - `test_add_an_expense()`: the villa answers `201`.
@@ -146,7 +146,7 @@ That's next. For now, push what you've built.
     python -m pytest tests/test_step_09_app.py tests/test_step_09_why.py tests/test_members.py tests/test_expenses.py
     ```
 
-    Like in step 8, Mona's check puts bug #4 back, one half at a time, and expects your tests to catch it.
+    Like in step 8, Mona's check puts bug #5 back, one half at a time, and expects your tests to catch it.
 
 1. Commit and push.
 

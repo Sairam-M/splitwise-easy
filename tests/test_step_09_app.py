@@ -65,6 +65,6 @@ def test_a_missing_group_has_no_expenses():
 
 
 def test_your_tests_pass():
-    assert YOUR_TESTS.exists(), "There's no tests/test_expenses.py yet. Bug #4's tests go in that file."
+    assert YOUR_TESTS.exists(), "There's no tests/test_expenses.py yet. Bug #5's tests go in that file."
     code, output = run_your_tests()
     assert code == 0, "Your tests fail on your app. Run python -m pytest tests/test_expenses.py:\n" + output[-1500:]
