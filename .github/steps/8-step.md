@@ -4,28 +4,52 @@
 
 Meera signed off on the group, and Arjun's still hunting for time for expenses 🤞 Then, in the group chat:
 
-> **Kabir:** Been thinking about how people will actually type names. Rohan copy-pastes everything from WhatsApp, and it always comes with a space in front. And my caps lock is… a lifestyle 😅
+> **Rohan:** Confession: I've been doing a Python course at night 🤓 I read your `add_member()` and wrote a shorter version. Can you drop it in?
 >
+> **Rohan:** I checked it myself, too:
+> 1. Add the five to a group: `201` each.
+> 2. Add Arjun again: `409`.
+> 3. Open `/groups/0`: `Group not found`.
+
+Here's Rohan's version. It looks the group up once, and reuses it:
+
+```python
+@app.post("/groups/{group_id}/members", status_code=201)
+def add_member(group_id: int, member: NewMember):
+    """Adds one person to a group."""
+    group = groups[group_id]
+    if member.name in group["members"]:
+        raise HTTPException(status_code=409, detail=f"{member.name} is already in this group")
+    group["members"].append(member.name)
+    return group
+```
+
+### ⌨️ Activity: bring in Rohan's version
+
+1. Replace your whole `add_member()` with Rohan's.
+
+1. Start the server, and run Rohan's three checks in `/docs` and your browser: create the Goa trip, add the five friends, add Arjun again, and open http://127.0.0.1:8000/groups/0. You get `201` five times, then `409`, then `{"detail":"Group not found"}`. Everything Rohan listed still works.
+
+Then:
+
 > **Kabir:** 🐞 **Bug report #3**
-> **Try:** add Arjun to a group, then add `" Arjun"` (with a space in front), then `"ARJUN"`.
-> **Expected:** the app says Arjun's already there.
-> **I bet you get:** three Arjuns.
+> **Try:** add Meera to group `0`.
+> **Expected:** `404`, `Group not found`, like before.
+> **I bet you get:** a crash. Rohan checked *opening* group 0. Nobody checked *adding* to it 😏
+
+1. In `/docs`, add `{"name": "Meera"}` to group `0`. You get `500 Internal Server Error`, and the terminal ends in `KeyError: 0`. In step 7 that answered `404`. Rohan's shorter version dropped the check, and bug #2 is half back.
+
+> **Rohan:** Oh no. I only tested the three things I remembered 🙈
 >
-> **Priya:** Three Arjuns means my villa splits seven ways 😑
+> **Arjun:** That's not a Rohan problem, that's a people problem. Nobody remembers every check, every time.
 
-### ⌨️ Activity: reproduce bug #3
+Before reading on, think about it: how would *you* make sure a bug that's been fixed stays fixed, whoever changes the code next?
 
-1. Start the server. In `/docs`, create the Goa trip and add `{"name": "Arjun"}`, then `{"name": " Arjun"}`, then `{"name": "ARJUN"}`. All three answer `201`, and `"members"` is `["Arjun", " Arjun", "ARJUN"]`.
+Checking by hand means redoing every bug report Kabir ever filed after every change, and reading every answer. Two reports today, thirty by the end of the trip. Rohan checked three things and missed the fourth. Everyone would, sooner or later.
 
-Your `409` check compares names exactly, and to Python, `"Arjun"`, `" Arjun"` and `"ARJUN"` are three different strings.
+> **Arjun:** So don't remember. Write each check down once, as code, and let the computer run all of them every time. That's a **test**. You've been running Mona's tests since step 2. Now you write your own.
 
-> **Arjun:** Before you fix it: how are you going to check you didn't break bugs #1 and #2 while you're in there?
-
-Before reading on, think about how you'd check, every time you save.
-
-Here's what that takes. Every fix can quietly break an old one, so after each change you'd redo every bug report Kabir ever filed: try a second Arjun, open `/groups/0`, and now the three Arjuns too, reading every answer. Three reports today, thirty by the end of the trip. And the day you skip one is the day that bug comes back.
-
-> **Arjun:** Do it once, write it down as code, and let the computer repeat it. That's a **test**. You've been running Mona's tests since step 2. Now you write your own.
+1. Fix Rohan's version first: put your `404` check back at the start of `add_member()`, before `group = groups[group_id]`. Adding Meera to group `0` answers `404` again.
 
 ### 📖 Theory: what a test is
 
@@ -43,7 +67,7 @@ response.json()        # {"id": 1, "name": "Goa trip", "members": []}
 
 ### ⌨️ Activity: write your first test
 
-1. Create a new file, `tests/test_members.py`, and start it with this. The test does what you did by hand for bug #1 in step 7: make a group, add Arjun twice, and check the second answer.
+1. Create a new file, `tests/test_members.py`, and start it with this. The test does Rohan's check number 2: make a group, add Arjun twice, and check the second answer.
 
     ```python
     from fastapi.testclient import TestClient
@@ -78,31 +102,46 @@ response.json()        # {"id": 1, "name": "Goa trip", "members": []}
 
 1. Your turn: add `test_add_a_member()`. Make the Goa trip, add Arjun, and assert the answer is `201` and `"members"` is `["Arjun"]`. `response.json()` gives you the answer's body as a dictionary.
 
-1. And one for bug #2, `test_missing_group_is_404()`. Open a group that doesn't exist, like `/groups/99999`, and assert the answer is `404`. If that bug ever comes back, this test won't get a `500`: it will stop with the `KeyError` itself, and pytest will show you the line in your app that crashed.
+1. And one for bug #2, `test_missing_group_is_404()`. Open a group that doesn't exist, like `/groups/99999`, and assert the answer is `404`.
 
-1. Run them. `3 passed`, in well under a second.
+1. And one for bug #3, the check Rohan missed: `test_adding_to_a_missing_group_is_404()`. Add Meera to group `99999`, and assert `404`.
+
+1. Run them. `4 passed`, in well under a second.
 
 ### ⌨️ Activity: make sure they can fail
 
 > **Kabir:** Hang on. How do I know these tests actually check anything? A test that always passes would look exactly the same 🤨
 
-He's right: a test is only worth having if it fails when the bug is there. So put bug #1 back on purpose, and watch.
+He's right: a test is only worth having if it fails when the bug is there. So bring Rohan's slip back on purpose, and watch.
 
-1. In `add_member()` in `app/main.py`, put a `#` in front of both the `if` line of the duplicate check and its `raise` line, so Python skips them. (Commenting out only the `raise` leaves the `if` with nothing under it, and Python stops with an `IndentationError`.)
+1. In `add_member()`, put a `#` in front of both the `if` line of your `404` check and its `raise` line, so Python skips them. (Commenting out only the `raise` leaves the `if` with nothing under it, and Python stops with an `IndentationError`.)
 
-1. Run your tests. `test_same_name_twice_is_409` fails: pytest prints `assert 201 == 409`, the answer your app gave and the one your test expected. Your test caught bug #1 coming back.
+1. Run your tests. `test_adding_to_a_missing_group_is_404` fails, with `KeyError: 99999` and the line in your app that crashed. Not a `500`: a crash that nothing handled reaches the test as the error itself. Either way, Rohan's slip is caught.
 
-1. Take both `#`s out again, and run your tests: `3 passed`.
+1. Take both `#`s out again, and run your tests: `4 passed`.
 
 > **Kabir:** Okay, that's a bit scary. It's like having a me that never sleeps 😅
+>
+> **Rohan:** And next time I send a "shorter version", it runs these first 😅
 
-### ⌨️ Activity: test first, then fix bug #3
+### ⌨️ Activity: test first, then fix bug #4
 
 This time, write the test *before* the fix. It reproduces the bug in code, so you never have to click through it again.
 
+> **Kabir:** While we're at it. Rohan copy-pastes names from WhatsApp, and they always come with a space in front. And my caps lock is… a lifestyle 😅
+>
+> **Kabir:** 🐞 **Bug report #4**
+> **Try:** add Arjun to a group, then add `" Arjun"` (with a space in front), then `"ARJUN"`.
+> **Expected:** the app says Arjun's already there.
+> **I bet you get:** three Arjuns.
+>
+> **Priya:** Three Arjuns means my villa splits seven ways 😑
+
+Your `409` check compares names exactly, and to Python, `"Arjun"`, `" Arjun"` and `"ARJUN"` are three different strings.
+
 1. Your turn: add two tests from Kabir's report. `test_copy_pasted_space_is_the_same_person()` adds `"Arjun"`, then `" Arjun"`, and asserts the second answer is `409`. `test_caps_lock_is_the_same_person()` does the same with `"Kabir"`, then `"KABIR"`.
 
-1. Run your tests. The two new ones fail, with `assert 201 == 409`. That's bug #3, reproduced in code. A failing test before a fix is a good sign: it proves the test can see the bug.
+1. Run your tests. The two new ones fail, with `assert 201 == 409`. That's bug #4, reproduced in code. A failing test before a fix is a good sign: it proves the test can see the bug.
 
 Now the fix. Two string methods help:
 
@@ -125,7 +164,7 @@ Now the fix. Two string methods help:
         taken.append(m.lower())
     ```
 
-1. Run your tests: `5 passed`. Bug #3 is fixed, and bugs #1 and #2 are still fixed, all in one command, with no clicking.
+1. Run your tests: `6 passed`. Bug #4 is fixed, and the old bugs are still fixed, all in one command, with no clicking.
 
 > **Arjun:** And that's the whole point. From now on, every bug Kabir finds becomes a test, and it stays found.
 >
@@ -141,7 +180,7 @@ Now the fix. Two string methods help:
     python -m pytest tests/test_step_08_app.py tests/test_step_08_why.py
     ```
 
-    Mona's check puts each of Kabir's three bugs back into the app, one at a time, and runs *your* tests against it. If your tests still pass with a bug back in, the check fails and says which bug slipped through.
+    Mona's check puts each of Kabir's bugs back into the app, one at a time, and runs *your* tests against it. If your tests still pass with a bug back in, the check fails and says which bug slipped through.
 
 1. Commit and push. Your tests go with your code, so they protect everyone who works on it.
 

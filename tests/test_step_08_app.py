@@ -30,8 +30,8 @@ def run_your_tests(bug=None):
 
 def test_you_wrote_tests():
     assert YOUR_TESTS.exists(), "There's no tests/test_members.py yet. Your tests go in that file."
-    assert YOUR_TESTS.read_text(encoding="utf-8").count("def test_") >= 4, (
-        "tests/test_members.py should have at least 4 tests: adding a member, bug #1, bug #2 and bug #3."
+    assert YOUR_TESTS.read_text(encoding="utf-8").count("def test_") >= 5, (
+        "tests/test_members.py should have at least 5 tests: adding a member, and one for each of bugs #1 to #4."
     )
 
 
