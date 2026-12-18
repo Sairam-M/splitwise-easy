@@ -14,7 +14,9 @@ The plan's agreed. Back in the group chat:
 >
 > **Kabir:** Finally, a job I was born for 😈
 >
-> **Arjun:** And you took the notes, so you know the plan best: members and the group page are yours. Rohan's two open questions get answered there.
+Then Arjun turns to you.
+
+> **Arjun:** You took the notes, so you know the plan best: members and the group page are yours. Rohan's two open questions get answered there.
 
 ### ⌨️ Activity: build "put people in a group"
 
@@ -51,7 +53,7 @@ Your first row of the contract: `POST /groups/{group_id}/members`, with a body l
 >
 > **Rohan:** That's my first open question. What *should* the app answer?
 
-Before the group weighs in, pick your answer. You've met 200, 201, 404, 405, 422 and 500.
+Before the group weighs in, pick your answer from the codes you've met: 200, 201, 404, 405, 422 and 500. Or does none of them quite fit?
 
 > **Kabir:** A 422, surely? That's the "bad input" one.
 >
@@ -73,7 +75,7 @@ The `f` before the quotes lets you put a variable inside `{}`, so the message na
 
 1. Saving restarted the app, so create the Goa trip again and add Arjun: `201`. Add Arjun again: `409`, with your message.
 
-> **Meera:** Okay, my turn. I'm not paying anyone anything until I can *see* who's in Goa. A link I can open, with the names on it 👀
+> **Meera:** Okay, my turn. Arjun put "see who's in a group" on the plan, but I'm the one who needs it. I'm not paying anyone anything until I can *see* who's in Goa. A link I can open, with the names on it 👀
 
 ### ⌨️ Activity: build "see who's in a group"
 
@@ -102,7 +104,7 @@ That's Rohan's second open question. Before you read on, pick what the app shoul
 
 ### ⌨️ Activity: say "not found"
 
-1. In `get_group()`, before the `return`, check whether `group_id` is in `groups` (`group_id in groups` is `True` when the dictionary has that key). If it isn't, raise a `404` with the detail `"Group not found"`.
+1. In `get_group()`, before the `return`, check whether `group_id` is in `groups` (`group_id in groups` is `True` when the dictionary has that key, and `group_id not in groups` is its opposite). If it isn't, raise a `404` with the detail `"Group not found"`.
 
 1. `add_member()` has the same gap: adding someone to group `0` crashes too. Put the same check at the start of it.
 
