@@ -1,5 +1,5 @@
 name: Step 10
-# Split money without losing paise
+# Fix a bill without retyping it
 
 on:
   push:
