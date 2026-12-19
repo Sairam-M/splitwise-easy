@@ -1,0 +1,38 @@
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+FIVE = ["Arjun", "Priya", "Kabir", "Meera", "Rohan"]
+
+
+def make_goa_trip():
+    group_id = client.post("/groups", json={"name": "Goa trip"}).json()["id"]
+    for name in FIVE:
+        client.post(f"/groups/{group_id}/members", json={"name": name})
+    return group_id
+
+
+def dinner(amount):
+    return {"description": "Dinner", "amount": amount, "paid_by": "Kabir", "shared_by": FIVE}
+
+
+def test_add_an_expense():
+    group_id = make_goa_trip()
+    response = client.post(f"/groups/{group_id}/expenses", json=dinner(6000))
+    assert response.status_code == 201
+
+
+def test_negative_amount_is_422():
+    group_id = make_goa_trip()
+    response = client.post(f"/groups/{group_id}/expenses", json=dinner(-6000))
+    assert response.status_code == 422
+
+
+def test_stranger_is_422():
+    group_id = make_goa_trip()
+    bill = dinner(6000)
+    bill["paid_by"] = "Rahul"
+    response = client.post(f"/groups/{group_id}/expenses", json=bill)
+    assert response.status_code == 422

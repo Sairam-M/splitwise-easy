@@ -30,3 +30,4 @@ What the app keeps track of, what each one holds, and whether we store it or wor
 
 - Someone added twice?
 - A group that doesn't exist?
+- "kabir" all small in a bill?
