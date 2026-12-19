@@ -27,12 +27,14 @@ Every rule further down traces back to one of these.
 4. **Explore before you build.** Learners meet existing code and tools the way a new teammate would: read, run, poke at it, change something small. Only then are they asked to extend it.
 5. **Introduce before use.** Every new concept, term or tool is named and briefly explained the moment the learner first meets it, never used ahead of that.
 6. **Build on what they know.** Each step starts where the last one ended, and difficulty grows gradually.
-7. **Small steps, few new ideas.** One or two new ideas per step, and short activities. When a step or activity grows, split it.
+7. **Small steps, few new ideas.** One or two new ideas per step, and short activities. When a step or activity grows, split it. But a step finishes the outcome it set out to achieve, even if that makes it a little bigger.
 8. **Put each idea where it lands naturally.** If a concept feels forced in a step, move it to the step where the story needs it.
 9. **Respect the learner.** Never put words in their mouth: characters can talk to them, but they never have a line of dialogue. Never leave them unsure where they are, what to do next, or what result to expect.
 10. **Check understanding through what they build.** Tests on their code and their choices, not quizzes or prediction files.
 11. **Teach only what's needed, with minimal tools.** Give what isn't the lesson (commands, setup) in full. Prefer what's built in, and add a tool only when it teaches something.
 12. **Keep the story honest.** Every action the learner takes must make sense inside the story: who does it, where, and why. Every instruction must be something they can actually do in their real setup.
+13. **Let the story carry the step.** It's a course, not a list of instructions. The opening sets up stakes the friends feel. Each new idea comes from a problem the learner hits or a question a friend asks, and the step ends with a payoff that goes back to those stakes. The learner writes code themselves wherever they can, instead of pasting whole blocks.
+14. **Let the learner pitch in.** Where a step calls for judgment (what to build, how to shape it, which answer fits), the learner tries first, then compares with the friends. What they contribute feeds the result: an idea that's ignored or overwritten teaches them their input doesn't matter.
 
 ## Examples: good and bad
 
@@ -61,6 +63,26 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 9. Respect the learner | "Try the parasailing too" with no expected answer, and "a message" for a 422 body that is really a list | Every action says what result to expect, and what the output really looks like |
 | 12. Story honest | The friends opening links to a server that only runs on the learner's laptop | The learner tries the mistakes the friends *will* make |
 | 12. Story honest | "Try it in /docs and see the 422" (the docs page blocks that request before sending it) | Only ask for what the tool really does. Try every instruction before shipping |
+| 1. Experience first | Pydantic handed over in the first activity, while the learner came to learn POST | A POST with a query parameter first, then the name visible in the log line and a messy expense URL, then the body, then pydantic |
+| 3. Real need | One-line chats ("show it back") as filler before long theory blocks | A need the friends feel (Meera wants a link to just the Goa group, Kabir shares a wrong one) carries every idea, and the step ends with a payoff |
+| 3. Real need | A friend asks how the phone will know a group was made, when the 200 and the new id already say so | Present a convention as a convention: "when a POST makes something new, say so: 201" |
+| 7. Small steps | One step with POST, body, pydantic, 201, path parameters and 404 (about 8 ideas) | Split into "Make the trip group" and "Show a group" |
+| 7. Small steps | 201 moved out of "Make the trip group" to keep it small, so creating a group ended without saying "created" | 201 stays as a short close to the step that creates the group |
+| 7. Small steps | PUT vs PATCH added to a step about members, on a group with one field | Moved to editing an expense, where several fields make the difference visible |
+| 5. Introduce before use | "Make it answer 201", with the `status_code=` syntax only in the hints, and `group.name` for learners who only know `group["name"]` | New syntax is shown inline the first time it's needed, with a line on how it differs from what they know |
+| 13. Story carries the step | Steps 6 and 7 after persona fixes: friends' lines cut for honesty, leaving numbered chores and full code blocks to paste | Stakes up front (Priya's ₹6,000 villa share), a friend's question before each idea, the learner fills in the function, and a payoff on the same stakes |
+| 14. Learner pitches in | The friends design the app and the learner copies it down, or the learner drafts rows that the group's table then replaces | The learner adds a wish, lists the things, drafts a contract row per wish, then compares. Each wish maps to a row they wrote |
+| 14. Learner pitches in | Rohan asks an open question and Arjun answers it in the next line | A pause asks the learner to pick their answer first (including "or does none fit?"), then Kabir guesses wrong and Arjun corrects him |
+| 7. Small steps | A planning step that also wrote stubs, `raise` and 501 for every endpoint | Planning stays design only. Code for an endpoint comes in the step that builds it, and `raise` arrives with the first real error (409) |
+| 3. Real need | Kabir asking "how do I know what's built?", when `/docs` already shows it | Every friend's question comes from something they can't already see |
+| 14. Learner pitches in | Asking the learner to design a contract from a blank page | A table of wishes and who made them, plus three guiding questions (which thing? adding or looking? does it send data?) |
+| 14. Learner pitches in | An AI prompt where the learner pastes their own plan for review | The AI invents a fresh scenario, the learner plans it, and the AI checks one point at a time, then shows its version |
+| 10. Check through what they build | Writing the learner's answers into `PLAN.md` in a step that adds no endpoints | `PLAN.md` changes only when a step adds endpoints or features. Decide-first moments are a pause in the text |
+| 7. Small steps | Separate "reproduce the bug" and "fix the bug" activities (7 activities in one step) | Reproducing sits inside the bug report that leads into it, and the fix is one activity (4 in total) |
+| 9. Respect the learner | A pick-your-answer prompt listing only the codes they'd met, when the answer was a new one | Leave room for the new idea: "or does none of them quite fit?" |
+| Confirmed steps | Adding `httpx2` to `requirements.txt` after a student run crashed on it, which deleted step 2's own lesson (the learner adds it) | Fix the student's setup, not the course: a confirmed step changes only after discussing it with Sairam |
+| 12. Story honest | Kabir's bug report "Did: … Got: …" on a server he can't reach | The report reads "Try / Expected / I bet you get", so Kabir predicts and the learner runs it |
+| 13. Story carries the step | Meera pays after seeing the member list, which settles the rent arc six steps early | She signs off on the list, then raises the stakes: "show me what I *owe*" |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
@@ -110,18 +132,21 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 
 ## Authoring workflow
 
+**No changes to confirmed steps without discussion.** Once Sairam has confirmed a step, any change to it, its tests or the files it depends on goes to him first, even a fix a persona asks for. A later step's PR may only touch an earlier step after he agrees.
+
 ### Review loop for each step
 
 1. **Draft** the step and its tests.
 2. **Writer and designer reviews, then Sairam's review,** repeated as often as needed.
-    - The **writer** checks story consistency and plot holes, using principle 12.
+    - The **writer** checks story consistency and plot holes, using principles 12 and 13. It also gives a verdict: does the step read like a course or like an instruction list?
+    - When fixing a finding, keep the story. If friends react to the learner's screen, turn the reaction into a prediction or a question. Don't delete it.
     - The **instructional designer** checks that the step builds block by block on what the learner already knows, with the right mix and placement of hands-on work and theory. It uses principles 1 to 8.
     - Fold in what's real, and tell Sairam what changed and what was ignored.
 3. **Student, once, when the step looks good.** The student is blind: it gets only what a learner gets (the step text and a fresh template copy), never this guide or `solutions`. It runs every command and reports:
     - Where it got stuck executing.
     - Where it struggled to follow a concept, or couldn't tell what the step wanted.
     - What it thinks the step taught, which we compare with the step's objective.
-   - Set the student up with the learner's real state: a copy of the repo with the previous steps' answers in, and the step text kept outside it. With no GUI, it uses `curl -i` for the browser and a log file for the server's terminal.
+   - Set the student up with the learner's real state: a copy of the repo with the previous steps' answers in, and the step text kept outside it. Tell it up front anything earlier steps had it install or change (for example, `pip install httpx2` from step 2), then let it proceed. With no GUI, it uses `curl -i` for the browser and a log file for the server's terminal.
 4. **One fix round** after the student's report. A story or structure problem goes back to step 2, not a quick patch.
 
 - To check the Mona flow: make a template copy with "Include all branches" ticked, then create `trip-app` from `solutions`. Delete old copies afterwards.
