@@ -36,3 +36,10 @@ def test_stranger_is_422():
     bill["paid_by"] = "Rahul"
     response = client.post(f"/groups/{group_id}/expenses", json=bill)
     assert response.status_code == 422
+
+
+def test_patch_stranger_is_422():
+    group_id = make_goa_trip()
+    expense_id = client.post(f"/groups/{group_id}/expenses", json=dinner(6000)).json()["id"]
+    response = client.patch(f"/groups/{group_id}/expenses/{expense_id}", json={"paid_by": "Rahul"})
+    assert response.status_code == 422

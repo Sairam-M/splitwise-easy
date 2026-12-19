@@ -25,6 +25,13 @@ class NewExpense(BaseModel):
     shared_by: list[str]
 
 
+class ExpenseChanges(BaseModel):
+    description: str | None = None
+    amount: float | None = Field(default=None, gt=0)
+    paid_by: str | None = None
+    shared_by: list[str] | None = None
+
+
 
 
 
@@ -77,9 +84,7 @@ def add_expense(group_id: int, expense: NewExpense):
     """Records one expense in a group."""
     if group_id not in groups:
         raise HTTPException(status_code=404, detail="Group not found")
-    for person in [expense.paid_by] + expense.shared_by:
-        if person not in groups[group_id]["members"]:
-            raise HTTPException(status_code=422, detail=f"{person} isn't in this group")
+    check_members(group_id, expense.paid_by, expense.shared_by)
     bills = expenses[group_id]
     record = expense.model_dump()
     record["id"] = len(bills) + 1
@@ -96,3 +101,36 @@ def list_expenses(group_id: int, paid_by: str | None = None):
         return expenses[group_id]
     return [e for e in expenses[group_id] if e["paid_by"] == paid_by]
 
+
+@app.put("/groups/{group_id}/expenses/{expense_id}")
+def replace_expense(group_id: int, expense_id: int, expense: NewExpense):
+    """Replaces a whole bill."""
+    record = find_expense(group_id, expense_id)
+    check_members(group_id, expense.paid_by, expense.shared_by)
+    record.update(expense.model_dump())
+    return record
+
+
+@app.patch("/groups/{group_id}/expenses/{expense_id}")
+def change_expense(group_id: int, expense_id: int, changes: ExpenseChanges):
+    """Changes only the fields you send, and keeps the rest."""
+    record = find_expense(group_id, expense_id)
+    new = changes.model_dump(exclude_unset=True)
+    check_members(group_id, new.get("paid_by", record["paid_by"]), new.get("shared_by", record["shared_by"]))
+    record.update(new)
+    return record
+
+
+def find_expense(group_id: int, expense_id: int):
+    if group_id not in groups:
+        raise HTTPException(status_code=404, detail="Group not found")
+    for expense in expenses[group_id]:
+        if expense["id"] == expense_id:
+            return expense
+    raise HTTPException(status_code=404, detail="Expense not found")
+
+
+def check_members(group_id: int, paid_by: str, shared_by: list[str]):
+    for person in [paid_by] + shared_by:
+        if person not in groups[group_id]["members"]:
+            raise HTTPException(status_code=422, detail=f"{person} isn't in this group")

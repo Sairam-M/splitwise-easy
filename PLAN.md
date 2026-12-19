@@ -13,6 +13,8 @@ Goal: **settle Goa before Priya's rent is due on the 1st.**
 | See who's in a group | Arjun | `GET` | `/groups/{group_id}` |  |
 | Add a bill the second I pay | Kabir | `POST` | `/groups/{group_id}/expenses` | an expense |
 | Show me just the bills I paid | Kabir | `GET` | `/groups/{group_id}/expenses?paid_by=Kabir` |  |
+| Fix a bill (whole) | Kabir | `PUT` | `/groups/{group_id}/expenses/{expense_id}` | a whole expense |
+| Fix a bill (part) | Meera | `PATCH` | `/groups/{group_id}/expenses/{expense_id}` | only what changes |
 | See what I owe | Meera | `GET` | `/groups/{group_id}/balances` |  |
 | Know when we're all square | Rohan | `GET` | `/groups/{group_id}/balances` |  |
 | Export to a spreadsheet | You |  |  |  |
