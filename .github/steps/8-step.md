@@ -66,7 +66,7 @@ Then:
 
 Look at the last line Rohan wrote: `append(member.name)`. The check uses the tidy `name`, but the *untidy* `member.name` is stored. When `"Arjun"` is stored first, the two happen to match, which is why every check you tried passed. When `" arjun"` comes first, the stored name is untidy, and the tidy `"Arjun"` never matches it.
 
-1. Fix the slip: append `name`, not `member.name`. Saving restarted the app, so create the Pondicherry group again, and add `" arjun"`, then `"Arjun"`: `201`, then `409`. The members list is `["Arjun"]`.
+1. Fix the slip: append `name`, not `member.name`. Saving restarted the app, so create the Pondicherry group again (it's group 1 now), and add `" arjun"`, then `"Arjun"`: `201`, then `409`. The members list is `["Arjun"]`.
 
 > **Rohan:** Oh no. One word 🙈
 >
@@ -149,7 +149,7 @@ He's right: a test is only worth having if it fails when the bug is there. So pu
 
 > **Kabir:** Okay, that's a bit scary. It's like having a me that never sleeps 😅
 >
-> **Rohan:** And next time I send a "cleaner version", I run these first 😅
+> **Rohan:** And next time I send a "cleaner version", I run these first 🫡
 >
 > **Arjun:** From now on, every bug Kabir finds becomes a test, and it stays found.
 >
