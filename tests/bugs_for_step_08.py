@@ -32,12 +32,14 @@ def forgets_to_tidy_names(group_id: int, member: Member):
     return main.groups[group_id]
 
 
-def rohans_shorter_version(group_id: int, member: Member):
-    group = main.groups[group_id]
-    if member.name.strip().lower() in [m.lower() for m in group["members"]]:
+def rohans_slip(group_id: int, member: Member):
+    if group_id not in main.groups:
+        raise HTTPException(status_code=404, detail="Group not found")
+    name = member.name.strip().title()
+    if name in main.groups[group_id]["members"]:
         raise HTTPException(status_code=409, detail="Already in this group")
-    group["members"].append(member.name.strip())
-    return group
+    main.groups[group_id]["members"].append(member.name)
+    return main.groups[group_id]
 
 
 def crashes_on_a_missing_group(group_id: int):
@@ -47,7 +49,7 @@ def crashes_on_a_missing_group(group_id: int):
 BUGS = {
     "second_arjun": ("POST", "/groups/{group_id}/members", lets_in_a_second_arjun, 201),
     "untidy_names": ("POST", "/groups/{group_id}/members", forgets_to_tidy_names, 201),
-    "rohans_slip": ("POST", "/groups/{group_id}/members", rohans_shorter_version, 201),
+    "rohans_slip": ("POST", "/groups/{group_id}/members", rohans_slip, 201),
     "missing_group": ("GET", "/groups/{group_id}", crashes_on_a_missing_group, 200),
 }
 
