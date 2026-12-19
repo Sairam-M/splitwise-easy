@@ -47,6 +47,9 @@ def test_names_are_tidied():
     assert added.json()["members"] == ["Priya"], (
         f'Adding " Priya " stored {added.json()["members"]}. Store the name without the extra spaces.'
     )
+    messy_first = client.post("/groups", json={"name": "Pondicherry"}).json()["id"]
+    stored = client.post(f"/groups/{messy_first}/members", json={"name": " arjun"}).json()["members"]
+    assert stored == ["Arjun"], f'Adding " arjun" stored {stored}. Store the tidy name: "Arjun".'
     for twin in [" Priya", "PRIYA", "priya "]:
         response = client.post(f"/groups/{group_id}/members", json={"name": twin})
         assert response.status_code == 409, f'Adding "{twin}" after Priya answered {response.status_code}, not 409.'
