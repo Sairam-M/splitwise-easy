@@ -161,6 +161,7 @@ That's next. For now, push what you've built.
 <details>
 <summary>Having trouble? 🤷</summary><br/>
 
+- **`405 Method Not Allowed` on an endpoint you just added:** the server didn't pick up your last save, so it still has the old routes. Save `app/main.py` again, and watch the terminal for the reload.
 - **`KeyError` on `expenses[...]`:** `create_group()` isn't starting the group's list with `expenses[group_id] = []`.
 - **Building the stored expense:** `record = expense.model_dump()`, `record["id"] = len(expenses[group_id]) + 1`, `expenses[group_id].append(record)`, `return record`.
 - **The member check:** `for person in [expense.paid_by] + expense.shared_by:` then `if person not in groups[group_id]["members"]:` raise the `422` with `detail=f"{person} isn't in this group"`.
