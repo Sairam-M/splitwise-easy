@@ -6,13 +6,13 @@ Kabir's ₹60,000 dinner is still sitting in Goa. Back in the group chat:
 
 > **Priya:** 9 days, and one dinner that costs more than my villa 😑
 >
-> **Rohan:** Open question, and it's a real one now: the plan has no way to *fix* a bill. You can add one, and you can list them. That's it.
+> **Rohan:** One for my list, and this one can't wait: the plan has no way to *fix* a bill. You can add one, and you can list them. That's it.
 
 ### ⌨️ Activity: plan the fix
 
 Fixing a bill is a new request, so it needs a new row in the contract. You know the three questions from step 6: which thing is it about, is it adding or changing or looking, and does it send data?
 
-1. Your turn first: under **Contract** in `PLAN.md`, add a row for "fix a bill". Which method, which path? Or does no method you know quite fit?
+1. Your turn first: in the **What we need** table in `PLAN.md`, add a row for Priya's wish, "fix a bill". Which method, which path? Or does no method you know quite fit?
 
 > **Kabir:** It's about *one* expense, so it needs the expense's id in the path, like a group's: `/groups/{group_id}/expenses/{expense_id}`. And I'll just send the dinner again with the right number. There's a method for that, right?
 >
@@ -38,7 +38,7 @@ Both `PUT` and anything else that fixes a bill must first *find* the bill, and s
         raise HTTPException(status_code=404, detail="Expense not found")
     ```
 
-    A `raise` inside a helper stops the endpoint that called it too. So an endpoint that calls `find_expense()` never runs another line for a missing bill: the `404` goes straight back.
+    It can sit below the endpoints: Python only looks a function up when it's called. A `raise` inside a helper stops the endpoint that called it too. So an endpoint that calls `find_expense()` never runs another line for a missing bill: the `404` goes straight back.
 
 1. Your turn: add `PUT /groups/{group_id}/expenses/{expense_id}`, with a function called `replace_expense()`. It takes both ids from the path and `expense: NewExpense` from the body. Find the stored bill with `find_expense()`, then replace its fields with the new ones. `record.update(expense.model_dump())` copies all four new fields into the stored dictionary and keeps its id. Return the bill.
 
@@ -50,7 +50,7 @@ Both `PUT` and anything else that fixes a bill must first *find* the bill, and s
 >
 > **Arjun:** With `PUT`, yes: you're replacing it, so you send all of it. What Meera wants is **`PATCH`**: "change just these fields, keep the rest".
 
-1. Add a second row under **Contract** in `PLAN.md`: `PATCH` to the same path, with only the fields that change as the body.
+1. Add a second row to the **What we need** table in `PLAN.md`, for Meera: `PATCH` to the same path, with only the fields that change as the body.
 
 ### ⌨️ Activity: fix just the amount with PATCH
 
