@@ -45,9 +45,10 @@ def add_member(group_id: int, member: NewMember):
     """Adds one person to a group."""
     if group_id not in groups:
         raise HTTPException(status_code=404, detail="Group not found")
-    if member.name in groups[group_id]["members"]:
-        raise HTTPException(status_code=409, detail=f"{member.name} is already in this group")
-    groups[group_id]["members"].append(member.name)
+    name = member.name.strip().title()
+    if name in groups[group_id]["members"]:
+        raise HTTPException(status_code=409, detail=f"{name} is already in this group")
+    groups[group_id]["members"].append(name)
     return groups[group_id]
 
 
