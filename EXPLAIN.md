@@ -14,7 +14,7 @@ Your answer here.
 
 Your answer here.
 
-## Priya: "₹1,000 between three doesn't split evenly. Where does the odd paisa go, and why is that okay?"
+## Priya: "₹1,000 between three doesn't split evenly. Why don't the three balances add up to exactly zero, and why is that okay?"
 
 Your answer here.
 

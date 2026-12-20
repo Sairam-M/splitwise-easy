@@ -50,7 +50,7 @@ A rule like this, which always takes the biggest step it can right now, is calle
 
 1. In `main.py`, import `settle_up` too, and add `GET /groups/{group_id}/settle-up`, with a function called `group_settle_up` that returns `settle_up(group_balances(group_id))`. Using `group_balances()` means a missing group is a `404` here too.
 
-1. In `PLAN.md`, add a row to the table for Rohan's sharper wish: **Who pays whom**, `GET`, `/groups/{group_id}/settle-up`. Under **Things**, add **Payment**: who pays whom, and how much. Worked out from balances.
+1. In `PLAN.md`, add a row to the table for Rohan's sharper wish: **Who pays whom**, Rohan, `GET`, `/groups/{group_id}/settle-up`. Under **Things**, add **Payment**: who pays whom, and how much. Worked out from balances.
 
 1. Restart the server, and call `GET /groups/{group_id}/settle-up`, with the id of the group Arjun's loader made in step 14:
 
@@ -93,7 +93,7 @@ A rule like this, which always takes the biggest step it can right now, is calle
 
 > **Rohan:** ₹8,800 to Priya, sent. All square. I can stop thinking about it now 😌
 >
-> **Meera:** Read your answers. "Worked out every time, so fixing Kabir's dinner fixed everyone's." Okay, I get it now. ₹7,500, sent ✅
+> **Meera:** Read your answers. Okay, I get it now: nothing is saved that can go stale, so one fixed bill fixes everyone. ₹7,500, sent ✅
 >
 > **Kabir:** ₹4,300 to Priya and ₹1,300 to Arjun. Two payments, but at least they add up 😏
 >
