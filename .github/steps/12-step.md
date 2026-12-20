@@ -57,7 +57,7 @@ Your endpoints return dictionaries and lists. Before wiring the database in, loo
 
     Read `find_group()` in `db.py` again. It runs two `SELECT`s, one for the group and one for its members. It builds exactly the dictionary your `get_group()` endpoint has always returned, and gives back `None` when there's no such group. Saying `404` is the app's job, not the database's.
 
-1. Type `exit()`, and delete `trip.db`, so the app starts with a clean trip.
+1. Close the connection with `conn.close()`, type `exit()`, and delete `trip.db`, so the app starts with a clean trip.
 
 ### ⌨️ Activity: groups and members in the database
 
@@ -111,11 +111,11 @@ Your endpoints return dictionaries and lists. Before wiring the database in, loo
 
 1. In `check_members()`, take the members from the database: `members = get_group(group_id)["members"]`, and check each person against `members`. Because `get_group()` answers `404`, this also covers a missing group.
 
-1. Your turn: rewrite `add_expense()`. Keep the member check (the old `404` check is now inside it), store the bill with `db.add_expense(group_id, expense.model_dump())`, which gives back the new id, and return `find_expense(group_id, expense_id)`.
+1. Your turn: rewrite `add_expense()`. Delete its old `if group_id not in groups:` lines, because `check_members()` now answers that `404`. Keep the member check, store the bill with `db.add_expense(group_id, expense.model_dump())`, which gives back the new id, and return `find_expense(group_id, expense_id)`.
 
 1. Your turn: rewrite `list_expenses()`. Answer `404` for a missing group with `get_group(group_id)`, get the bills with `db.group_expenses(group_id)`, and keep the `paid_by` filter.
 
-1. Delete `groups = {}` and `expenses = {}` from the top of the file. Then search `main.py` for `groups` and `expenses`. Apart from paths, function names and `db.` calls, none should be left.
+1. Delete `groups = {}` and `expenses = {}` from the top of the file. Then search `main.py` for `groups` and `expenses`. Apart from paths, function names, docstrings and `db.` calls, none should be left.
 
 1. Restart the server, set up the trip and the five, and add the villa. Restart again, and list the bills: the villa is still there. From here on, save as often as you like.
 
@@ -136,11 +136,11 @@ Your endpoints return dictionaries and lists. Before wiring the database in, loo
 
 1. Your turn: in `change_expense()`, keep everything up to `record.update(new)`. After it, write the change with `db.save_expense(expense_id, record)`, and return `find_expense(group_id, expense_id)`, so the answer shows what's really stored.
 
-1. `replace_expense()` has the same hole. The order there is: `find_expense()` (for the `404`), `check_members()`, then `db.save_expense(expense_id, expense.model_dump())`, and return `find_expense(group_id, expense_id)`.
+1. `replace_expense()` has the same hole. The order there is: `find_expense(group_id, expense_id)` on its own line, just for the `404` (you no longer need its answer), `check_members()`, then `db.save_expense(expense_id, expense.model_dump())`, and return `find_expense(group_id, expense_id)`.
 
 1. Try Kabir's bug again: the list says ₹6,000, and still does after a restart.
 
-1. Bug #7 becomes a test. Your turn: add `test_patch_is_saved()` to `tests/test_expenses.py`. Add the dinner, `PATCH` it to `6000`, then list the group's bills and assert the dinner's amount is `6000`. Listing reads from the database, so this catches a fix that was never saved.
+1. Bug #7 becomes a test. Your turn: add `test_patch_is_saved()` to `tests/test_expenses.py`. Add the dinner, `PATCH` it to `6000`, then list the group's bills and assert the dinner's amount is `6000`. Each test makes its own new group, so the dinner is the only bill in the list. Listing reads from the database, so this catches a fix that was never saved.
 
 1. Your tests now write to a database too, and you don't want test groups mixed in with the real trip. Arjun set that up: open `tests/conftest.py`. pytest loads it before any test, and its one line sets `TRIP_DB` to `test.db`. Your tests themselves don't change, because they only talk to the API. Run them, and `test.db` appears next to `trip.db`. It grows a little each run, and you can delete it any time.
 
