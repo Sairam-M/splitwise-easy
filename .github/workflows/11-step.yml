@@ -1,5 +1,5 @@
 name: Step 11
-# Split money without losing paise
+# Remember everything after a restart
 
 on:
   push:
