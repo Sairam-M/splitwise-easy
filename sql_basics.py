@@ -1,0 +1,22 @@
+"""Your SQL practice for step 11. Replace each None with one SQL command, as a string.
+
+Mona runs each command, in this order, on a brand-new empty database (not practice.db).
+Skipping step 11? Leave this file as it is.
+"""
+
+# Make a table called groups, with two columns:
+#   id: a whole number that counts up by itself (INTEGER PRIMARY KEY)
+#   name: text, which can't be left empty (TEXT NOT NULL)
+CREATE_GROUPS = None
+
+# Add one group. Its name comes in through a ? placeholder.
+ADD_GROUP = None
+
+# Read the id and name of one group, picked by its id, through a ?.
+GROUP_BY_ID = None
+
+# Give one group a new name. The new name comes first, then the id, each through a ?.
+RENAME_GROUP = None
+
+# Add a column called note, of type TEXT, to the groups table.
+ADD_NOTE_COLUMN = None
