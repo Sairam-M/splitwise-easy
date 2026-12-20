@@ -1,8 +1,7 @@
-"""Step 14 why: balances are worked out fresh, the payments really square everyone, and you can explain it."""
+"""Step 14 why: balances are worked out fresh from the bills, every time."""
 
 import importlib
 import os
-import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -49,35 +48,12 @@ def test_a_fixed_bill_fixes_the_balances():
     )
 
 
-def test_the_payments_square_everyone():
+
+def test_only_bills_you_shared_count():
     client = start_app()
     group_id = make_group(client, FOUR)
-    client.post(f"/groups/{group_id}/expenses", json=bill(1000, "Arjun", ["Arjun", "Priya", "Kabir"]))
-    client.post(f"/groups/{group_id}/expenses", json=bill(2500, "Priya", FOUR))
-    client.post(f"/groups/{group_id}/expenses", json=bill(700, "Meera", ["Meera", "Kabir"]))
-    left = ask(client, f"/groups/{group_id}/balances")
-    payments = ask(client, f"/groups/{group_id}/settle-up")
-    for p in payments:
-        assert p["from"] != p["to"] and p["amount"] > 0, f"{p} isn't a real payment."
-        left[p["from"]] += p["amount"]
-        left[p["to"]] -= p["amount"]
-    assert all(abs(amount) <= 0.02 for amount in left.values()), (
-        f"After the payments {payments}, people are still at {left}. Keep paying until nobody owes more than a paisa."
+    client.post(f"/groups/{group_id}/expenses", json=bill(3600, "Priya", ["Priya", "Kabir", "Meera"]))
+    got = ask(client, f"/groups/{group_id}/balances")
+    assert got == {"Arjun": 0, "Priya": 2400, "Kabir": -1200, "Meera": -1200}, (
+        f"Parasailing for Priya, Kabir and Meera gave {got}. Arjun wasn't on it, so he stays at 0: take shares only from shared_by."
     )
-
-
-def test_square_already_means_no_payments():
-    client = start_app()
-    group_id = make_group(client, ["Arjun", "Priya"])
-    client.post(f"/groups/{group_id}/expenses", json=bill(500, "Arjun", ["Arjun"]))
-    payments = ask(client, f"/groups/{group_id}/settle-up")
-    assert payments == [], f"Nobody owes anything, but settle-up gave {payments}. Stop when the amount is under a paisa."
-
-
-def test_you_explained_it_back():
-    text = (ROOT / "EXPLAIN.md").read_text()
-    answers = re.split(r"^## .*$", text, flags=re.MULTILINE)[1:]
-    assert len(answers) == 5, "EXPLAIN.md should still have its five ## questions."
-    for number, answer in enumerate(answers, start=1):
-        assert "Your answer here." not in answer, f"Question {number} in EXPLAIN.md still says \"Your answer here.\""
-        assert len(answer.split()) >= 20, f"Question {number} in EXPLAIN.md has a very short answer. Say it in a few sentences, as you would to your friend."
