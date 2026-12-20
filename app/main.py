@@ -3,10 +3,11 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app import db
-from app.splitting import share
+from app.splitting import balances, share
 
 app = FastAPI(title="Trip Splitwise")
 db.create_tables()
+db.migrate()
 
 
 class NewGroup(BaseModel):
@@ -22,6 +23,7 @@ class NewExpense(BaseModel):
     amount: float = Field(gt=0)
     paid_by: str
     shared_by: list[str]
+    category: str = "other"
 
 
 class ExpenseChanges(BaseModel):
@@ -29,6 +31,7 @@ class ExpenseChanges(BaseModel):
     amount: float | None = Field(default=None, gt=0)
     paid_by: str | None = None
     shared_by: list[str] | None = None
+    category: str | None = None
 
 
 @app.get("/health")
@@ -106,6 +109,13 @@ def change_expense(group_id: int, expense_id: int, changes: ExpenseChanges):
     record.update(new)
     db.save_expense(expense_id, record)
     return find_expense(group_id, expense_id)
+
+
+@app.get("/groups/{group_id}/balances")
+def group_balances(group_id: int):
+    """What each person is owed (positive) or owes (negative)."""
+    group = get_group(group_id)
+    return balances(group["members"], db.group_expenses(group_id))
 
 
 def find_expense(group_id: int, expense_id: int):

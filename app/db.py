@@ -41,6 +41,30 @@ def create_tables():
     db.close()
 
 
+# Every change to the tables after create_tables(), in order. Never edit or remove one
+# that has already run somewhere: add a new one at the end instead.
+MIGRATIONS = [
+    # 1: Priya's categories. Every bill gets one, and the old bills become "other".
+    [
+        "ALTER TABLE expenses ADD COLUMN category TEXT",
+        "UPDATE expenses SET category = 'other'",
+    ],
+]
+
+
+def migrate():
+    """Runs the migrations this database hasn't had yet, and notes each one in user_version."""
+    db = connect()
+    done = db.execute("PRAGMA user_version").fetchone()[0]
+    for number, commands in enumerate(MIGRATIONS, start=1):
+        if number > done:
+            for command in commands:
+                db.execute(command)
+            db.execute(f"PRAGMA user_version = {number}")
+            db.commit()
+    db.close()
+
+
 def add_group(name):
     """Adds a group, and gives back its new id."""
     db = connect()
@@ -74,8 +98,8 @@ def add_expense(group_id, expense):
     """Adds a bill (a dictionary with description, amount, paid_by, shared_by), and gives back its new id."""
     db = connect()
     cursor = db.execute(
-        "INSERT INTO expenses (group_id, description, amount, paid_by, shared_by) VALUES (?, ?, ?, ?, ?)",
-        (group_id, expense["description"], expense["amount"], expense["paid_by"], json.dumps(expense["shared_by"])),
+        "INSERT INTO expenses (group_id, description, amount, paid_by, shared_by, category) VALUES (?, ?, ?, ?, ?, ?)",
+        (group_id, expense["description"], expense["amount"], expense["paid_by"], json.dumps(expense["shared_by"]), expense["category"]),
     )
     db.commit()
     db.close()
@@ -102,8 +126,8 @@ def save_expense(expense_id, expense):
     """Writes a bill's four fields over the stored ones."""
     db = connect()
     db.execute(
-        "UPDATE expenses SET description = ?, amount = ?, paid_by = ?, shared_by = ? WHERE id = ?",
-        (expense["description"], expense["amount"], expense["paid_by"], json.dumps(expense["shared_by"]), expense_id),
+        "UPDATE expenses SET description = ?, amount = ?, paid_by = ?, shared_by = ?, category = ? WHERE id = ?",
+        (expense["description"], expense["amount"], expense["paid_by"], json.dumps(expense["shared_by"]), expense["category"], expense_id),
     )
     db.commit()
     db.close()

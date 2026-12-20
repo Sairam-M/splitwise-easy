@@ -25,7 +25,7 @@ What the app keeps track of, what each one holds, and whether we store it or wor
 
 - **Group:** an id and a name. Stored.
 - **Member:** a name, inside a group. Stored.
-- **Expense:** description, amount, who paid, who shares it. Stored.
+- **Expense:** description, amount, who paid, who shares it, category. Stored.
 - **Balance:** what each person owes or is owed. Worked out from expenses.
 
 ## Open questions
