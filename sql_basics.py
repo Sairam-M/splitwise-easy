@@ -1,6 +1,6 @@
 """Your SQL practice for step 11. Replace each None with one SQL command, as a string.
 
-Mona runs each command on a fresh, empty practice database, in this order.
+Mona runs each command, in this order, on a brand-new empty database (not practice.db).
 Skipping step 11? Leave this file as it is.
 """
 
@@ -18,5 +18,5 @@ GROUP_BY_ID = None
 # Give one group a new name. The new name comes first, then the id, each through a ?.
 RENAME_GROUP = None
 
-# Add a text column called note to the groups table.
+# Add a column called note, of type TEXT, to the groups table.
 ADD_NOTE_COLUMN = None
