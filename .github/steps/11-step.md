@@ -91,32 +91,42 @@ Farewell dinner          7500.0
 
 1. Your turn: write the query for Kabir: the date, description and amount of every bill he paid. Run it.
 
+    <details>
+    <summary>Compare with yours</summary><br/>
+
+    ```sql
+    SELECT date, description, amount FROM bills WHERE paid_by = 'Kabir'
+    ```
+
+    2 rows: the beach shack dinner, twice. That's the duplicate from step 1.
+
+    </details>
+
 1. Your turn: write Meera's: the description and amount of every bill over ₹5,000, biggest first. Run it.
+
+    <details>
+    <summary>Compare with yours</summary><br/>
+
+    ```sql
+    SELECT description, amount FROM bills WHERE amount > 5000 ORDER BY amount DESC
+    ```
+
+    4 rows: the villa (30000.0), the farewell dinner (7500.0), then the beach shack dinner twice (6000.0).
+
+    </details>
 
 1. Your turn: the description and who paid, for every bill on `2026-11-03` *or* paid by Meera.
 
-<details>
-<summary>Compare with yours</summary><br/>
+    <details>
+    <summary>Compare with yours</summary><br/>
 
-```sql
-SELECT date, description, amount FROM bills WHERE paid_by = 'Kabir'
-```
+    ```sql
+    SELECT description, paid_by FROM bills WHERE date = '2026-11-03' OR paid_by = 'Meera'
+    ```
 
-2 rows: the beach shack dinner, twice. That's the duplicate from step 1.
+    5 rows: lunch in Panjim and the cabs back (Meera), plus the groceries, parasailing and farewell dinner (the 3rd).
 
-```sql
-SELECT description, amount FROM bills WHERE amount > 5000 ORDER BY amount DESC
-```
-
-4 rows: the villa (30000.0), the farewell dinner (7500.0), then the beach shack dinner twice (6000.0).
-
-```sql
-SELECT description, paid_by FROM bills WHERE date = '2026-11-03' OR paid_by = 'Meera'
-```
-
-5 rows: lunch in Panjim and the cabs back (Meera), plus the groceries, parasailing and farewell dinner (the 3rd).
-
-</details>
+    </details>
 
 ### 📖 Theory: adding, changing and removing rows
 
@@ -152,7 +162,7 @@ For `UPDATE` and `DELETE`, the `WHERE` is optional, and that's the danger: witho
 
 > **Kabir:** Bet you forget the `WHERE` one day and wipe out the lot 😈
 
-1. See what he means: `UPDATE bills SET paid_by = 'Oops'`. It answers `Rows changed: 12`, and every bill is now paid by Oops. Run `python -m scripts.sql --reset` to put the trip back.
+1. See what he means: `UPDATE bills SET paid_by = 'Oops'`. It changes every row in the table, and every bill is now paid by Oops. Run `python -m scripts.sql --reset` to put the trip back.
 
 <details>
 <summary>Compare with yours</summary><br/>
@@ -258,7 +268,7 @@ The **Python shell** is Python waiting at a `>>>` prompt for one line at a time,
     python -m pytest tests/test_step_11_app.py tests/test_step_11_why.py
     ```
 
-    Mona's check runs your commands, in order, on a fresh practice database.
+    Mona's check runs your commands, in order, on a brand-new empty database (not `practice.db`), so it starts with no tables at all.
 
 > **Meera:** So next step my ₹6,000 survives a restart, and nobody renames everyone *Oops*? 😅
 >
