@@ -100,6 +100,14 @@ A rule like this, which always takes the biggest step it can right now, is calle
 > **Arjun:** ₹1,300, exactly. It took a database, a migration and you, but we got there 🙌
 >
 > **Priya:** ₹20,600 in. Rent paid, 5 days early 🏠 Next trip, the app comes first.
+>
+> **Kabir:** Hold on. Not long ago this was a spreadsheet with my dinner in it twice. Now it's a real backend: endpoints, checks, tests that catch me, a database that survives restarts, and it does the maths 🎉
+>
+> **Rohan:** And it settled five friends without one argument. That's the real miracle 🥳
+>
+> **Meera:** One small thing… it's still not on my phone 📱 I'm still asking you to run it for me.
+>
+> **Arjun:** Next up: a proper web app on top of this API, so Meera can open it herself. Coming soon 👀 For now: party at mine, I'm paying. Someone add it to the app 🍕
 
 <details>
 <summary>Having trouble? 🤷</summary><br/>
