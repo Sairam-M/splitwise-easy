@@ -24,7 +24,7 @@ This step, the app does that sum for everyone.
     python -m scripts.load_trip
     ```
 
-    It prints `Loaded 11 bills into group 3, Goa trip (from the sheet)`, with your group's id in place of `3`. Note it down: it's the id you'll use for the rest of this step.
+    It prints `Loaded 11 bills into group 2, Goa trip (from the sheet)`, with your new group's id in place of `2`. Note it down: it's the id you'll use for the rest of this step.
 
 1. Start the server, and list that group's bills with `GET /groups/{group_id}/expenses`: 11 bills, every one marked `"other"`.
 
@@ -73,7 +73,7 @@ You send the five balances to the group.
 
 ### ⌨️ Activity: test it
 
-1. Your turn: add `test_balances_add_to_zero()` to `tests/test_expenses.py`. Make a group of three, add a bill of your own that doesn't split evenly between them (not the ₹1,000 from above), and get the group's balances. Work out the payer's balance by hand, rounded to 2 places, and assert it. Then assert the balances add up to zero, give or take a paisa per person:
+1. Your turn: add `test_balances_add_to_zero()` to `tests/test_expenses.py`. Make a group of three, add a bill of your own that doesn't split evenly between them (not the ₹1,000 from above), and get the group's balances. Work out the payer's balance by hand, rounded to 2 places, and assert it with `==`. That's safe here, because the app rounds to exactly that number. Then assert the balances add up to zero, give or take a paisa per person:
 
     ```python
     assert abs(sum(balances.values())) <= 0.01 * len(balances)
