@@ -2,6 +2,7 @@
 
 Arjun's plumbing. Each function opens the database, runs its SQL, and closes it again.
 Functions that change something call commit(): without it, the change is thrown away.
+Three are left for you: add_member(), find_expense() and save_expense().
 """
 import json
 import os
@@ -63,11 +64,8 @@ def find_group(group_id):
 
 
 def add_member(group_id, name):
-    """Adds one person to a group."""
-    db = connect()
-    db.execute("INSERT INTO members (group_id, name) VALUES (?, ?)", (group_id, name))
-    db.commit()
-    db.close()
+    """Adds one person to a group: one new row in members."""
+    raise NotImplementedError("Your turn (step 12): write add_member()")
 
 
 def add_expense(group_id, expense):
@@ -84,10 +82,7 @@ def add_expense(group_id, expense):
 
 def find_expense(group_id, expense_id):
     """Gives back one bill of a group as a dictionary, or None if there's no such bill."""
-    db = connect()
-    row = db.execute("SELECT * FROM expenses WHERE id = ? AND group_id = ?", (expense_id, group_id)).fetchone()
-    db.close()
-    return None if row is None else _as_expense(row)
+    raise NotImplementedError("Your turn (step 12): write find_expense()")
 
 
 def group_expenses(group_id):
@@ -100,13 +95,7 @@ def group_expenses(group_id):
 
 def save_expense(expense_id, expense):
     """Writes a bill's four fields over the stored ones."""
-    db = connect()
-    db.execute(
-        "UPDATE expenses SET description = ?, amount = ?, paid_by = ?, shared_by = ? WHERE id = ?",
-        (expense["description"], expense["amount"], expense["paid_by"], json.dumps(expense["shared_by"]), expense_id),
-    )
-    db.commit()
-    db.close()
+    raise NotImplementedError("Your turn (step 12): write save_expense()")
 
 
 def _as_expense(row):
