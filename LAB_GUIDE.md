@@ -87,7 +87,10 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 12. Story honest | Kabir typing a ₹60,000 bill into the learner's app, and Rohan "adding himself" to a group | Kabir posts the bill in the chat and the learner enters it. Friends predict what *will* happen ("Rohan always pastes a space in front") |
 | 10. Check through what they build | Checking only that the learner's own tests pass | Mona puts each of Kabir's bugs back into the app and expects the learner's tests to fail |
 | 7. Small steps | A database step that also taught SQL from scratch (about ten new ideas) | An optional SQL playground step before it. Learners who know SQL commit a `skip-sql-basics` file, and its tests show as skipped, which passes |
+| 7. Small steps | The learner rewrites every endpoint with raw SQL in the database step | A friend's `db.py` holds one small SQL function per job. The step is about memory vs disk and "the row is the truth", and the SQL is there to read |
+| 3. Real need | Opening a database step with a staged "watch it forget" demo, when the learner has retyped the trip after every save for six steps | Name the pain they already have ("you've typed the trip back in more times than anyone should"), then raise the stakes |
 | 5. Introduce before use | A rushed SQL step: five commands shown once each in a shell, then a quiz file | Each command gets a generic template, an example on data the learner knows (the trip sheet), queries to write with the expected result to compare, and a playground script that prints results as a table |
+| 14. Learner pitches in | After a step that taught SQL, the next step hands over every query ready-made | The learner writes the queries that step already taught (an INSERT, a SELECT of one row, an UPDATE), modelled on finished ones next to them, after looking in the shell at what the database hands back (`Row`, list, `None`) |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
