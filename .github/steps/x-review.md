@@ -51,6 +51,4 @@ At the end, give me my score and the topics I should revise.
 
 ### What's next?
 
-**Coming soon: the web app.** Meera still can't open the trip on her phone. The next course builds a web front end on top of the API you just made.
-
-**Also coming: Splitwise (medium).** Months later, three of the friends share a flat. Transactions, a debugging hunt, settling up, and a slow history page.
+**Coming soon: the Splitwise web app.** Meera still can't open the trip on her phone. The next course builds a web front end on top of the API you just made.
