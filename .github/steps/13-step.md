@@ -44,7 +44,7 @@ SQLite has a spot for that number built into every database file: `PRAGMA user_v
 
 ### ⌨️ Activity: write migration 1
 
-1. In `create_tables()`, take `category TEXT` back out, so the table is exactly as it was. Leave your `add_expense()` and `save_expense()` changes in.
+1. Stop the server with `Ctrl+C`. In `create_tables()`, take `category TEXT` back out, so the table is exactly as it was. Leave your `add_expense()` and `save_expense()` changes in.
 
 1. Add this to `db.py`, below `create_tables()`:
 
@@ -83,7 +83,7 @@ SQLite has a spot for that number built into every database file: `PRAGMA user_v
 
 > **Kabir:** Restart it again. Bet it tries to add the column twice and blows up with "duplicate column name" 😏
 
-1. Restart the server once more, and list the bills. No error. Check the number in the shell, from your project folder:
+1. Restart the server once more, and list the bills. No error. Check the number in the shell: from your project folder, run `python`, and type each line after `>>>`:
 
     ```python
     >>> import sqlite3
@@ -109,7 +109,7 @@ SQLite has a spot for that number built into every database file: `PRAGMA user_v
     python -m pytest tests/test_step_13_app.py tests/test_step_13_why.py tests/test_members.py tests/test_expenses.py
     ```
 
-    Mona's check starts your app on a database exactly as step 12 left it, and on a brand-new one, and expects both to end up the same. Then it saves every new bill as `"other"`, whatever category is sent, and expects your tests to fail.
+    Mona's check starts your app on a database exactly as step 12 left it, and on a brand-new one, and expects both to end up the same. Then, as in step 12, it puts a bug back: it saves every new bill as `"other"`, whatever category is sent, and expects your tests to fail.
 
 1. Commit and push.
 
