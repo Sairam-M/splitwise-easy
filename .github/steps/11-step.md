@@ -1,8 +1,8 @@
-## Step 11: Split money without losing paise
+## Step 11: Remember everything after a restart
 
-1,000 split three ways must still add up to 1,000. Your app should now reproduce Arjun's ₹1,300 from step 1.
+The app forgets the whole trip on restart. Give it a database.
 
-<!-- Kind of why (for authors): Under the hood: why 0.1 + 0.2 is not 0.3 -->
+<!-- Kind of why (for authors): Under the hood: the SQL your ORM sends -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 

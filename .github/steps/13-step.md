@@ -1,8 +1,8 @@
-## Step 13: Change the database without losing data
+## Step 13: Settle up and explain it back
 
-"Can we tag expenses as food?" Add a column without losing anything.
+Build balances (rounded to 2 places, adding up to zero, with Arjun's ₹1,300 from step 1), settle Goa before Priya's rent is due, and show you know why it all works.
 
-<!-- Kind of why (for authors): Under the hood: what a migration records -->
+<!-- Kind of why (for authors): Explain it back -->
 
 <!-- AUTHOR TODO: story, Theory, Activity and hints, following steps 1 and 2. -->
 
