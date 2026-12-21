@@ -6,7 +6,7 @@ How we write a course so it comes out the way Sairam expects. This guide is buil
 
 1. **Get the repos.** Attach [Sairam-M/splitwise-easy](https://github.com/Sairam-M/splitwise-easy) and clone it. `main` is the course, and `solutions` is `main` plus each step's answer.
 2. **Read** this guide, then the project's objectives note (linked in project memory) for the step plan.
-3. **Write one step at a time** as its own PR. Sairam reads the rendered step in the PR, and most discussion happens in the project chat. Wait for his reaction before starting the next step.
+3. **Write one step at a time** as its own PR. Sairam reads the rendered step in the PR, and most discussion happens in the project chat. Wait for his reaction before starting the next step. His "looks good" approves the content, not a merge: merge only when he says merge (or gives a condition, such as "if the student check goes well, merge it").
 4. **Test** each step locally in a clean venv: its tests fail on the starting code and pass with the answer on `solutions`. Now and then, check the Mona flow in a fresh template copy (see Authoring workflow).
 
 ## Aim
@@ -15,7 +15,7 @@ Learners understand *why* things work, not just finish steps. They build a real 
 
 ## Who this is for
 
-People who know Python basics (variables, loops, functions, lists and dicts) and are learning full-stack engineering for the first time. They aren't expected to know Git, the command line or web frameworks yet.
+People who know Python basics (variables, loops, functions, lists and dicts) and are learning full-stack engineering for the first time. They aren't expected to know Git, the command line or web frameworks yet. In public copy this is **Level: Beginner, Python basics required**: someone who has never written Python gets stuck by step 3.
 
 ## Principles
 
@@ -99,6 +99,12 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 12. Story honest | An explain-back question that says something happened that didn't ("Why did my laptop crash?" when it only nearly did) | Questions match the story exactly ("Why would my laptop have crashed…"), and the friend who asked reacts to the answer after the push |
 | 10. Check through code | One bug makes three tests fail, each blaming its own code | Each test first checks what it depends on, and says "fix X first" or names the real cause (the loader's bill count) |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
+| 11. Only what's needed | A whole step on counting money in paise, so ₹1,000 split three ways adds up exactly | Nobody using a Splitwise cares about a paisa. One `round(x, 2)` where balances are worked out, and no test that brings the cut idea back (no rounding-to-rupees test) |
+| 11. Minimal tools | Swapping the database for JSON file dumps to keep it simple | SQLite with the built-in `sqlite3`. JSON has no schema, so the migration step would have nothing to teach, and every save rewrites the whole file |
+| 7. Small steps | One finale with balances, rounding, greedy settle-up, new Python and explain-back (about 8 ideas, ~1,800 words) | Split at the story's natural break ("But who do I send it to?"): step 14 works out balances, step 15 settles up and explains it back |
+| 3. Real need | The friends keep asking to use the app on their phones, but the plan has no front end for this app | Every need the story raises gets a payoff, so the plan changed: a Splitwise web app course replaces the medium repo, and the ending teases it honestly ("still not on my phone… coming soon") |
+| 9. Respect the learner | The recap and quiz prompt live only on the review page (`x-review.md`), so the reviewer reading the step file couldn't find them | Tell the reviewer which file each piece is in and link it. A piece the learner must see goes where they'll read it |
+| Public copy | "Learn how real backends are built" (no auth, deployment, Docker, Postgres or CI, and an engineer would notice) | "Build a real backend", plus an honest level label. Claim only what the course actually teaches |
 
 ## Shape of a step
 
@@ -114,6 +120,18 @@ There's no fixed template. Arrange sections in the order the learner experiences
 
 When a learner might not hit the problem (for example, tests pass outside the venv), add a short tip that turns the edge case into the lesson.
 
+An optional step (like SQL basics for learners who already know SQL) still opens with the story's need, so the learner knows why it matters before they choose. Then say it's optional and how to skip it: commit an empty marker file (`skip-sql-basics`), and the step's tests use `pytest.mark.skipif` on it, so skipping passes.
+
+### Ending a course
+
+The last step and the review page together give the learner:
+
+1. **A payoff on the stakes** set up in step 1 (the trip settled, Priya's rent paid).
+2. **A celebration** of what they built, in the friends' words.
+3. **An honest gap** that leads into the next course: a friend says what's still missing (it isn't on their phone yet), and the review page says the next course is "coming soon".
+4. **A recap of the path:** one line per step, in plain words. The landing page's step list mirrors it, so update both together.
+5. **An AI quiz prompt** (see Teaching the "why").
+
 ## Tone
 
 - Chats are warm, natural and short, like friends texting. Emoji are fine.
@@ -128,14 +146,14 @@ Each step targets one kind of "why", and a repo can mix all three:
 - **Trade-offs:** why this approach beats the alternatives here, and when it wouldn't.
 - **Under the hood:** how the tool or pattern works inside.
 
-The kind isn't shown to learners: it's an author-only HTML comment at the top of the step file. Check it with tests on their code wherever possible. Each repo ends with a copy-paste AI interview self-check prompt, which is ungraded. Add one to a single step only where there's a real need. Hidden DSA, where it fits, is easy problems only (sorting, hashmaps, sets, priority queues), tucked inside a feature request, with no graphs.
+The kind isn't shown to learners: it's an author-only HTML comment at the top of the step file. Check it with tests on their code wherever possible. Each repo ends with a copy-paste AI quiz prompt, which is ungraded. It lists every topic the course covered, asks the AI for about 10 mixed questions (multiple choice, short answer, "what happens if…"), each set in a scenario it invents about a *different* app, one at a time with feedback, and ends with a score and what to revise. The learner never pastes their own work in. Add one to a single step only where there's a real need. Hidden DSA, where it fits, is easy problems only (sorting, hashmaps, sets, priority queues), tucked inside a feature request, with no graphs.
 
 ## Course format
 
 - A GitHub template repo, run like a GitHub Skills exercise. Each step is `.github/steps/N-step.md` (what learners read) plus `.github/workflows/N-step.yml` (checks on push, posts the next step).
 - One step means one push and one check made of test cases. No LLM judge.
 - Stack: Python with FastAPI, then React from project 2. pip + venv, and SQLite to begin with.
-- Each project is an easy repo and a medium repo, about a week each. The medium one starts where the easy one ends.
+- Each repo is about a week (15 steps at 1–2 a day). The next repo starts where the last one ended, and follows where the story points. For Splitwise, the API course is followed by a Splitwise web app course on the same API, which replaced the planned medium repo.
 - One working branch for the whole course (`trip-app` in Splitwise). Checks run on pushes to any branch except `main` and `solutions`.
 
 ## Repository layout
@@ -144,6 +162,8 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 - `SETUP.md` holds the project's own notes, in a character's voice.
 - `data/` holds the real-world data the story starts from.
 - `solutions` is the answers branch, used for testing. Learners copy without it.
+- `.github/steps/x-review.md` is the review page Mona posts after the last step: celebration, recap, quiz prompt, what's next.
+- `docs/` is the public landing page (GitHub Pages from `main` `/docs`). A new course is a new card on it.
 
 ## Authoring workflow
 
@@ -164,6 +184,9 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
    - Set the student up with the learner's real state: a copy of the repo with the previous steps' answers in, and the step text kept outside it. Tell it up front anything earlier steps had it install or change (for example, `pip install httpx2` from step 2), then let it proceed. With no GUI, it uses `curl -i` for the browser and a log file for the server's terminal.
 4. **One fix round** after the student's report. A story or structure problem goes back to step 2, not a quick patch.
 
+- **Report each PR plainly:** what it teaches, what changed in confirmed steps (ideally nothing), and anything deleted. A student-run suggestion for a confirmed step is offered, not applied: Sairam may take some (the `405` hint) and turn down others (a line explaining `30000.0`).
+- **When the plan changes** (steps split, dropped or added, or a repo replaced), update the objectives doc, the workflow titles (`gen_workflows.py`), the review page's recap and the landing page in the same round.
+
 - To check the Mona flow: make a template copy with "Include all branches" ticked, then create `trip-app` from `solutions`. Delete old copies afterwards.
 - Gotchas we've hit:
   - Tick **Template repository** before the first push.
@@ -174,5 +197,5 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 ## Open questions
 
 - Test file naming: currently `tests/test_step_NN_app.py` plus `_why.py` per step, used but not confirmed.
-- Who the first learners are, and at what level.
 - Whether this guide moves to a lab-wide repo, since every learner's copy includes it.
+- Whether the recap and quiz prompt should also appear in the last step itself, not only on the review page (asked 20 Dec, not yet answered).
