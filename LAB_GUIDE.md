@@ -132,6 +132,8 @@ The last step and the review page together give the learner:
 4. **A recap of the path:** one line per step, in plain words. The landing page's step list mirrors it, so update both together.
 5. **An AI quiz prompt** (see Teaching the "why").
 
+The recap and the quiz prompt live only on the review page (`x-review.md`), not in the last step.
+
 ## Tone
 
 - Chats are warm, natural and short, like friends texting. Emoji are fine.
@@ -198,4 +200,3 @@ The kind isn't shown to learners: it's an author-only HTML comment at the top of
 
 - Test file naming: currently `tests/test_step_NN_app.py` plus `_why.py` per step, used but not confirmed.
 - Whether this guide moves to a lab-wide repo, since every learner's copy includes it.
-- Whether the recap and quiz prompt should also appear in the last step itself, not only on the review page (asked 20 Dec, not yet answered).
