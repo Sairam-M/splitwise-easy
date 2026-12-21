@@ -98,6 +98,7 @@ Real cases from our reviews, for anyone picking this up. Each one points to a pr
 | 5. Introduce before use | A "fill in the gap" code block using `.items()`, `round(x, 2)` and `min(..., key=d.get)` with no word on them | One line under the block for each new piece of Python, and a hint for the error a likely slip gives (`key=left.get()`) |
 | 12. Story honest | An explain-back question that says something happened that didn't ("Why did my laptop crash?" when it only nearly did) | Questions match the story exactly ("Why would my laptop have crashed…"), and the friend who asked reacts to the answer after the push |
 | 10. Check through code | One bug makes three tests fail, each blaming its own code | Each test first checks what it depends on, and says "fix X first" or names the real cause (the loader's bill count) |
+| 9. Respect the learner | A friend quotes the learner's free-text answer word for word ("Read your answers: 'Worked out every time…'") | The friend reacts in their own words to the idea any good answer has ("nothing is saved that can go stale") |
 | Tone | Short, cold chats, and a visible "Kind of why" label | Warm, natural chats. The kind of "why" is an author-only comment |
 
 ## Shape of a step
