@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Lab: learn backend engineering by building real apps</title>
+  <meta name="description" content="Free, hands-on courses on GitHub. Learn backend engineering by building a Splitwise for five friends back from a Goa trip, with Python, FastAPI and SQLite.">
+  <meta property="og:title" content="Engineering Lab: build Splitwise, learn backend engineering">
+  <meta property="og:description" content="Five friends, one Goa trip, and a spreadsheet nobody trusts. A free 15-step course with Python, FastAPI and SQLite.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --ink: #1d1d1f;
+      --muted: #5c5f66;
+      --line: #e4e1da;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --accent-ink: #ffffff;
+      --soft: #e7f4f2;
+      --sand: #fdf3e1;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141517;
+        --ink: #ececec;
+        --muted: #a3a6ad;
+        --line: #2c2e33;
+        --card: #1c1d20;
+        --accent: #2dd4bf;
+        --accent-ink: #0b1f1d;
+        --soft: #17302d;
+        --sand: #2a2419;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header.top { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
+    .brand span { color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+    nav a:hover { color: var(--ink); }
+    @media (max-width: 560px) { nav { display: none; } }
+
+    .hero { padding: 64px 0 40px; }
+    .eyebrow { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 12px; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 20ch; }
+    .lede { font-size: 20px; color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+
+    h2 { font-size: 26px; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .section > .wrap > p.sub { color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured { border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+    .card h3 { font-size: 21px; margin: 6px 0 6px; }
+    .card .tagline { font-style: italic; color: var(--muted); margin: 0 0 14px; }
+    .card ul { padding-left: 18px; margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .card .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--accent); }
+    .pill.soon { background: var(--sand); color: #a16207; }
+    @media (prefers-color-scheme: dark) { .pill.soon { color: #fbbf24; } }
+    .card.soon { border-style: dashed; }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn.ghost { color: var(--accent); background: transparent; }
+    .btn.disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+
+    .chat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      max-width: 640px;
+    }
+    .chat p { margin: 6px 0; }
+    .chat b { color: var(--accent); }
+
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 8px; }
+    .fact { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
+    .fact strong { display: block; }
+    .fact span { color: var(--muted); font-size: 15px; }
+
+    ol.path { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 28px; }
+    ol.path li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    ol.path li::before {
+      content: counter(step);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--soft); color: var(--accent);
+      font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    ol.path strong { display: block; }
+    ol.path span { color: var(--muted); font-size: 15px; }
+    ol.path .opt { font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; margin-left: 6px; }
+
+    ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 28px; }
+    ul.ticks li { padding-left: 28px; position: relative; }
+    ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    .how { counter-reset: how; padding-left: 0; list-style: none; max-width: 640px; }
+    .how li { counter-increment: how; padding-left: 36px; position: relative; margin-bottom: 12px; }
+    .how li::before { content: counter(how) "."; position: absolute; left: 0; font-weight: 700; color: var(--accent); }
+
+    .cta { text-align: center; padding: 56px 0 64px; }
+    .cta p { color: var(--muted); margin: 0 0 22px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">Engineering <span>Lab</span></a>
+      <nav>
+        <a href="#courses">Courses</a>
+        <a href="#path">The 15 steps</a>
+        <a href="#start">Start</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Free, hands-on, on GitHub</p>
+        <h1>Learn backend engineering by building a real app.</h1>
+        <p class="lede">Five friends just got back from Goa, and nobody agrees on who owes what. Build them a small Splitwise with Python, FastAPI and SQLite, one checked step at a time.</p>
+        <a class="btn primary" href="https://github.com/Sairam-M/splitwise-easy">Start the course on GitHub</a>
+        <a class="btn ghost" href="#path">See the 15 steps</a>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="wrap">
+        <h2>Courses</h2>
+        <p class="sub">Each course is a story with a group of people who need something built. You write the code; automated checks tell you when a step is done.</p>
+        <div class="grid">
+          <article class="card featured">
+            <div><span class="pill">Available now</span></div>
+            <h3>Splitwise: the API</h3>
+            <p class="tagline">Five friends, one Goa trip, and a spreadsheet nobody trusts.</p>
+            <ul>
+              <li>Python, FastAPI, SQLite</li>
+              <li>15 steps, about a week at 1 to 2 steps a day</li>
+              <li>Needs: Python basics and a GitHub account</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/Sairam-M/splitwise-easy">Start</a>
+              <a class="btn ghost" href="#about-splitwise">Details</a>
+            </div>
+          </article>
+          <article class="card soon">
+            <div><span class="pill soon">Coming soon</span></div>
+            <h3>Splitwise: the web app</h3>
+            <p class="tagline">Meera still can't open the trip on her phone.</p>
+            <ul>
+              <li>A web front end on top of the API you built</li>
+              <li>Starts where the API course ends</li>
+            </ul>
+            <div class="actions">
+              <span class="btn disabled" aria-disabled="true">Coming soon</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about-splitwise">
+      <div class="wrap">
+        <h2>The story</h2>
+        <p class="sub">The course opens in the group chat, the day after the trip.</p>
+        <div class="chat">
+          <p><b>Arjun:</b> Okay, I finally put the whole trip into one sheet 📊 By my count, you all owe me ₹1,300. No rush… but also, a little rush 😄</p>
+          <p><b>Kabir:</b> Hang on, I've got a copy too, and mine says ₹100?</p>
+          <p><b>Meera:</b> Same trip, same sheet, two answers. Classic us.</p>
+          <p><b>Priya:</b> You're the Python person here. Want to settle this one?</p>
+        </div>
+        <p class="sub" style="margin-top:24px">From there you build the app the group actually needs: a backend that records the trip, catches bad input, survives a restart and tells everyone exactly who pays whom.</p>
+
+        <div class="facts">
+          <div class="fact"><strong>Who it's for</strong><span>You know Python basics: variables, loops, functions, lists and dicts. No backend experience needed.</span></div>
+          <div class="fact"><strong>What you need</strong><span>A GitHub account. From step 2, Python 3.12+ and Git on your laptop. Any editor works.</span></div>
+          <div class="fact"><strong>How long</strong><span>About a week, at 1 to 2 steps a day.</span></div>
+          <div class="fact"><strong>Why, not just what</strong><span>Every step explains why things work: explaining it back, trade-offs, or what happens under the hood.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="path">
+      <div class="wrap">
+        <h2>The 15 steps</h2>
+        <p class="sub">Each step is checked automatically when you push your code.</p>
+        <ol class="path">
+          <li><div><strong>Read the mess</strong><span>Arjun's sheet, a dinner entered twice, and his ₹1,300 worked out by hand.</span></div></li>
+          <li><div><strong>Join the project</strong><span>A venv and pinned requirements, so it runs the same on every laptop.</span></div></li>
+          <li><div><strong>Meet the API</strong><span>A server instead of a script, and <code>/health</code>.</span></div></li>
+          <li><div><strong>Your first endpoint</strong><span><code>/split</code>, with Arjun's own <code>share()</code>.</span></div></li>
+          <li><div><strong>Make the trip group</strong><span><code>POST</code> and <code>GET</code>, ids, and <code>201</code>.</span></div></li>
+          <li><div><strong>Plan the app together</strong><span>Wishes, things, and a contract in <code>PLAN.md</code>.</span></div></li>
+          <li><div><strong>Your part of the plan</strong><span>Members, with <code>409</code> and <code>404</code>.</span></div></li>
+          <li><div><strong>Write tests that catch bugs</strong><span>Kabir's bug reports, turned into tests.</span></div></li>
+          <li><div><strong>Record an expense safely</strong><span>Validation, and <code>422</code> instead of a wrong balance.</span></div></li>
+          <li><div><strong>Fix a bill without retyping it</strong><span><code>PUT</code> versus <code>PATCH</code>.</span></div></li>
+          <li><div><strong>Learn the SQL you need<span class="opt">optional</span></strong><span><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>CREATE TABLE</code>, placeholders.</span></div></li>
+          <li><div><strong>Remember everything after a restart</strong><span>SQLite, and the database row as the truth.</span></div></li>
+          <li><div><strong>Add a category without losing data</strong><span>A migration, run once on every database.</span></div></li>
+          <li><div><strong>Work out what everyone owes</strong><span>Balances that add up to zero, and the ₹1,300 back.</span></div></li>
+          <li><div><strong>Settle up and explain it back</strong><span>Four payments, and why it all works, in your own words.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="outcomes">
+      <div class="wrap">
+        <h2>What you'll have at the end</h2>
+        <p class="sub">A working backend on your own GitHub, and the habits behind it.</p>
+        <ul class="ticks">
+          <li>A FastAPI app that records a trip's expenses and settles everyone up</li>
+          <li>Data in SQLite that survives a restart, with a real schema migration</li>
+          <li>A test suite that catches real bugs, not just happy paths</li>
+          <li>REST endpoints with the right methods and status codes</li>
+          <li>Input validation, and balances that always add up to zero</li>
+          <li>A plan and an explanation, written in your own words</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <h2>How to start</h2>
+        <p class="sub">It takes about a minute, and everything runs in your own copy.</p>
+        <ol class="how">
+          <li>Open the course on GitHub and click <strong>Use this template</strong>, then <strong>Create a new repository</strong>.</li>
+          <li>Choose your account as the owner and make the copy <strong>Public</strong>.</li>
+          <li>Wait about 20 seconds, then open the <strong>Issues</strong> tab in your copy.</li>
+          <li>Follow the first step. Each push is checked automatically, and the next step appears when you pass.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Arjun is still waiting for his ₹1,300.</h2>
+        <p>Help the group settle up, and learn how real backends are built along the way.</p>
+        <a class="btn primary" href="https://github.com/Sairam-M/splitwise-easy">Start the course on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Engineering Lab · Free courses on GitHub · More courses coming soon</div>
+  </footer>
+</body>
+</html>
