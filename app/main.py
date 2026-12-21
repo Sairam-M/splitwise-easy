@@ -3,7 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app import db
-from app.splitting import balances, share
+from app.splitting import balances, settle_up, share
 
 app = FastAPI(title="Trip Splitwise")
 db.create_tables()
@@ -116,6 +116,12 @@ def group_balances(group_id: int):
     """What each person is owed (positive) or owes (negative)."""
     group = get_group(group_id)
     return balances(group["members"], db.group_expenses(group_id))
+
+
+@app.get("/groups/{group_id}/settle-up")
+def group_settle_up(group_id: int):
+    """Who pays whom, so everyone is square."""
+    return settle_up(group_balances(group_id))
 
 
 def find_expense(group_id: int, expense_id: int):

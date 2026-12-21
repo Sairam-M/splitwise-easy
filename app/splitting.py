@@ -15,3 +15,18 @@ def balances(members, expenses):
             totals[name] -= share(bill["amount"], len(bill["shared_by"]))
     return {name: round(amount, 2) for name, amount in totals.items()}
 
+
+def settle_up(owed):
+    """Who pays whom, so everyone ends at zero: the biggest debt pays the biggest credit, again and again."""
+    left = dict(owed)
+    payments = []
+    while left:
+        debtor = min(left, key=left.get)
+        creditor = max(left, key=left.get)
+        amount = round(min(-left[debtor], left[creditor]), 2)
+        if amount < 0.01:
+            break
+        payments.append({"from": debtor, "to": creditor, "amount": amount})
+        left[debtor] += amount
+        left[creditor] -= amount
+    return payments

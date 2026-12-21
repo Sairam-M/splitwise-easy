@@ -17,6 +17,7 @@ Goal: **settle Goa before Priya's rent is due on the 1st.**
 | Fix a bill (part) | Meera | `PATCH` | `/groups/{group_id}/expenses/{expense_id}` | only what changes |
 | See what I owe | Meera | `GET` | `/groups/{group_id}/balances` |  |
 | Know when we're all square | Rohan | `GET` | `/groups/{group_id}/balances` |  |
+| Who pays whom | Rohan | `GET` | `/groups/{group_id}/settle-up` |  |
 | Export to a spreadsheet | You |  |  |  |
 
 ## Things
@@ -27,6 +28,7 @@ What the app keeps track of, what each one holds, and whether we store it or wor
 - **Member:** a name, inside a group. Stored.
 - **Expense:** description, amount, who paid, who shares it, category. Stored.
 - **Balance:** what each person owes or is owed. Worked out from expenses.
+- **Payment:** who pays whom, and how much. Worked out from balances.
 
 ## Open questions
 
