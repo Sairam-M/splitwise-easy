@@ -34,7 +34,7 @@ The trip survives restarts now, and Priya wasn't joking about the categories.
 
 `create_tables()` says `CREATE TABLE IF NOT EXISTS`. Your `trip.db` already has an `expenses` table, so SQLite skips the whole command, including your new column. Changing `create_tables()` only changes *new* databases.
 
-Deleting `trip.db` would "fix" it, by throwing the trip away, which is what step 12 ended. And it isn't just your copy. Arjun's laptop, the real server one day, and your `test.db` each hold their own database. Each one needs the same change, exactly once, and keeps its rows.
+Deleting `trip.db` would "fix" it, by throwing the trip away, which is what step 12 ended. And yours isn't the only database. Once an app is live, everyone who uses it shares one database on a server. But the same code also runs on Arjun's laptop and in your tests, and each of those has its own database, with its own bills. A bill you add never shows up in Arjun's. What has to match is the tables, because the code is the same. So each database needs the same change, exactly once, and keeps its own rows.
 
 That's a **migration**: a numbered change to the tables, like `ALTER TABLE groups ADD COLUMN currency TEXT`, plus any `UPDATE` that fills in the old rows. Each database remembers how many migrations it has had, so on every start the app runs only the ones it's missing.
 
@@ -94,6 +94,18 @@ SQLite has a spot for that number built into every database file: `PRAGMA user_v
     The database says it has had migration 1, so `migrate()` skipped it. Kabir loses this one. Type `exit()`.
 
 1. Add `category` to the Expense line under **Things** in `PLAN.md`.
+
+### 📖 Theory: the same number on a real project
+
+Here, the app runs its migrations when it starts. On bigger projects that's often the job of a **CI/CD pipeline**: scripts that test your code on every push, then put it live. Say you push the category code and migration 1 together:
+
+1. The pipeline runs the missing migrations on a test database, then runs the tests.
+1. If they pass, it does the same on the live database: the number there is `0`, so it runs migration 1.
+1. Only then does it start the new code.
+
+If the new code started first, every new bill would fail with the error you saw earlier. And because each database knows its own number, the pipeline can check it on every deploy, and nobody has to remember which changes the live database has had.
+
+Some companies do this with a ticket instead. The change gets the next number, its SQL is saved in the repo with the code, and a database administrator runs it. It's the same idea, with a person doing the pipeline's job.
 
 ### ⌨️ Activity: test it
 
