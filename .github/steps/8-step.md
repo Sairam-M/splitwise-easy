@@ -186,3 +186,5 @@ He's right: a test is only worth having if it fails when the bug is there. So pu
 - **The stored name is still messy:** the last line of `add_member()` must append `name`, not `member.name`.
 
 </details>
+
+*Stuck, or something looks wrong? [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=Step%208%3A%20&body=What%20were%20you%20trying%20to%20do%3F%0A%0AWhat%20happened%20instead%3F%0A%0ALink%20to%20your%20copy%20%28if%20it%27s%20public%29%3A). I usually reply within a few days.*
