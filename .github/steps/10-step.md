@@ -130,3 +130,5 @@ The same check now needs to run in three places. Copying the loop three times me
 - **`PATCH` with `{"amount": 6000}` gives `422` about members:** pass the stored names when none were sent: `new.get("shared_by", record["shared_by"])`.
 
 </details>
+
+*Stuck, or something looks wrong? [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=Step%2010%3A%20&body=What%20were%20you%20trying%20to%20do%3F%0A%0AWhat%20happened%20instead%3F%0A%0ALink%20to%20your%20copy%20%28if%20it%27s%20public%29%3A). I usually reply within a few days.*

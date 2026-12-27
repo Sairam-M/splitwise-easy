@@ -59,3 +59,5 @@ Everything in this step happens on GitHub. You don't need to set anything up yet
 - **Nothing happened after committing:** make sure the commit went to `trip-app`, not `main`. The branch picker at the top left of the file view shows which branch you're on.
 
 </details>
+
+*Stuck, or something looks wrong? [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=Step%201%3A%20&body=What%20were%20you%20trying%20to%20do%3F%0A%0AWhat%20happened%20instead%3F%0A%0ALink%20to%20your%20copy%20%28if%20it%27s%20public%29%3A). I usually reply within a few days.*

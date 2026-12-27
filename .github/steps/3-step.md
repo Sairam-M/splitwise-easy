@@ -127,3 +127,5 @@ Above `def health():` there's `@app.get("/health")`. In Python, a line like this
 - **The docstring doesn't show:** it must be the very first line inside the function, in triple quotes.
 
 </details>
+
+*Stuck, or something looks wrong? [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=Step%203%3A%20&body=What%20were%20you%20trying%20to%20do%3F%0A%0AWhat%20happened%20instead%3F%0A%0ALink%20to%20your%20copy%20%28if%20it%27s%20public%29%3A). I usually reply within a few days.*

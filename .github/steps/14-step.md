@@ -119,3 +119,5 @@ You send the five balances to the group.
 - **The two lines inside the loop in `balances()`:** `totals[bill["paid_by"]] += bill["amount"]`, then `for name in bill["shared_by"]:` with `totals[name] -= share(bill["amount"], len(bill["shared_by"]))` inside it.
 
 </details>
+
+*Stuck, or something looks wrong? [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=Step%2014%3A%20&body=What%20were%20you%20trying%20to%20do%3F%0A%0AWhat%20happened%20instead%3F%0A%0ALink%20to%20your%20copy%20%28if%20it%27s%20public%29%3A). I usually reply within a few days.*

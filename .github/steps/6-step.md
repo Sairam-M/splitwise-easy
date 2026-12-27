@@ -182,3 +182,5 @@ Keep your practice notes out of `PLAN.md`: that file is the group's plan.
 - **A test mentions a verb in a path:** the method already says the action. `/groups/{group_id}/expenses`, not `/groups/{group_id}/addExpense`.
 
 </details>
+
+*Stuck, or something looks wrong? [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=Step%206%3A%20&body=What%20were%20you%20trying%20to%20do%3F%0A%0AWhat%20happened%20instead%3F%0A%0ALink%20to%20your%20copy%20%28if%20it%27s%20public%29%3A). I usually reply within a few days.*

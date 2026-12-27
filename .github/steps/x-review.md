@@ -52,3 +52,7 @@ At the end, give me my score and the topics I should revise.
 ### What's next?
 
 **Coming soon: the Splitwise web app.** Meera still can't open the trip on her phone. The next course builds a web front end on top of the API you just made.
+
+### Tell me how it went
+
+**You finished! 🎉** I'd love to know how it went. [Tell me here](https://github.com/Sairam-M/splitwise-easy/issues/new?title=I%20finished%20the%20course&body=What%20clicked%20for%20you%3F%0A%0AWhat%20was%20confusing%20or%20slow%3F%0A%0AWhat%20would%20you%20like%20to%20build%20next%3F), it takes two minutes.
